@@ -59,21 +59,22 @@
 /* FAQ */
 .cc .faq{background:var(--cc-paper);color:var(--cc-text-dark);padding:clamp(70px,8vw,130px) var(--pad)}
 .cc .faq__in{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,5vw,90px);max-width:var(--wrap);margin:0 auto}
-.cc .faq h2{font-size:clamp(28px,3.2vw,50px);margin-top:12px;max-width:12ch}
-.cc .faq__aside p{margin-top:16px;opacity:.75;max-width:32ch}
+.cc .faq h2{font-size:clamp(28px,3.2vw,50px);max-width:12ch}
+.cc .faq__aside p{margin-top:16px;max-width:32ch;font-family:var(--font-body)!important;font-size:clamp(15px,1.15vw,18px);line-height:1.6}
+.cc .faq__aside a,.cc .faq details p a{color:var(--cc-text-dark);text-decoration:underline;text-decoration-color:var(--cc-pink);text-underline-offset:4px}
+.cc .faq__aside a:hover,.cc .faq details p a:hover{color:var(--cc-brown)}
 .cc .faq details{border-top:1px solid rgba(0,6,46,.16)}
 .cc .faq details:last-child{border-bottom:1px solid rgba(0,6,46,.16)}
-.cc .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;
-  padding:22px 0;font-family:var(--font-display)!important;font-weight:600;font-size:clamp(17px,1.4vw,22px)}
+/* a linha inteira abre e fecha; + / − discreto no fim */
+.cc .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;align-items:baseline;
+  padding:22px 0;font-family:var(--font-display)!important;font-weight:600;font-size:clamp(18px,1.45vw,23px);line-height:1.3}
 .cc .faq summary::-webkit-details-marker{display:none}
-.cc .faq summary i{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid rgba(0,6,46,.3);position:relative;
-  transition:transform .5s var(--ease),background .4s}
-.cc .faq summary i::before,.cc .faq summary i::after{content:'';position:absolute;left:50%;top:50%;width:10px;height:1px;
-  background:currentColor;transform:translate(-50%,-50%)}
-.cc .faq summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .5s var(--ease)}
-.cc .faq details[open] summary i{background:var(--cc-navy);color:var(--cc-cream);border-color:var(--cc-navy)}
-.cc .faq details[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
-.cc .faq details p{padding:0 50px 24px 0;opacity:.8;max-width:60ch}
+.cc .faq summary::after{content:'+';flex:none;font-family:var(--font-body);font-weight:400;font-size:22px;line-height:1;opacity:.55;transition:opacity .3s}
+.cc .faq details[open] summary::after{content:'\2212'}
+.cc .faq summary:hover::after{opacity:1}
+.cc .faq summary:focus-visible{outline:2px solid var(--cc-gold);outline-offset:4px}
+.cc .faq details[open] summary{padding-bottom:8px}
+.cc .faq details p{margin:0;padding:0 48px 24px 0;max-width:62ch;font-family:var(--font-body)!important;font-size:clamp(15px,1.1vw,17px);line-height:1.65;opacity:.85}
 
 /* faixa final */
 .cc .ig{position:relative;overflow:hidden;background:var(--cc-navy);color:var(--cc-cream);text-align:center;

@@ -74,3 +74,14 @@
     });
   });
 })();
+
+/* ===== PERGUNTAS FREQUENTES: links que já escolhem o assunto no formulário ===== */
+(function(){
+  document.querySelectorAll('.faq a[href="#fale"]').forEach(function(a){
+    a.addEventListener('click',function(){
+      var v=a.getAttribute('data-assunto'), r=v&&document.querySelector('#ccForm input[name="assunto"][value="'+v+'"]');
+      if(r){ r.checked=true; r.dispatchEvent(new Event('change',{bubbles:true})); }
+      setTimeout(function(){ var m=document.getElementById('cf-nome'); if(m) m.focus({preventScroll:true}); },600);
+    });
+  });
+})();

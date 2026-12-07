@@ -1,7 +1,9 @@
 <?php
 /**
  * Melhorias no texto das matérias:
- * - nomes que já existem como tag viram link para a tag (só a primeira vez que aparecem);
+ * - nomes de artistas e marcas que já existem como tag viram link para a tag (só a primeira vez que aparecem).
+ *   Só conta quando o nome aparece no texto como nome próprio (com maiúscula). Ficam de fora palavras comuns,
+ *   datas, meses, números, cidades, estados, países e casas de show;
  * - um "Leia também" discreto depois do segundo parágrafo.
  */
 if (!defined('ABSPATH')) {
@@ -10,15 +12,49 @@ if (!defined('ABSPATH')) {
 
 final class CPH_Conteudo {
 
-	const CACHE   = 'cph_mapa_tags_v1';
+	const CACHE   = 'cph_mapa_tags_v2';
 	const MAX     = 10; // links de tag por matéria
 	const PALAVRAS = 4; // nomes de tag com até 4 palavras
 
 	/** Tags genéricas demais para virar link no meio do texto. */
 	public static function ignoradas() {
 		$base = array('música', 'musica', 'show', 'shows', 'festival', 'festivais', 'marca', 'marcas', 'entrevista', 'entrevistas', 'brasil', 'pop', 'destaque', 'notícias', 'noticias', 'cobertura', 'coberturas', 'lançamento', 'lançamentos', 'mercado', 'eventos', 'evento');
+		$tempo = array('janeiro', 'fevereiro', 'março', 'marco', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro',
+			'segunda', 'terça', 'terca', 'quarta', 'quinta', 'sexta', 'sábado', 'sabado', 'domingo', 'hoje', 'amanhã', 'ontem', 'carnaval', 'natal', 'réveillon', 'reveillon', 'verão', 'inverno');
+		$lugares = array('são paulo', 'sp', 'rio de janeiro', 'rio', 'rj', 'belo horizonte', 'bh', 'minas gerais', 'mg', 'brasília', 'brasilia', 'df', 'salvador', 'bahia',
+			'recife', 'pernambuco', 'fortaleza', 'ceará', 'ceara', 'curitiba', 'paraná', 'parana', 'porto alegre', 'rio grande do sul', 'florianópolis', 'florianopolis',
+			'santa catarina', 'goiânia', 'goiania', 'goiás', 'goias', 'manaus', 'amazonas', 'belém', 'belem', 'pará', 'campinas', 'santos', 'vitória', 'vitoria',
+			'espírito santo', 'espirito santo', 'joão pessoa', 'joao pessoa', 'maceió', 'maceio', 'aracaju', 'teresina', 'são luís', 'sao luis', 'cuiabá', 'cuiaba',
+			'campo grande', 'nordeste', 'sudeste', 'sul', 'norte', 'centro-oeste', 'estados unidos', 'eua', 'portugal', 'lisboa', 'londres', 'nova york', 'nova iorque',
+			'los angeles', 'las vegas', 'coreia', 'coreia do sul', 'japão', 'japao', 'méxico', 'mexico', 'argentina', 'chile', 'europa', 'américa latina', 'america latina');
+		$comuns = array('turnê', 'turne', 'turnês', 'arena', 'arenas', 'estádio', 'estadio', 'estádios', 'pré-venda', 'pre-venda', 'venda', 'ingresso', 'ingressos',
+			'clientes', 'carreira', 'anos de carreira', 'álbum', 'album', 'single', 'clipe', 'videoclipe', 'disco', 'ep', 'faixa', 'feat', 'live', 'novela', 'série', 'serie',
+			'filme', 'cinema', 'tv', 'streaming', 'podcast', 'teaser', 'trailer', 'estreia', 'reality', 'premiação', 'premiacao', 'prêmio', 'premio', 'line-up', 'lineup', 'agenda',
+			'dupla', 'banda', 'cantor', 'cantora', 'rapper', 'dj', 'fãs', 'fas', 'fã', 'k-pop', 'kpop', 'funk', 'sertanejo', 'pagode', 'samba', 'rock', 'rap', 'trap', 'forró', 'forro', 'axé', 'axe', 'mpb', 'gospel', 'eletrônica', 'eletronica');
 		$extra = array_filter(array_map('trim', explode(',', (string) CPH::opcoes()['tags_ignorar'])));
-		return array_map(array(__CLASS__, 'norm'), array_merge($base, $extra));
+		return array_map(array(__CLASS__, 'norm'), array_merge($base, $tempo, $lugares, $comuns, $extra));
+	}
+
+	/** Casas de show e lugares: não são artista nem marca. */
+	private static function eh_lugar($nome) {
+		return (bool) preg_match('/(^|\s)(parque|arena|estádio|estadio|teatro|ginásio|ginasio|autódromo|autodromo|hall|praça|praca|espaço|espaco|centro|casa|clube|pavilhão|pavilhao|anfiteatro|sambódromo|sambodromo|jockey|expo)(\s|$)/u', $nome);
+	}
+
+	/** Do jeito que está escrito no texto, parece nome próprio? */
+	private static function parece_nome($trecho, $comeco_de_frase) {
+		if (!preg_match('/\p{Lu}/u', $trecho)) {
+			return false; // tudo minúsculo: palavra comum ("turnê", "arenas")
+		}
+		foreach (preg_split('/\s+/u', $trecho) as $w) {
+			if (mb_strlen($w, 'UTF-8') >= 4 && !preg_match('/^[\p{Lu}\p{N}]/u', $w)) {
+				return false; // "40 anos de carreira"
+			}
+		}
+		// Uma palavra só, no começo da frase, pode estar maiúscula só por estar ali ("Clientes").
+		if ($comeco_de_frase && !preg_match('/\s/u', $trecho) && !preg_match('/.\p{Lu}|\p{N}|&/u', $trecho)) {
+			return false;
+		}
+		return true;
 	}
 
 	public function __construct() {
@@ -49,7 +85,8 @@ final class CPH_Conteudo {
 			foreach ($tags as $t) {
 				$nome = self::norm(html_entity_decode($t->name, ENT_QUOTES, 'UTF-8'));
 				$qtd = count(preg_split('/\s+/u', $nome));
-				if (mb_strlen($nome, 'UTF-8') < 3 || $qtd > self::PALAVRAS || in_array($nome, $ign, true)) {
+				if (mb_strlen($nome, 'UTF-8') < 3 || $qtd > self::PALAVRAS || in_array($nome, $ign, true)
+					|| !preg_match('/\p{L}/u', $nome) || preg_match('/^\d/u', $nome) || self::eh_lugar($nome)) {
 					continue;
 				}
 				$m[$nome] = get_term_link($t);
@@ -83,12 +120,16 @@ final class CPH_Conteudo {
 		$bloqueio = 0;
 		$feitos = array();
 		$total = 0;
+		$fim_frase = true;
 		$proibidas = 'a|h1|h2|h3|h4|h5|h6|script|style|figcaption|blockquote|iframe|code|pre|button|cite|table';
 		foreach ($partes as $i => $p) {
 			if ($p === '') {
 				continue;
 			}
 			if ($p[0] === '<') {
+				if (preg_match('#^</?(p|li|div|br|td|dd|dt|h[1-6])[\s>/]#i', $p)) {
+					$fim_frase = true; // bloco novo: começo de frase
+				}
 				if (preg_match('#^<(' . $proibidas . ')[\s>]#i', $p)) {
 					$bloqueio++;
 				} elseif (preg_match('#^</(' . $proibidas . ')>#i', $p)) {
@@ -96,15 +137,22 @@ final class CPH_Conteudo {
 				}
 				continue;
 			}
-			if ($bloqueio || $total >= self::MAX || trim($p) === '') {
+			if (trim($p) === '') {
 				continue;
 			}
-			$partes[$i] = $this->linkar_trecho($p, $mapa, $feitos, $total);
+			$inicio = $fim_frase;
+			$fim_frase = (bool) preg_match('/[.!?:]["”»)]*\s*$/u', $p);
+			if ($bloqueio || $total >= self::MAX) {
+				continue;
+			}
+			$partes[$i] = $this->linkar_trecho($p, $mapa, $feitos, $total, $inicio);
 		}
 		return implode('', $partes);
 	}
 
-	private function linkar_trecho($texto, $mapa, &$feitos, &$total) {
+	private function linkar_trecho($texto, $mapa, &$feitos, &$total, $inicio = false) {
+		$tinha_amp = strpos($texto, '&amp;') !== false;
+		$texto = str_replace('&amp;', '&', $texto); // "Bruno &amp; Marrone" vira "Bruno & Marrone" para comparar
 		// Palavras com a posição de cada uma (letras, números, apóstrofo, ponto e hífen no meio).
 		if (!preg_match_all("/[\\p{L}\\p{N}](?:[\\p{L}\\p{N}'’.&-]*[\\p{L}\\p{N}])?/u", $texto, $m, PREG_OFFSET_CAPTURE)) {
 			return $texto;
@@ -121,19 +169,30 @@ final class CPH_Conteudo {
 					continue; // não atravessa vírgula, parêntese etc.
 				}
 				$chave = self::norm(preg_replace('/\s+/u', ' ', $trecho));
-				if (isset($mapa[$chave]) && !isset($feitos[$chave])) {
+				$antes = rtrim(substr($texto, 0, $ini));
+				$comeco = ($antes === '') ? $inicio : (bool) preg_match('/[.!?:]["”»)]*$/u', $antes);
+				if (isset($mapa[$chave]) && !isset($feitos[$chave]) && self::parece_nome($trecho, $comeco)) {
 					$feitos[$chave] = true;
 					$total++;
-					$trocas[] = array($ini, $fim - $ini, '<a class="cph-taglink" href="' . esc_url($mapa[$chave]) . '">' . $trecho . '</a>');
+					$trocas[] = array($ini, $fim - $ini, esc_url($mapa[$chave]));
 					$i += $k - 1;
 					break;
 				}
 			}
 		}
+		$pedacos = array();
+		$pos = strlen($texto);
 		foreach (array_reverse($trocas) as $t) {
-			$texto = substr_replace($texto, $t[2], $t[0], $t[1]);
+			$pedacos[] = self::amp(substr($texto, $t[0] + $t[1], $pos - $t[0] - $t[1]), $tinha_amp);
+			$pedacos[] = '<a class="cph-taglink" href="' . $t[2] . '">' . self::amp(substr($texto, $t[0], $t[1]), $tinha_amp) . '</a>';
+			$pos = $t[0];
 		}
-		return $texto;
+		$pedacos[] = self::amp(substr($texto, 0, $pos), $tinha_amp);
+		return implode('', array_reverse($pedacos));
+	}
+
+	private static function amp($s, $tinha) {
+		return $tinha ? preg_replace('/&(?!#?\w+;)/', '&amp;', $s) : $s;
 	}
 
 	/** Um "Leia também" discreto logo depois do segundo parágrafo. */

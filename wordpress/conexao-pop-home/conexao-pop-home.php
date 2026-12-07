@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Home Conexão Pop
  * Description: Blocos de home com a identidade 2026 do Conexão Pop: faixa de manchetes, destaques, "acabou de sair", em alta, editorias, próximos shows, slides e newsletter. Use os shortcodes no Elementor ou [cp_home] para a home inteira.
- * Version: 1.6.3
+ * Version: 1.6.4
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Conexão Pop
@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) {
 	exit;
 }
 
-define('CPH_VERSION', '1.6.3');
+define('CPH_VERSION', '1.6.4');
 define('CPH_URL', plugin_dir_url(__FILE__));
 define('CPH_DIR', plugin_dir_path(__FILE__));
 
@@ -651,7 +651,7 @@ final class CPH {
 						<label><input type="checkbox" name="<?php echo esc_attr(self::OPT); ?>[tags_link]" value="1" <?php checked($o['tags_link'], 1); ?>> Transformar em link os nomes que já existem como tag (só a primeira vez que aparecem, até 10 por matéria)</label><br>
 						<label><input type="checkbox" name="<?php echo esc_attr(self::OPT); ?>[leia_tambem]" value="1" <?php checked($o['leia_tambem'], 1); ?>> Mostrar um "Leia também" depois do segundo parágrafo</label>
 					</td></tr>
-					<tr><th><label for="cph_ti">Tags que não viram link</label></th><td><input class="large-text" id="cph_ti" name="<?php echo esc_attr(self::OPT); ?>[tags_ignorar]" value="<?php echo esc_attr($o['tags_ignorar']); ?>" placeholder="Ex.: são paulo, rio de janeiro, natal">
+					<tr><th><label for="cph_ti">Tags que não viram link</label></th><td><input class="large-text" id="cph_ti" name="<?php echo esc_attr(self::OPT); ?>[tags_ignorar]" value="<?php echo esc_attr($o['tags_ignorar']); ?>" placeholder="Ex.: verão, rock in rio">
 						<p class="description">Separe por vírgula. Palavras genéricas como música, shows, festivais e marcas já ficam de fora.</p></td></tr>
 				</table>
 				<h2>Newsletter</h2>

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Home Conexão Pop
  * Description: Blocos de home com a identidade 2026 do Conexão Pop: faixa de manchetes, destaques, "acabou de sair", em alta, editorias, próximos shows, slides e newsletter. Use os shortcodes no Elementor ou [cp_home] para a home inteira.
- * Version: 1.6.4
+ * Version: 1.6.5
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Conexão Pop
@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) {
 	exit;
 }
 
-define('CPH_VERSION', '1.6.4');
+define('CPH_VERSION', '1.6.5');
 define('CPH_URL', plugin_dir_url(__FILE__));
 define('CPH_DIR', plugin_dir_path(__FILE__));
 
@@ -94,14 +94,14 @@ final class CPH {
 
 	/** Categoria com 12 matérias por página (3 de abertura + 9 em grade, ou 12 em grade). */
 	public function por_pagina($q) {
-		if (!is_admin() && $q->is_main_query() && ($q->is_category() || $q->is_tag()) && self::opcoes()['layout_categoria']) {
+		if (!is_admin() && $q->is_main_query() && ($q->is_category() || $q->is_tag() || $q->is_author()) && self::opcoes()['layout_categoria']) {
 			$q->set('posts_per_page', 12);
 		}
 	}
 
 	public function classe_body($c) {
 		$o = self::opcoes();
-		if (($o['layout_materia'] && is_singular('post')) || ($o['layout_categoria'] && (is_category() || is_tag())) || ($o['layout_busca'] && is_search()) || ($o['layout_404'] && is_404())) {
+		if (($o['layout_materia'] && is_singular('post')) || ($o['layout_categoria'] && (is_category() || is_tag() || is_author())) || ($o['layout_busca'] && is_search()) || ($o['layout_404'] && is_404())) {
 			$c[] = 'cph-pagina';
 		}
 		return $c;
@@ -357,7 +357,7 @@ final class CPH {
 			$this->usar_assets();
 			return CPH_DIR . 'templates/single.php';
 		}
-		if ($o['layout_categoria'] && (is_category() || is_tag())) {
+		if ($o['layout_categoria'] && (is_category() || is_tag() || is_author())) {
 			$this->usar_assets();
 			return CPH_DIR . 'templates/categoria.php';
 		}
@@ -381,7 +381,7 @@ final class CPH {
 	}
 
 	public function sc_categoria() {
-		if (!(is_category() || is_tag())) {
+		if (!(is_category() || is_tag() || is_author())) {
 			return '';
 		}
 		$this->usar_assets();
@@ -565,6 +565,23 @@ final class CPH {
 	public static function html_categoria() {
 		global $wp_query;
 		$term = get_queried_object();
+		if ($term instanceof WP_User) {
+			$posts = array();
+			foreach ((array) $wp_query->posts as $p) {
+				$posts[] = self::card($p);
+			}
+			$pag = paginate_links(array('type' => 'array', 'prev_text' => '← Anteriores', 'next_text' => 'Próximas →', 'mid_size' => 1));
+			return CPH_Paginas::categoria(array(
+				'nome'    => $term->display_name,
+				'desc'    => wp_strip_all_tags(get_the_author_meta('description', $term->ID)),
+				'total'   => (int) count_user_posts($term->ID, 'post', true),
+				'posts'   => $posts,
+				'paginas' => $pag ? $pag : array(),
+				'pagina'  => max(1, (int) get_query_var('paged')),
+				'foto'    => get_avatar_url($term->ID, array('size' => 240)),
+				'classe'  => 'cph-cat-autor',
+			));
+		}
 		$posts = array();
 		foreach ((array) $wp_query->posts as $p) {
 			$posts[] = self::card($p);

@@ -122,8 +122,10 @@ final class CPH_Paginas {
 	/** Categoria. $c: nome, desc, total, posts (cards), paginas (array de links da paginação), pagina (número). */
 	public static function categoria($c) {
 		$posts = $c['posts'];
-		$h = '<div class="cph cph-cat">'
-			. '<header class="cph-cat-head"><div class="cph-wrap"><span class="cph-tag cph-tag-ink">' . esc_html(sprintf('%s matérias', number_format_i18n($c['total']))) . '</span>'
+		$h = '<div class="cph cph-cat' . (empty($c['classe']) ? '' : ' ' . esc_attr($c['classe'])) . '">'
+			. '<header class="cph-cat-head"><div class="cph-wrap">'
+			. (empty($c['foto']) ? '' : '<img class="cph-cat-foto" src="' . esc_url($c['foto']) . '" alt="" width="120" height="120">')
+			. '<span class="cph-tag cph-tag-ink">' . esc_html(sprintf('%s matérias', number_format_i18n($c['total']))) . '</span>'
 			. '<h1 class="cph-cat-t">' . esc_html($c['nome']) . '</h1>'
 			. ($c['desc'] ? '<p class="cph-cat-desc">' . esc_html($c['desc']) . '</p>' : '')
 			. '</div>' . CPH_Render::sky('cph-cat-sky') . '</header>';

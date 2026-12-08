@@ -49,7 +49,7 @@ p,li,dd{text-wrap:pretty}
 @media(max-width:900px){.nav ul{display:none}.nav .btn{margin-left:auto}}
 
 /* hero */
-.hero{padding-top:clamp(40px,5vw,80px);padding-bottom:0}
+.hero{padding-top:clamp(40px,5vw,80px)}
 .hero__top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:end}
 .hero h1{font-size:clamp(44px,6.6vw,104px);line-height:.98;letter-spacing:-.035em}
 .hero h1 em{font-style:normal;color:var(--wine)}
@@ -58,18 +58,14 @@ p,li,dd{text-wrap:pretty}
 .hero__note b{color:var(--gold);font-weight:400}
 @media(max-width:860px){.hero__top{grid-template-columns:1fr}}
 
-.reel{margin-top:clamp(40px,4.5vw,64px);overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-.reel__track{display:flex;gap:16px;width:max-content;animation:reel 60s linear infinite}
-.reel:hover .reel__track{animation-play-state:paused}
-.reel a{display:block;width:clamp(240px,24vw,360px);aspect-ratio:4/4.6;border-radius:6px;overflow:hidden;position:relative;background:var(--mist)}
-.reel a:nth-child(even){aspect-ratio:4/4.4;align-self:end}
-.reel img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.reel a:hover img{transform:scale(1.04)}
-.reel span{position:absolute;left:14px;bottom:12px;color:#fff;font-size:13px;font-weight:400;text-shadow:0 1px 8px rgba(0,0,0,.45);opacity:0;transform:translateY(6px);transition:.3s}
-.reel a:hover span,.reel a:focus-visible span{opacity:1;transform:none}
-.reel__track{align-items:end}
-@keyframes reel{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.reel__track{animation:none}.reel{overflow-x:auto}}
+.media{position:relative;margin-top:clamp(40px,4.5vw,64px);border-radius:8px;overflow:hidden;aspect-ratio:16/9;background:var(--mist)}
+.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.media__btn{position:absolute;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.media__btn:hover{background:#fff}
+.media__btn svg{width:12px;height:12px}
+.media__btn.is-paused svg{display:none}
+.media__btn.is-paused::before{content:"";border-left:11px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+@media(max-width:700px){.media{aspect-ratio:4/5}}
 
 /* dores */
 .pain__head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(40px,5vw,72px)}
@@ -241,8 +237,16 @@ fieldset.f{border:0;padding:0;margin:0}
       <p class="hero__note"><b aria-hidden="true">✦</b> Projetos conduzidos por designers com mais de 20 anos de mercado.</p>
     </div>
   </div>
-  <div class="reel" aria-label="Projetos do estúdio">
-    <div class="reel__track"><a href="/projetos/festival-iguassu-inova"><img src="assets/img/festival-iguassu-inova-800.webp" alt="Identidade visual do Festival Iguassu Inova aplicada no painel do palco" width="800" height="533" decoding="async"><span>Festival Iguassu Inova</span></a><a href="/projetos/lucas-martins"><img src="assets/img/lucas-martins-800.webp" alt="Caderno com a identidade visual do psicólogo Lucas Martins" width="800" height="533" decoding="async"><span>Lucas Martins</span></a><a href="/projetos/itaca"><img src="assets/img/itaca-800.webp" alt="Notebook exibindo a identidade visual de Itaca" width="800" height="533" decoding="async"><span>Itaca</span></a><a href="/projetos/casa-eurico"><img src="assets/img/casa-eurico-800.webp" alt="Painel de cartazes da Casa Eurico em vermelho, rosa e branco" width="800" height="533" decoding="async"><span>Casa Eurico</span></a><a href="/projetos/equilibre"><img src="assets/img/equilibre-800.webp" alt="Tablet com a identidade visual da Equilibre" width="800" height="533" decoding="async"><span>Equilibre</span></a><a href="/projetos/ds-contabil"><img src="assets/img/ds-contabil-800.webp" alt="Ecobag da DS Contábil com o logo em amarelo-limão" width="800" height="533" decoding="async"><span>DS Contábil</span></a><a href="/projetos/smiles"><img src="assets/img/smiles-800.webp" alt="Tablet com peça para Gol e Smiles" width="800" height="533" decoding="async"><span>Smiles</span></a><a href="/projetos/deboo"><img src="assets/img/deboo-800.webp" alt="Monitor exibindo a apresentação da Deboo em preto e verde neon" width="800" height="533" decoding="async"><span>Deboo</span></a><a href="/projetos/festival-iguassu-inova" aria-hidden="true" tabindex="-1"><img src="assets/img/festival-iguassu-inova-800.webp" alt="" width="800" height="533" decoding="async"><span>Festival Iguassu Inova</span></a><a href="/projetos/lucas-martins" aria-hidden="true" tabindex="-1"><img src="assets/img/lucas-martins-800.webp" alt="" width="800" height="533" decoding="async"><span>Lucas Martins</span></a><a href="/projetos/itaca" aria-hidden="true" tabindex="-1"><img src="assets/img/itaca-800.webp" alt="" width="800" height="533" decoding="async"><span>Itaca</span></a><a href="/projetos/casa-eurico" aria-hidden="true" tabindex="-1"><img src="assets/img/casa-eurico-800.webp" alt="" width="800" height="533" decoding="async"><span>Casa Eurico</span></a><a href="/projetos/equilibre" aria-hidden="true" tabindex="-1"><img src="assets/img/equilibre-800.webp" alt="" width="800" height="533" decoding="async"><span>Equilibre</span></a><a href="/projetos/ds-contabil" aria-hidden="true" tabindex="-1"><img src="assets/img/ds-contabil-800.webp" alt="" width="800" height="533" decoding="async"><span>DS Contábil</span></a><a href="/projetos/smiles" aria-hidden="true" tabindex="-1"><img src="assets/img/smiles-800.webp" alt="" width="800" height="533" decoding="async"><span>Smiles</span></a><a href="/projetos/deboo" aria-hidden="true" tabindex="-1"><img src="assets/img/deboo-800.webp" alt="" width="800" height="533" decoding="async"><span>Deboo</span></a></div>
+  <div class="wrap">
+    <div class="media">
+      <video id="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-poster-v3.webp" aria-hidden="true">
+        <source src="assets/video/home-v3-480.webm" type="video/webm" media="(max-width: 900px)">
+        <source src="assets/video/home-v3-480.mp4" type="video/mp4" media="(max-width: 900px)">
+        <source src="assets/video/home-v3-720.webm" type="video/webm">
+        <source src="assets/video/home-v3-720.mp4" type="video/mp4">
+      </video>
+      <button class="media__btn" type="button" id="hero-pause" aria-label="Pausar vídeo"><svg viewBox="0 0 12 12" aria-hidden="true" fill="currentColor"><rect x="2" y="1" width="3" height="10"/><rect x="7" y="1" width="3" height="10"/></svg></button>
+    </div>
   </div>
 </section>
 
@@ -406,6 +410,11 @@ fieldset.f{border:0;padding:0;margin:0}
   const onScroll=()=>nav.classList.toggle('is-scrolled',scrollY>8);
   addEventListener('scroll',onScroll,{passive:true});onScroll();
 
+  const v=document.getElementById('hero-video'),pb=document.getElementById('hero-pause');
+  const setBtn=()=>{const p=v.paused;pb.classList.toggle('is-paused',p);pb.setAttribute('aria-label',p?'Tocar vídeo':'Pausar vídeo')};
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}
+  pb.addEventListener('click',()=>{v.paused?v.play().catch(()=>{}):v.pause()});
+  v.addEventListener('play',setBtn);v.addEventListener('pause',setBtn);setBtn();
   const els=[...document.querySelectorAll('.rv')];
   if('IntersectionObserver' in window){
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});

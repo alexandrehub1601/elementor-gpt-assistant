@@ -65,11 +65,15 @@ p,li,dd{text-wrap:pretty}
 .hero__mw{position:relative}
 .hero__mw::before{content:"";position:absolute;z-index:-1;top:calc(clamp(40px,4.5vw,64px) + 50% - clamp(20px,2.25vw,32px));bottom:calc(-1*clamp(72px,9vw,136px));left:-50vw;right:-50vw;background:#fff}
 .hero__top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:end}
-.hero h1{font-size:clamp(44px,6.6vw,104px);line-height:.98;letter-spacing:-.035em}
+.hero h1{font-size:clamp(36px,4.6vw,72px);line-height:1.02;letter-spacing:-.03em}
 .hero h1 em{font-style:normal;color:var(--wine)}
 .hero__side p{margin:0 0 28px}
-.hero__note{display:flex;gap:10px;align-items:baseline;margin-top:22px;font-size:14px;color:var(--soft)}
+.hero__note{display:flex;gap:10px;align-items:baseline;margin-top:36px;font-size:14px;color:var(--soft)}
 .hero__note b{color:var(--gold);font-weight:400}
+.hero__side .hero__note{margin-top:36px}
+.nav ul a,.nav .btn{text-transform:uppercase;letter-spacing:.08em;font-size:13px}
+.nav .btn{white-space:nowrap}
+@media(max-width:420px){.nav .btn{padding:12px 14px;font-size:12px;letter-spacing:.05em}.nav__logo{width:112px}}
 @media(max-width:860px){.hero__top{grid-template-columns:1fr}}
 
 .media{position:relative;margin-top:clamp(40px,4.5vw,64px);border-radius:8px;overflow:hidden;aspect-ratio:16/9;background:var(--mist)}
@@ -244,9 +248,9 @@ fieldset.f{border:0;padding:0;margin:0}
 <main id="conteudo">
 <section class="band hero" id="topo" aria-labelledby="h-hero">
   <div class="wrap hero__top">
-    <h1 id="h-hero">Seu negócio cresceu. Sua marca precisa <em>acompanhar.</em></h1>
+    <h1 id="h-hero">Estúdio de design para marcas que querem ser percebidas pelo seu <em>verdadeiro valor.</em></h1>
     <div class="hero__side">
-      <p class="lead">Identidade visual estratégica, sob medida para o momento do seu negócio. Do diagnóstico aos templates editáveis, para você se apresentar bem em cada ponto de contato, sem depender de improviso.</p>
+      <p class="lead">Estratégia, identidade visual e design aplicado para transformar negócios em marcas profissionais, reconhecíveis e prontas para crescer.</p>
       <a class="btn" href="#contato">Quero dar o próximo passo <span aria-hidden="true">→</span></a>
       <p class="hero__note"><b aria-hidden="true">✦</b> Projetos conduzidos por designers com mais de 20 anos de mercado.</p>
     </div>

@@ -50,7 +50,7 @@
    "founder": [
     {
      "@type": "Person",
-     "name": "Fernanda Molinaro"
+     "name": "Fernanda Fenille"
     },
     {
      "@type": "Person",
@@ -251,8 +251,13 @@ p,li,dd{text-wrap:pretty}
 .nav:not(.is-scrolled) .nav__logo{color:#fff}
 .nav:not(.is-scrolled) ul a{color:rgba(255,255,255,.8)}
 .nav:not(.is-scrolled) ul a:hover{color:#fff}
-.nav:not(.is-scrolled) .btn{background:#fff;color:var(--ink)}
-.nav:not(.is-scrolled) .btn:hover{background:var(--gold)}
+.nav .btn{background:var(--wine);color:#fff;animation:pulso 5s ease-out 2s infinite}
+.nav .btn:hover{background:var(--gold);color:var(--ink);animation:none}
+.nav:not(.is-scrolled) .btn{box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+@keyframes pulso{0%,62%{box-shadow:0 0 0 0 rgba(197,154,69,.75)}80%{box-shadow:0 0 0 12px rgba(197,154,69,0)}100%{box-shadow:0 0 0 0 rgba(197,154,69,0)}}
+.nav:not(.is-scrolled) .btn{animation-name:pulso-h}
+@keyframes pulso-h{0%,62%{box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 0 0 0 rgba(197,154,69,.75)}80%{box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 0 0 12px rgba(197,154,69,0)}100%{box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 0 0 0 rgba(197,154,69,0)}}
+@media(prefers-reduced-motion:reduce){.nav .btn{animation:none!important}}
 .hero__mw{position:relative}
 .hero__mw::before{content:"";position:absolute;z-index:-1;top:calc(clamp(40px,4.5vw,64px) + 50% - clamp(20px,2.25vw,32px));bottom:calc(-1*clamp(32px,3vw,48px));left:-50vw;right:-50vw;background:#fff}
 .hero__top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:stretch}
@@ -358,6 +363,7 @@ p,li,dd{text-wrap:pretty}
 .quotes footer img{width:48px;height:48px;border-radius:50%;object-fit:cover}
 .quotes footer b{display:block;font-weight:400}
 .quotes footer span{color:var(--soft)}
+.mani #h-dep{text-align:center}
 @media(max-width:760px){.quotes{grid-template-columns:1fr}}
 
 /* fundadores */
@@ -376,6 +382,7 @@ p,li,dd{text-wrap:pretty}
 /* faq */
 .box{background:var(--beige);border-radius:28px;padding:clamp(32px,5.5vw,80px)}
 .box .steps li::before{background:var(--beige)}
+.box .steps::before{background:rgba(29,29,29,.28)}
 .box .steps li:hover::before{background:var(--wine)}
 .faq.box details{border-color:rgba(29,29,29,.14)}
 .faq.box details:first-child{border-top-color:var(--ink)}
@@ -393,7 +400,8 @@ p,li,dd{text-wrap:pretty}
 /* contato */
 .ct{background:var(--ink);color:#fff}
 .ct__in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:center}
-.ct h2{font-size:clamp(40px,5.2vw,76px);margin-bottom:24px}
+.ct h2{font-size:clamp(34px,4.2vw,60px);margin-bottom:24px}
+.ct h2 .nw{display:block}
 .ct .lead{color:rgba(255,255,255,.72)}
 .ct__alt{margin-top:36px;font-size:15px;color:rgba(255,255,255,.72);display:grid;gap:6px}
 .ct__alt{gap:14px!important}
@@ -492,7 +500,7 @@ html:not(.js) #f-next,html:not(.js) #f-back,html:not(.js) .fstep{display:none}
 <section class="band" id="dores" style="padding-block:clamp(56px,6vw,96px)" aria-labelledby="h-dores">
   <div class="wrap">
     <div class="pain__head pain__head--s rv">
-      <h2 class="h2" id="h-dores">Talvez você se reconheça aqui.</h2>
+      <h2 class="h2" id="h-dores">Talvez você se <span style="color:var(--gold)">reconheça aqui.</span></h2>
       <p class="lead">São as frases que mais ouvimos de quem chega até o estúdio. Nenhuma delas é falta de capacidade. É a marca que não acompanhou o negócio.</p>
     </div>
     <ul class="pains">
@@ -528,7 +536,7 @@ html:not(.js) #f-next,html:not(.js) #f-back,html:not(.js) .fstep{display:none}
       <article class="rv"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="15" cy="15" r="10"/><path d="M22.5 22.5 31 31"/></svg><h3>Diagnóstico da marca</h3><p>O que sua marca precisa, a partir do seu negócio e de como ele é percebido.</p></article>
       <article class="rv"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3v28M3 17h28"/><circle cx="17" cy="17" r="6"/></svg><h3>Estratégia e posicionamento</h3><p>Personalidade, atributos e os caminhos que a marca deve seguir.</p></article>
       <article class="rv"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="3" width="12" height="12"/><circle cx="25" cy="9" r="6"/><path d="M3 31 9 19l6 12zM19 19h12v12H19z"/></svg><h3>Identidade visual completa</h3><p>Logotipo, variações, cores, tipografia e elementos visuais.</p></article>
-      <article class="rv hl"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="5" width="20" height="24" rx="1"/><path d="M11 3h20v24M8 12h10M8 17h10M8 22h6"/></svg><em>Diferencial F/Ale</em><h3>Templates editáveis e agente de IA</h3><p>Posts, apresentações e propostas prontos para adaptar. E um agente de IA treinado na sua marca: cria artes, responde como usar a marca no tom de voz e no design certos, e valida suas peças antes de publicar.</p></article>
+      <article class="rv hl"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="5" width="20" height="24" rx="1"/><path d="M11 3h20v24M8 12h10M8 17h10M8 22h6"/></svg><em>Diferencial F/Ale</em><h3>Templates editáveis e agente de IA</h3><p>Peças prontas para adaptar e um agente de IA da sua marca que cria artes, tira dúvidas e valida o que vai ao ar.</p></article>
       <article class="rv"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="1"/><rect x="13" y="16" width="18" height="12" rx="1"/></svg><h3>Aplicações da marca</h3><p>Sua identidade nos materiais que importam para o dia a dia do negócio.</p></article>
       <article class="rv"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 8C13 5 8 5 3 6v21c5-1 10-1 14 2 4-3 9-3 14-2V6c-5-1-10-1-14 2zM17 8v21"/></svg><h3>Guia de uso</h3><p>Como usar cores, fontes, logos e elementos sem perder a consistência.</p></article>
     </div>
@@ -539,7 +547,7 @@ html:not(.js) #f-next,html:not(.js) #f-back,html:not(.js) .fstep{display:none}
 <section class="band" id="projetos" style="padding-top:0" aria-labelledby="h-pj">
   <div class="wrap">
     <div class="pj__head rv">
-      <h2 class="h2" id="h-pj">Marcas que saíram<br>do nosso estúdio.</h2>
+      <h2 class="h2" id="h-pj"><span style="color:var(--wine)">Marcas</span> que saíram<br>do nosso estúdio.</h2>
       <a class="link" href="#contato">Vamos construir sua marca? →</a>
     </div>
     <div class="grid"><a class="rv" href="/projetos/casa-eurico"><figure><img src="assets/img/casa-eurico-1200.webp" srcset="assets/img/casa-eurico-800.webp 800w, assets/img/casa-eurico-1200.webp 1200w" sizes="(max-width:760px) 100vw, 66vw" alt="Painel de cartazes da Casa Eurico em vermelho, rosa e branco" width="1200" height="800" loading="lazy" decoding="async"></figure><div><b>Casa Eurico</b><span>Ver projeto →</span></div></a><a class="rv" href="/projetos/lucas-martins"><figure><img src="assets/img/lucas-martins-1200.webp" srcset="assets/img/lucas-martins-800.webp 800w, assets/img/lucas-martins-1200.webp 1200w" sizes="(max-width:760px) 100vw, 66vw" alt="Caderno com a identidade visual do psicólogo Lucas Martins" width="1200" height="800" loading="lazy" decoding="async"></figure><div><b>Lucas Martins</b><span>Ver projeto →</span></div></a><a class="rv" href="/projetos/ds-contabil"><figure><img src="assets/img/ds-contabil-1200.webp" srcset="assets/img/ds-contabil-800.webp 800w, assets/img/ds-contabil-1200.webp 1200w" sizes="(max-width:760px) 100vw, 66vw" alt="Ecobag da DS Contábil com o logo em amarelo-limão" width="1200" height="800" loading="lazy" decoding="async"></figure><div><b>DS Contábil</b><span>Ver projeto →</span></div></a><a class="rv" href="/projetos/itaca"><figure><img src="assets/img/itaca-1200.webp" srcset="assets/img/itaca-800.webp 800w, assets/img/itaca-1200.webp 1200w" sizes="(max-width:760px) 100vw, 66vw" alt="Notebook exibindo a identidade visual de Itaca" width="1200" height="800" loading="lazy" decoding="async"></figure><div><b>Itaca</b><span>Ver projeto →</span></div></a><a class="rv" href="/projetos/equilibre"><figure><img src="assets/img/equilibre-1200.webp" srcset="assets/img/equilibre-800.webp 800w, assets/img/equilibre-1200.webp 1200w" sizes="(max-width:760px) 100vw, 66vw" alt="Tablet com a identidade visual da Equilibre" width="1200" height="800" loading="lazy" decoding="async"></figure><div><b>Equilibre</b><span>Ver projeto →</span></div></a><a class="rv" href="/projetos/festival-iguassu-inova"><figure><img src="assets/img/festival-iguassu-inova-1200.webp" srcset="assets/img/festival-iguassu-inova-800.webp 800w, assets/img/festival-iguassu-inova-1200.webp 1200w" sizes="(max-width:760px) 100vw, 66vw" alt="Identidade visual do Festival Iguassu Inova aplicada no painel do palco" width="1200" height="800" loading="lazy" decoding="async"></figure><div><b>Festival Iguassu Inova</b><span>Ver projeto →</span></div></a><a class="rv" href="/projetos/smiles"><figure><img src="assets/img/smiles-1200.webp" srcset="assets/img/smiles-800.webp 800w, assets/img/smiles-1200.webp 1200w" sizes="(max-width:760px) 100vw, 66vw" alt="Tablet com peça para Gol e Smiles" width="1200" height="800" loading="lazy" decoding="async"></figure><div><b>Smiles</b><span>Ver projeto →</span></div></a><a class="rv" href="/projetos/deboo"><figure><img src="assets/img/deboo-1200.webp" srcset="assets/img/deboo-800.webp 800w, assets/img/deboo-1200.webp 1200w" sizes="(max-width:760px) 100vw, 66vw" alt="Monitor exibindo a apresentação da Deboo em preto e verde neon" width="1200" height="800" loading="lazy" decoding="async"></figure><div><b>Deboo</b><span>Ver projeto →</span></div></a></div>
@@ -564,14 +572,14 @@ html:not(.js) #f-next,html:not(.js) #f-back,html:not(.js) .fstep{display:none}
       <p class="lead">Um estúdio pequeno de propósito. Quem conversa com você no diagnóstico é quem desenha a sua marca.</p>
     </div>
     <article class="person rv" tabindex="0">
-      <figure><img src="assets/img/socia-fernanda-800.webp" alt="Fernanda Molinaro" loading="lazy"></figure>
-      <h3>Fernanda Molinaro</h3><small>Especialista em Estratégia de Marca</small>
+      <figure><img src="assets/img/socia-fernanda-800.webp" alt="Fernanda Fenille" loading="lazy"></figure>
+      <h3>Fernanda Fenille</h3><small>Especialista em Estratégia de Marca</small>
       <p>Com mais de uma década de experiência em design e branding, acredito que marcas fortes nascem de estratégia, sensibilidade e propósito. Desenvolvo identidades visuais e projetos digitais que traduzem a essência de cada negócio em marcas autênticas, consistentes e capazes de criar conexões verdadeiras com as pessoas.</p>
     </article>
     <article class="person rv" tabindex="0">
       <figure><img src="assets/img/socio-alexandre-800.webp" alt="Alexandre Santos" loading="lazy"></figure>
       <h3>Alexandre Santos</h3><small>Especialista em Marcas e Design</small>
-      <p>Comecei a criar aos 11 anos, e desde então o design se tornou parte da minha forma de enxergar e transformar ideias. Formado em Publicidade e Propaganda, ao longo de mais de duas décadas desenvolvi projetos de identidade visual, comunicação e digital para marcas como Unilever, Danone, Sicredi e Instituto Ânima.</p>
+      <p>Crio há 16 anos, e desde então o design se tornou parte da minha forma de enxergar e transformar ideias. Formado em Publicidade e Propaganda, ao longo de mais de duas décadas desenvolvi projetos de identidade visual, comunicação e digital para marcas como Unilever, Danone, Sicredi e Instituto Ânima.</p>
     </article>
   </div>
 </section>
@@ -594,7 +602,7 @@ html:not(.js) #f-next,html:not(.js) #f-back,html:not(.js) .fstep{display:none}
 <section class="band ct" id="contato" aria-labelledby="h-ct">
   <div class="wrap ct__in">
     <div>
-      <h2 id="h-ct">Vamos falar sobre a sua marca?</h2>
+      <h2 id="h-ct">Vamos falar sobre <span class="nw">a sua marca?</span></h2>
       <p class="lead">Conte um pouco sobre o seu negócio. Não precisa saber exatamente qual serviço procura: diga o que está acontecendo e onde quer chegar.</p>
       <div class="ct__alt"><a href="mailto:ola@estudiofale.com.br" aria-label="E-mail: ola@estudiofale.com.br"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>ola@estudiofale.com.br</span></a><a href="https://www.instagram.com/estudiofale" aria-label="Instagram: @estudiofale"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><span>@estudiofale</span></a></div>
     </div>

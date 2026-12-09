@@ -17,7 +17,7 @@
 @font-face{font-family:Passeio;src:url(assets/fonts/Passeio-Light.ttf) format("truetype");font-weight:300;font-display:swap}
 @font-face{font-family:Passeio;src:url(assets/fonts/Passeio-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:Passeio;src:url(assets/fonts/Passeio-ExtraBold.ttf) format("truetype");font-weight:800;font-display:swap}
-:root{color-scheme:light;--bg:#fff;--ink:#1D1D1D;--soft:#5d5b57;--line:#e6e3de;--mist:#f6f5f2;--wine:#7A1531;--gold:#C59A45;--g:max(5vw,16px,env(safe-area-inset-left,0px));--gr:max(5vw,16px,env(safe-area-inset-right,0px))}
+:root{color-scheme:light;--bg:#fff;--ink:#1D1D1D;--soft:#5d5b57;--line:#e6e3de;--mist:#f6f5f2;--wine:#7A1531;--beige:#ECE6DA;--gold:#C59A45;--g:max(5vw,16px,env(safe-area-inset-left,0px));--gr:max(5vw,16px,env(safe-area-inset-right,0px))}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 Passeio,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -49,7 +49,7 @@ p,li,dd{text-wrap:pretty}
 @media(max-width:900px){.nav ul{display:none}.nav .btn{margin-left:auto}}
 
 /* hero */
-.hero{position:relative;isolation:isolate;overflow:hidden;padding-bottom:clamp(32px,3vw,48px);margin-top:-77px;padding-top:calc(77px + clamp(40px,5vw,80px));background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjYgMzcwIj48ZyBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9Ii4wNSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTMgOTMpIHNjYWxlKC41KSI+PHBhdGggZD0iTTgxLjgxLDc1LjkxYy0uOTgtMjMuOTgtLjQyLTQ1LjU5LDE5LjAxLTYyLjE3LDI1LjM0LTIxLjYxLDcyLjU1LTE4LjU1LDgxLjY2LDE3Ljc1LDEuMzYuMTkuNzYtLjE2Ljk5LS43NCwxLjE0LTIuODYsMS45LTUuNzMsMy4zNy04LjQ4LDE3LjUzLTMyLjY4LDcyLjMzLTI3LjQ1LDg5Ljk4LDIuOTYsOS44NywxNy4wMSw2LjcxLDM1LjM3LDcuNTMsNTQuMTUuNC41NywxMS42OS43NCwxMy44NC45NiwyNy45OSwyLjg0LDY1LjAxLDE5LjQ5LDY3LjM5LDUxLjU1LDIuNjMsMzUuNTUtMjkuMDEsNTUuNDQtNjAuOTUsNTcuMDQtNjcuMzYsMy4zOC0xMDUuNzgtMzYuMzctMTIxLjE2LTk4LjUxLS4yMS0uODMuNDktMS40NC0xLTEuMiwwLC44Ni4wNiwxLjczLS4xMywyLjU5LTEwLjEsNDUuNDUtNDEuMjcsODYuMzItODguNjEsOTUuOTZsLTkuNDcsMS42M2M0My43NSw0LjMxLDc3LjU5LDM1LjgxLDkyLjY1LDc1Ljg4bDYuMywyMC4zNWM4LjAyLTM4LjIzLDMyLjkzLTc0LjcxLDcwLjItODkuMiwzNC41OC0xMy40NCwxMDQuNzYtOS44MSwxMTIuMDIsMzYuNzcsNS45LDM3Ljg3LTM0LjY4LDU4LjU5LTY2Ljc1LDYwLjMyLTIuMTkuMTItMTMuNy0uNDUtMTQuMzQuNDcuMzMsMTcuMTgtLjY4LDMzLjAzLTkuNjksNDguMDUtMjEuNTUsMzUuOTYtNzkuMDEsMzkuNzMtOTEuNDUtNS4wOC0xLjc3LDMuNzYtMi44Niw3LjcyLTQuOTMsMTEuMzYtMTQuNjEsMjUuNjctNDkuNTksMjcuMTctNzEuNzcsMTAuNTYtMzYuMjUtMjcuMTUtMjEuODMtNzcuNDUtMjQuNy0xMTYuNDQtLjU1LTcuNTEtMy41Mi0xMy4xNy05LjczLTE3LjQxLTIuMjctMS41NS01Ljg0LTIuNjgtNy43My00LjExLS41Ni0uNDMtMS4wMS0uNTEtLjgyLTEuNGg1OS43MXYxLjQ3Yy04Ljg2LDEuOS0xNi4wNyw2LjY4LTE3LjcxLDE2LjEtMi4yLDEyLjU5LS42OCwzNC43NS0uNTcsNDguMzMuMTIsMTQuMjItMS4wNSwyOS44NywzLjEyLDQzLjc2LDE0LjEyLDQ3LDcwLjMsMzUuOTcsNzEuNDQtMTIuNjcsMS4yMS01MS41LTQ5LjU5LTExNS41Mi0xMDEuNS0xMjIuMS01Ny40Ny03LjI4LTc1LjU2LDU5LjQ3LTI3LjE2LDg2LjM4LDkuMDcsNS4wNSwxOS4xLDcuMzQsMjkuNDUsNy44MmwtLjQ5LDQuNDRjLTI3LjE4LDEuOS01OC44OS02LjczLTczLjMtMzEuNTgtMjAuMTEtMzQuNjcsOS40NS02NS4yMSw0My4xNy03MC44NGwxMC4zOC0xLjdjLTMyLjAzLS42My02NS4yNS0yNS4yLTU5LjA4LTYwLjMyLDUuMTktMjkuNTksMzguNjItNDUuNDIsNjUuNzUtNDguMjUsMjguMjctMi45NCw2MS4wNSw2LjQ0LDg0LjYzLTEzLjMzdjQ3Ljg3Yy0xLjc2LTIuMTgtMi42My01LjEtNC4wNS03LjU1LTguMDUtMTMuODktMTkuODgtMTkuNjktMzUuNjktMjEuMDdoLTYuNDJzLS4yNSw0OS4xMi0uMjUsNDkuMTJjLjQ3LDEuODUuMzUsMy44My43Myw1LjY4LDEuOSw5LjEsOC45MiwxMy41MiwxNy41NSwxNS4yOHYxLjQ3aC01OS43MXYtMS40N2M2LjczLTIsMTMuNjMtNi43NywxNi4zNy0xMy41LjU2LTEuMzcsMS44OS01Ljc1LDEuODktN3YtNTAuMDljLTI4LjA0LS41Ny01Ni42NSwyMS43Ny01OC43NSw1MC41Ni0yLjcxLDM3LjMsMzAuNDUsNTQuOTYsNjMuNjgsNDUuNDIsNTIuOTMtMTUuMiw5Ni44Mi04MCw5Mi43Ny0xMzQuNzItMy4yNC00My44Mi02MS43OC00OC44OS03Mi41LTYuMzgtMi44NCwxMS4yNi0xLjc1LDIzLjctMi4wMSwzNS4yNWgtMjMuMTlaTTI4NC4xNSw4Ni4wMnY0Ny4zOGMwLDEuNjEuNjgsNS41NiwxLjEzLDcuMjYsMi4wMiw3LjU3LDkuNjksMTMuMzMsMTYuODQsMTUuNjRsLjI5LDEuNTJoLTU5Ljcxdi0xLjQ3YzEwLjI2LTIuMDUsMTcuMjgtNy42MSwxOC4yNS0xOC41MiwxLjUzLTE3LjE3LS40NS0zNy44NC0uNTMtNTUuMjYtLjA3LTEzLjgyLDIuMDctMjguMDEtMS4xOC00MS43MS0xMC4wMi00Mi4yMS02OS43NS0zOC41OC03Mi44Miw3LjE0LTMuNjUsNTQuMzUsNDAuMSwxMTguMTksOTIuNDIsMTMzLjY0LDM0LjE1LDEwLjA5LDY2Ljg3LTguMyw2NC4wNi00Ni4yOS0yLjA1LTI3LjczLTMwLjg2LTQ5LjkyLTU3Ljc0LTQ5Ljg3LS41OCwwLS42NC4wMy0xLjAxLjU0Wk0yMTkuOTksMzEwLjgxdi00My45Mmw2LjE2LDguNGM5LjU3LDEwLjA4LDI2LjY1LDEyLjY2LDM5Ljk2LDEzLjMzLDIwLjI4LDEuMDIsMzcuMzQuNTgsNTQuNDEtMTEuMjYsNDAuMzktMjguMDEsMjMuMjctODYuMTQtMjcuMjUtODMuNTEtNTUuMzgsMi44OC0xMTIuNzIsNzQuNzgtMTA2LjI5LDEyOC45OCw0Ljc3LDQwLjE5LDUxLjY2LDUxLjE0LDY4LjYyLDEyLjQ5LDYuMDMtMTMuNzQsNS41Mi0yOC4wNSw1LjM1LTQyLjc4LTQuNTcuMjItOC45OS0uNzYtMTMuNTctLjQ5LTguNDIuNS0xNi4wOCwzLjUxLTIxLjczLDkuODZsLTUuNjcsOC44OVoiLz48cGF0aCBkPSJNMTQ0LDMxMC44MWwtNC43My03Ljg1Yy0zLjMtNC44Ni0xMi44LTExLjM5LTE4LjcxLTExLjM5aC0xMy41N2wuMjktNC41YzguNDEtMS4xNiwxNy4zNC0yLjY2LDI0LjU0LTcuNDQsNS4wNy0zLjM3LDguNTEtOC4wMSwxMi4xOC0xMi43NHY0My45MloiLz48cGF0aCBkPSJNMjE1LjA2LDY3LjAyYzUuOTksNC43OSwxMi41OSw4LjgzLDIwLjEzLDEwLjcyLDguMDYsMi4wMSwxNi41MiwxLjg4LDI0Ljc4LDIuMTF2NS4xNWMtLjA4LjUzLTYuMi43MS03LjEuODMtMTQuMTYsMS45Ni0yNS43Niw2Ljg3LTMzLjI4LDE5LjUzbC00LjU0LDkuMDN2LTQ3LjM4WiIvPjxwYXRoIGQ9Ik0zMDIuNDEsMjE5LjUxYzEuMDYuOTItNS43NSwzLjg0LTYuMzgsNC4yMy02Ljk5LDQuMzYtMTEuODgsMTAuNDgtMTEuODgsMTkuMjF2NDEuMjFoLTIzLjE5di00NS4xNmMwLTEuMDQtMS4xNC00LjYxLTEuNi01LjgtMi41Mi02LjY1LTkuODYtMTEuMDItMTYuNjYtMTIuMjJ2LTEuNDdoNTkuNzFaIi8+PC9nPjwvc3ZnPg==") center top/150px 152px repeat,var(--wine);color:#fff}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding-bottom:clamp(32px,3vw,48px);margin-top:-77px;padding-top:calc(77px + clamp(40px,5vw,80px));background:var(--wine);color:#fff}
 .hero h1{color:#fff}
 .hero h1 em{color:var(--gold)!important}
 .hero .lead{color:rgba(255,255,255,.82)}
@@ -64,7 +64,8 @@ p,li,dd{text-wrap:pretty}
 .nav:not(.is-scrolled) .btn:hover{background:var(--gold)}
 .hero__mw{position:relative}
 .hero__mw::before{content:"";position:absolute;z-index:-1;top:calc(clamp(40px,4.5vw,64px) + 50% - clamp(20px,2.25vw,32px));bottom:calc(-1*clamp(32px,3vw,48px));left:-50vw;right:-50vw;background:#fff}
-.hero__top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:end}
+.hero__top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:stretch}
+@media(min-width:861px){.hero__top .hero__side{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:24px;padding:.5em 0 .3em}.hero__top .hero__side>*{margin:0!important}}
 .hero h1{font-size:clamp(36px,4.6vw,72px);line-height:1.02;letter-spacing:-.03em}
 .hero h1 em{font-style:normal;color:var(--wine)}
 .hero__side p{margin:0 0 28px}
@@ -182,6 +183,12 @@ p,li,dd{text-wrap:pretty}
 @media(max-width:600px){.duo{grid-template-columns:1fr}}
 
 /* faq */
+.box{background:var(--beige);border-radius:28px;padding:clamp(32px,5.5vw,80px)}
+.box .steps li::before{background:var(--beige)}
+.box .steps li:hover::before{background:var(--wine)}
+.faq.box details{border-color:rgba(29,29,29,.14)}
+.faq.box details:first-child{border-top-color:var(--ink)}
+@media(max-width:600px){.box{border-radius:20px;padding:36px 22px}}
 .faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(32px,6vw,100px)}
 .faq details{border-bottom:1px solid var(--line)}
 .faq details:first-child{border-top:1px solid var(--ink)}
@@ -198,7 +205,10 @@ p,li,dd{text-wrap:pretty}
 .ct h2{font-size:clamp(40px,5.2vw,76px);margin-bottom:24px}
 .ct .lead{color:rgba(255,255,255,.72)}
 .ct__alt{margin-top:36px;font-size:15px;color:rgba(255,255,255,.72);display:grid;gap:6px}
-.ct__alt a{color:#fff}
+.ct__alt{gap:14px!important}
+.ct__alt a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:12px;justify-self:start}
+.ct__alt a:hover span{text-decoration:underline}
+.ct__alt svg{width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:1.5;flex:none}
 form{display:grid;gap:18px}
 .f label,.f legend{display:block;font-size:14px;font-weight:400;margin-bottom:8px;color:rgba(255,255,255,.82)}
 .f input,.f textarea{width:100%;font:300 16px/1.4 Passeio,sans-serif;color:#fff;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.35);padding:10px 0;border-radius:0;transition:border-color .2s}
@@ -217,6 +227,20 @@ fieldset.f{border:0;padding:0;margin:0}
 .hp{position:absolute;left:-9999px}
 .ct .btn{background:#fff;color:var(--ink);justify-self:start;margin-top:6px}
 .ct .btn:hover{background:var(--gold);color:var(--ink)}
+.step{display:grid;gap:inherit}
+.js .step[data-step="2"]{display:none}
+.js #form.on2 .step[data-step="1"]{display:none}
+.js #form.on2 .step[data-step="2"]{display:grid}
+html:not(.js) #f-next,html:not(.js) #f-back,html:not(.js) .fstep{display:none}
+.fstep{margin:0;display:flex;align-items:center;gap:14px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.fstep b{color:var(--gold);font-weight:800}
+.fbar{flex:1;max-width:160px;height:2px;background:rgba(255,255,255,.18);position:relative}
+.fbar i{position:absolute;inset:0 50% 0 0;background:var(--gold);transition:right .35s}
+#form.on2 .fbar i{right:0}
+.facts{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.facts .btn{margin-top:0}
+.back{background:none;border:0;color:rgba(255,255,255,.72);font:inherit;font-size:15px;cursor:pointer;padding:8px 0}
+.back:hover{color:#fff}
 .st{min-height:1.4em;margin:0;font-size:15px;color:#ffb3b3}
 .done{border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:36px}
 .done h3{font-size:30px;margin-bottom:12px}
@@ -292,7 +316,7 @@ fieldset.f{border:0;padding:0;margin:0}
 </section>
 
 <section class="band" id="processo" aria-labelledby="h-proc">
-  <div class="wrap">
+  <div class="wrap box">
     <div class="pain__head rv">
       <h2 class="h2" id="h-proc">Do diagnóstico à marca em uso.</h2>
       <p class="lead">Um processo direto, sem meses de reunião. Você participa das decisões importantes e recebe tudo pronto para usar.</p>
@@ -362,7 +386,7 @@ fieldset.f{border:0;padding:0;margin:0}
 </section>
 
 <section class="band" id="perguntas" style="padding-top:0" aria-labelledby="h-faq">
-  <div class="wrap faq">
+  <div class="wrap faq box">
     <h2 class="h2 rv" id="h-faq">Dúvidas frequentes.</h2>
     <div class="rv">
       <details><summary>O que torna a identidade visual estratégica?</summary><p>Antes de criar, entendemos o seu negócio, os seus públicos e o que ele precisa comunicar. Esse direcionamento orienta o logotipo, as cores, a tipografia e as aplicações. Cada escolha visual tem uma razão.</p></details>
@@ -381,17 +405,22 @@ fieldset.f{border:0;padding:0;margin:0}
     <div>
       <h2 id="h-ct">Vamos falar sobre a sua marca?</h2>
       <p class="lead">Conte um pouco sobre o seu negócio. Não precisa saber exatamente qual serviço procura: diga o que está acontecendo e onde quer chegar.</p>
-      <div class="ct__alt"><span>Prefere e-mail? <a href="mailto:ola@estudiofale.com.br">ola@estudiofale.com.br</a></span><span>Instagram <a href="https://www.instagram.com/estudiofale">@estudiofale</a></span></div>
+      <div class="ct__alt"><a href="mailto:ola@estudiofale.com.br" aria-label="E-mail: ola@estudiofale.com.br"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>ola@estudiofale.com.br</span></a><a href="https://www.instagram.com/estudiofale" aria-label="Instagram: @estudiofale"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><span>@estudiofale</span></a></div>
     </div>
     <div>
       <form id="form" novalidate data-endpoint="/api/contato">
         <div class="hp" aria-hidden="true"><label>Não preencha <input type="text" name="site_empresa" tabindex="-1" autocomplete="off"></label></div>
         <input type="hidden" name="origem" value="home">
+        <p class="fstep" aria-live="polite"><b id="fstep-n">1</b> de 2 <span class="fbar"><i></i></span></p>
+        <div class="step" data-step="1">
         <div class="two">
           <div class="f"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" autocomplete="name" required></div>
           <div class="f"><label for="f-contato">E-mail ou WhatsApp</label><input id="f-contato" name="contato" autocomplete="email" required></div>
         </div>
         <div class="f"><label for="f-negocio">Nome e segmento do negócio</label><input id="f-negocio" name="negocio" autocomplete="organization" required></div>
+        <button class="btn" type="button" id="f-next">Continuar <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="step" data-step="2">
         <fieldset class="f" id="f-momento"><legend>Em que momento ele está?</legend><div class="chips">
           <label><input type="radio" name="momento" value="Estou começando um novo negócio"><span>Estou começando</span></label>
           <label><input type="radio" name="momento" value="Já estou no mercado, mas preciso construir uma presença mais profissional"><span>Preciso de uma presença mais profissional</span></label>
@@ -401,7 +430,8 @@ fieldset.f{border:0;padding:0;margin:0}
         <div class="f"><label for="f-projeto">O que você gostaria de construir ou transformar?</label><textarea id="f-projeto" name="projeto" rows="3" required></textarea></div>
         <div class="f"><label for="f-link">Site ou Instagram (opcional)</label><input id="f-link" name="link" inputmode="url"></div>
         <p class="st" id="st" role="alert"></p>
-        <button class="btn" type="submit">Enviar <span aria-hidden="true">→</span></button>
+        <div class="facts"><button class="back" type="button" id="f-back">← Voltar</button><button class="btn" type="submit" id="f-send">Enviar <span aria-hidden="true">→</span></button></div>
+        </div>
       </form>
       <div class="done" id="done" hidden tabindex="-1"><h3>Recebemos a sua mensagem.</h3><p>A gente responde em até 2 dias úteis. Enquanto isso, dá uma olhada no nosso <a href="https://www.instagram.com/estudiofale" style="color:#fff">Instagram</a>.</p></div>
     </div>
@@ -412,7 +442,6 @@ fieldset.f{border:0;padding:0;margin:0}
 <footer class="foot">
   <div class="foot__in">
     <a class="foot__logo" href="#topo" aria-label="Estúdio F/Ale"><svg viewBox="0 0 511.75 78.96" fill="currentColor" aria-hidden="true" focusable="false"><path d="M190.59,0h46.04v7.4h-33.34v26.67h29.48v7.5h-29.48v32.09h-12.71V0Z"/><path d="M280.87,0h4.58l-23.38,78.96h-4.67L280.87,0Z"/><path d="M331.53,0h10.83l29.48,73.65h-13.96l-7.08-18.34h-33.13l-7.19,18.34h-8.33L331.53,0ZM347.99,47.92l-13.65-35.11-13.75,35.11h27.4Z"/><path d="M392.99,0h12.71v66.26h33.75v7.4h-46.46V0Z"/><path d="M463.62,0h47.09v7.4h-34.38v24.59h30.52v7.5h-30.52v26.77h35.42v7.4h-48.13V0Z"/><path d="M0,31.48h13.63v2.14H3.68v7.12h8.84v2.17H3.68v7.75h10.25v2.14H0v-21.32Z"/><path d="M20.72,51.05v-4.74h1.81c0,1.67.43,2.89,1.28,3.67.85.77,2.12,1.16,3.79,1.16,1.51,0,2.67-.37,3.5-1.1.82-.73,1.24-1.65,1.24-2.76,0-.95-.29-1.66-.86-2.14s-1.45-.87-2.64-1.18l-2.84-.75c-3.5-.86-5.25-2.77-5.25-5.73,0-1.19.31-2.25.94-3.2.62-.94,1.51-1.69,2.65-2.23,1.15-.54,2.48-.81,4.01-.81,1.13,0,2.24.14,3.33.42,1.1.28,2.1.68,3,1.21v4.52h-1.78c0-1.47-.38-2.54-1.15-3.23-.76-.68-1.89-1.02-3.38-1.02-1.37,0-2.42.33-3.15,1-.73.66-1.1,1.5-1.1,2.5,0,.86.26,1.53.77,1.99.51.46,1.25.82,2.22,1.09l2.83.72c1.83.5,3.25,1.19,4.27,2.07,1.02.87,1.52,2.18,1.52,3.91,0,1.29-.33,2.43-1,3.44-.66,1.01-1.6,1.79-2.82,2.35-1.22.56-2.64.84-4.27.84-2.59,0-4.91-.66-6.94-1.99Z"/><path d="M48.59,33.62h-7.69v-2.14h19.06v2.14h-7.69v19.18h-3.68v-19.18Z"/><path d="M70.21,52c-1.35-.69-2.41-1.72-3.2-3.09-.78-1.37-1.18-3.02-1.18-4.95v-12.49h3.68v12.52c0,2.29.54,4.03,1.61,5.22,1.08,1.19,2.48,1.78,4.21,1.78s3.17-.59,4.25-1.78c1.09-1.19,1.63-2.93,1.63-5.22v-12.52h2.2v12.52c0,1.89-.36,3.51-1.07,4.87-.71,1.36-1.72,2.39-3.03,3.11s-2.82,1.07-4.55,1.07-3.21-.35-4.55-1.04ZM76.31,25.93h4.58l-6.27,3.89h-2.02l3.71-3.89Z"/><path d="M91.2,31.48h7.81c2.03,0,3.85.45,5.44,1.34,1.6.89,2.84,2.15,3.72,3.77.88,1.62,1.33,3.47,1.33,5.56s-.44,3.91-1.33,5.52c-.89,1.61-2.13,2.87-3.72,3.77-1.6.9-3.41,1.36-5.44,1.36h-7.81v-21.32ZM98.9,50.66c1.37,0,2.57-.35,3.6-1.04,1.03-.69,1.83-1.68,2.4-2.96.56-1.28.84-2.78.84-4.51s-.28-3.27-.84-4.55c-.56-1.29-1.36-2.27-2.4-2.96-1.04-.68-2.24-1.03-3.6-1.03h-4.01v17.04h4.01Z"/><path d="M116.66,31.48h3.68v21.32h-3.68v-21.32Z"/><path d="M132.76,51.67c-1.59-.91-2.86-2.2-3.82-3.86-.96-1.66-1.43-3.55-1.43-5.69s.48-4,1.43-5.66c.95-1.66,2.23-2.94,3.82-3.86,1.59-.91,3.31-1.37,5.16-1.37s3.57.46,5.17,1.37c1.6.92,2.88,2.2,3.83,3.86.95,1.66,1.43,3.55,1.43,5.69s-.48,4-1.43,5.65c-.96,1.66-2.23,2.95-3.83,3.86-1.6.92-3.31,1.37-5.14,1.37s-3.6-.46-5.19-1.37ZM132.31,46.9c.58,1.36,1.37,2.4,2.35,3.12s2.08,1.09,3.29,1.09,2.3-.35,3.29-1.06c.98-.7,1.76-1.73,2.34-3.08.57-1.35.86-2.96.86-4.83s-.29-3.42-.88-4.78c-.58-1.36-1.37-2.4-2.37-3.12-1-.72-2.09-1.09-3.27-1.09s-2.3.35-3.29,1.06-1.76,1.73-2.34,3.09-.86,2.96-.86,4.81.29,3.42.88,4.78Z"/></svg></a>
-    <nav aria-label="Rodapé"><a href="#projetos">Projetos</a><a href="#quem">Quem faz</a><a href="https://www.instagram.com/estudiofale">Instagram</a><a href="mailto:ola@estudiofale.com.br">ola@estudiofale.com.br</a></nav>
     <span>© 2026 Estúdio F/Ale</span>
   </div>
 </footer>
@@ -440,13 +469,19 @@ fieldset.f{border:0;padding:0;margin:0}
   const isContact=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)||v.replace(/\D/g,'').length>=10;
   const checks={nome:v=>v.trim().length>=2,contato:v=>isContact(v.trim()),negocio:v=>v.trim().length>=2,projeto:v=>v.trim().length>=10};
   form.addEventListener('input',e=>{const f=e.target.closest('.f');if(f)f.classList.remove('bad')});
+  const s1=['nome','contato','negocio'],fn=document.getElementById('fstep-n');
+  const go=n=>{form.classList.toggle('on2',n===2);fn.textContent=n;st.textContent=''};
+  const valid=keys=>{let first=null;for(const k of keys){const ok=checks[k](form.elements[k].value||'');form.elements[k].closest('.f').classList.toggle('bad',!ok);if(!ok&&!first)first=form.elements[k]}return first};
+  document.getElementById('f-next').addEventListener('click',()=>{const f=valid(s1);if(f){st.textContent='Confira os campos marcados.';f.focus();return}go(2);form.querySelector('#f-momento input').focus()});
+  document.getElementById('f-back').addEventListener('click',()=>{go(1);form.elements.nome.focus()});
   form.addEventListener('submit',e=>{
     e.preventDefault();st.textContent='';
+    if(!form.classList.contains('on2')){document.getElementById('f-next').click();return}
     const d=Object.fromEntries(new FormData(form));let first=null;
     for(const k in checks){const ok=checks[k](d[k]||'');const f=form.elements[k].closest('.f');f.classList.toggle('bad',!ok);if(!ok&&!first)first=form.elements[k]}
     const mo=document.getElementById('f-momento');mo.classList.toggle('bad',!d.momento);if(!d.momento&&!first)first=mo.querySelector('input');
-    if(first){st.textContent='Confira os campos marcados.';first.focus();return}
-    const btn=form.querySelector('button');btn.disabled=true;btn.firstChild.textContent='Enviando… ';
+    if(first){if(s1.includes(first.name))go(1);st.textContent='Confira os campos marcados.';first.focus();return}
+    const btn=document.getElementById('f-send');btn.disabled=true;btn.firstChild.textContent='Enviando… ';
     const live=/estudiofale\.com\.br$|vercel\.app$|^localhost$|^127\./.test(location.hostname);
     const req=live?fetch(form.dataset.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(r=>{if(!r.ok)return r.json().catch(()=>({})).then(j=>{throw new Error(j.erro||'')})}):Promise.reject(new Error('preview'));
     req.then(()=>{form.hidden=true;done.hidden=false;done.focus()})

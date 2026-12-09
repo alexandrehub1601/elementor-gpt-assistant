@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Estúdio F/Ale</title>
+<meta name="description" content="Identidade visual estratégica para negócios que cresceram e precisam de uma marca à altura. Diagnóstico, estratégia, identidade, templates editáveis e guia de uso.">
+<link rel="icon" href="assets/logo/simbolo-fale.svg">
+<style>
+/* VOICE  occasion, hushed: a studio's own front door, confident and quiet
+   IDEA   a brand guidelines book: white pages, fine rules, specimens, one wine accent
+   PICTURE the studio's real projects running edge to edge under the headline
+   COLOUR pure white ground, ink #1D1D1D, wine #7A1531 leads accents, gold #C59A45 tiny touches
+   TYPE   Passeio (house face) extra bold for display, light/regular for text
+   LAYOUT laptop: headline across the top, wide row of project covers below; phone: same order stacked */
+@font-face{font-family:Passeio;src:url(assets/fonts/Passeio-Light.ttf) format("truetype");font-weight:300;font-display:swap}
+@font-face{font-family:Passeio;src:url(assets/fonts/Passeio-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Passeio;src:url(assets/fonts/Passeio-ExtraBold.ttf) format("truetype");font-weight:800;font-display:swap}
+:root{color-scheme:light;--bg:#fff;--ink:#1D1D1D;--soft:#5d5b57;--line:#e6e3de;--mist:#f6f5f2;--wine:#7A1531;--beige:#ECE6DA;--gold:#C59A45;--g:max(5vw,16px,env(safe-area-inset-left,0px));--gr:max(5vw,16px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 Passeio,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-weight:800;line-height:1.04;letter-spacing:-.025em;margin:0;text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding-block:clamp(72px,9vw,136px);padding-left:var(--g);padding-right:var(--gr)}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:99;background:var(--ink);color:#fff;padding:10px 14px}
+.btn{display:inline-flex;align-items:center;gap:.6em;background:var(--ink);color:#fff;text-decoration:none;font:400 16px/1 Passeio,sans-serif;padding:18px 26px;border-radius:999px;border:0;cursor:pointer;transition:background .25s,transform .25s}
+.btn:hover,.btn:focus-visible{background:var(--wine)}
+.btn span{transition:transform .25s}.btn:hover span{transform:translateX(4px)}
+.link{font-weight:400;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.lead{font-size:clamp(17px,1.25vw,20px);color:var(--soft);max-width:36em}
+.h2{font-size:clamp(34px,4.6vw,64px)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:transparent;border-bottom:1px solid transparent;transition:border-color .3s,background .3s;padding-left:var(--g);padding-right:var(--gr)}
+.nav.is-scrolled{border-color:var(--line);background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav__in{max-width:1240px;margin:auto;display:flex;align-items:center;gap:32px;height:76px}
+.nav__logo{width:132px;color:var(--ink);display:block;transition:color .3s}
+.nav__logo svg{width:100%;height:auto;display:block}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{text-decoration:none;font-size:15px;font-weight:400;color:var(--soft);transition:color .2s}
+.nav ul a:hover{color:var(--ink)}
+.nav .btn{padding:13px 20px;font-size:15px}
+@media(max-width:900px){.nav ul{display:none}.nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;isolation:isolate;overflow:hidden;padding-bottom:clamp(32px,3vw,48px);margin-top:-77px;padding-top:calc(77px + clamp(40px,5vw,80px));background:var(--wine);color:#fff}
+.hero h1{color:#fff}
+.hero h1 em{color:var(--gold)!important}
+.hero .lead{color:rgba(255,255,255,.82)}
+.hero__note{color:rgba(255,255,255,.72)!important}
+.hero .btn{background:#fff;color:var(--ink)}
+.hero .btn:hover,.hero .btn:focus-visible{background:var(--gold);color:var(--ink)}
+.hero :focus-visible{outline-color:#fff}
+.nav:not(.is-scrolled) .nav__logo{color:#fff}
+.nav:not(.is-scrolled) ul a{color:rgba(255,255,255,.8)}
+.nav:not(.is-scrolled) ul a:hover{color:#fff}
+.nav:not(.is-scrolled) .btn{background:#fff;color:var(--ink)}
+.nav:not(.is-scrolled) .btn:hover{background:var(--gold)}
+.hero__mw{position:relative}
+.hero__mw::before{content:"";position:absolute;z-index:-1;top:calc(clamp(40px,4.5vw,64px) + 50% - clamp(20px,2.25vw,32px));bottom:calc(-1*clamp(32px,3vw,48px));left:-50vw;right:-50vw;background:#fff}
+.hero__top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:stretch}
+@media(min-width:861px){.hero__top .hero__side{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:24px;padding:.5em 0 .3em}.hero__top .hero__side>*{margin:0!important}}
+.hero h1{font-size:clamp(36px,4.6vw,72px);line-height:1.02;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--wine)}
+.hero__side p{margin:0 0 28px}
+.hero__note{display:flex;gap:10px;align-items:baseline;margin-top:36px;font-size:14px;color:var(--soft)}
+.hero__note b{color:var(--gold);font-weight:400}
+.hero__side .hero__note{margin-top:36px}
+.nav ul a,.nav .btn{text-transform:uppercase;letter-spacing:.08em;font-size:13px}
+.nav .btn{white-space:nowrap}
+@media(max-width:420px){.nav .btn{padding:12px 14px;font-size:12px;letter-spacing:.05em}.nav__logo{width:112px}}
+@media(max-width:860px){.hero__top{grid-template-columns:1fr}}
+
+.media{position:relative;margin-top:clamp(40px,4.5vw,64px);border-radius:8px;overflow:hidden;aspect-ratio:16/9;background:var(--mist)}
+.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.media__btn{position:absolute;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.media__btn:hover{background:#fff}
+.media__btn svg{width:12px;height:12px}
+.media__btn.is-paused svg{display:none}
+.media__btn.is-paused::before{content:"";border-left:11px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+@media(max-width:700px){.media{aspect-ratio:4/5}}
+
+/* dores */
+.pain__head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(40px,5vw,72px)}
+.pain__head p{margin:0}
+.pain__head--s{margin-bottom:clamp(28px,3vw,44px)}
+.pains{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.pains li{background:#fff;padding:26px 26px 26px 0;display:flex;flex-direction:column;gap:10px}
+.pains li:nth-child(3n+2),.pains li:nth-child(3n){padding-left:26px}
+.pains q{quotes:none;font-weight:800;font-size:clamp(19px,1.6vw,23px);line-height:1.15;letter-spacing:-.015em;background:linear-gradient(var(--wine),var(--wine)) no-repeat 0 58%/0 2px;transition:background-size .6s cubic-bezier(.6,0,.2,1),color .4s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.pains li:hover q{background-size:100% 2px;color:#b9b5ae}
+.pains p{margin:0;color:var(--soft);font-size:15px;line-height:1.5}
+.pains p b{display:none}
+@media(max-width:900px){.pains{grid-template-columns:1fr 1fr}.pains li:nth-child(n){padding:22px 20px 22px 0}.pains li:nth-child(2n){padding-left:20px}}
+@media(max-width:600px){.pains{grid-template-columns:1fr}.pains li:nth-child(n){padding:18px 0}}
+@media(max-width:760px){.pain__head{grid-template-columns:1fr}}
+
+/* manifesto */
+.mani{background:var(--mist)}
+.mani__in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(32px,6vw,100px);align-items:center}
+.mani__sym{color:var(--wine);max-width:340px;width:100%}
+.mani__sym svg{width:100%;height:auto;display:block}
+.mani h2{font-size:clamp(34px,4.4vw,62px);margin-bottom:28px}
+.mani p{margin:0 0 18px;max-width:34em;color:var(--soft)}
+@media(max-width:760px){.mani__in{grid-template-columns:1fr}.mani__sym{max-width:150px}}
+
+/* processo */
+.steps{list-style:none;margin:clamp(48px,6vw,80px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:var(--line)}
+.steps li{position:relative;padding:44px 28px 0 0}
+.steps li::before{content:"";position:absolute;left:0;top:0;width:19px;height:19px;border-radius:50%;background:#fff;border:1px solid var(--ink);transition:background .3s}
+.steps li:hover::before{background:var(--wine);border-color:var(--wine)}
+.steps h3{font-size:24px;margin-bottom:12px}
+.steps p{margin:0;color:var(--soft);font-size:16px}
+.steps small{display:block;color:var(--wine);font-size:14px;font-weight:400;margin-bottom:10px}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr;row-gap:44px}.steps::before{display:none}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* entregas */
+.dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:clamp(40px,5vw,64px)}
+.dl article{background:#fff;padding:clamp(26px,3vw,40px);display:flex;flex-direction:column;gap:12px;min-height:240px}
+.dl svg{width:34px;height:34px;stroke:var(--ink);fill:none;stroke-width:1.4;margin-bottom:auto}
+.dl h3{font-size:22px;margin-top:28px}
+.dl p{margin:0;color:var(--soft);font-size:16px}
+.dl .hl{background:var(--wine);color:#fff}
+.dl .hl p{color:rgba(255,255,255,.82)}
+.dl .hl svg{stroke:var(--gold)}
+.dl .hl em{font-style:normal;color:var(--gold);font-size:14px;font-weight:400}
+.addon{margin-top:22px;color:var(--soft);font-size:15px}
+@media(max-width:900px){.dl{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.dl{grid-template-columns:1fr}.dl article{min-height:0}}
+
+/* projetos */
+.pj__head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,4vw,56px)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.grid a{grid-column:span 4;text-decoration:none;display:block}
+.grid a:nth-child(1){grid-column:span 8;grid-row:span 2}
+.grid a:nth-child(7),.grid a:nth-child(8){grid-column:span 6}
+.grid a:nth-child(7) figure,.grid a:nth-child(8) figure{aspect-ratio:16/9}
+.grid figure{margin:0;overflow:hidden;border-radius:6px;background:var(--mist);aspect-ratio:4/3}
+.grid a:nth-child(1){display:flex;flex-direction:column}
+.grid a:nth-child(1) figure{aspect-ratio:auto;flex:1;min-height:260px}
+.grid img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.grid a:hover img{transform:scale(1.035)}
+.grid div{display:flex;justify-content:space-between;gap:12px;padding:14px 2px 6px;font-size:15px}
+.grid div b{font-weight:400}
+.grid div span{color:var(--soft)}
+@media(max-width:760px){.grid a,.grid a:nth-child(n){grid-column:span 12}.grid a:nth-child(n) figure{aspect-ratio:4/3;flex:none;min-height:0}}
+
+.logos{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px 40px;padding-top:clamp(56px,6vw,88px);margin-top:clamp(56px,6vw,88px);border-top:1px solid var(--line)}
+.logos p{flex-basis:100%;margin:0 0 8px;color:var(--soft);font-size:15px}
+.logos img{height:34px;width:auto;max-width:130px;object-fit:contain;filter:grayscale(1);opacity:.7;transition:.3s}
+.logos img:hover{filter:none;opacity:1}
+
+/* depoimentos */
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);margin-top:clamp(40px,5vw,64px)}
+.quotes blockquote{margin:0;display:flex;flex-direction:column;gap:28px}
+.quotes blockquote p{margin:0;font-size:clamp(21px,1.9vw,27px);line-height:1.35;font-weight:300;letter-spacing:-.01em}
+.quotes blockquote p::before{content:"“";display:block;font-weight:800;font-size:64px;line-height:.6;color:var(--wine);margin-bottom:18px}
+.quotes footer{display:flex;align-items:center;gap:14px;margin-top:auto;font-size:15px}
+.quotes footer img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.quotes footer b{display:block;font-weight:400}
+.quotes footer span{color:var(--soft)}
+@media(max-width:760px){.quotes{grid-template-columns:1fr}}
+
+/* fundadores */
+.duo{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:start}
+.duo>div:first-child{position:sticky;top:110px}
+.duo h2{margin-bottom:24px}
+.person figure{margin:0 0 20px;overflow:hidden;border-radius:6px;aspect-ratio:4/5;background:var(--mist)}
+.person img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .6s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.person:hover img{filter:none;transform:scale(1.03)}
+.person h3{font-size:24px}
+.person small{display:block;color:var(--wine);font-size:13px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;margin:8px 0 14px}
+.person p{margin:0;color:var(--soft);font-size:16px}
+@media(max-width:960px){.duo{grid-template-columns:1fr 1fr}.duo>div:first-child{grid-column:1/-1;position:static}}
+@media(max-width:600px){.duo{grid-template-columns:1fr}}
+
+/* faq */
+.box{background:var(--beige);border-radius:28px;padding:clamp(32px,5.5vw,80px)}
+.box .steps li::before{background:var(--beige)}
+.box .steps li:hover::before{background:var(--wine)}
+.faq.box details{border-color:rgba(29,29,29,.14)}
+.faq.box details:first-child{border-top-color:var(--ink)}
+@media(max-width:600px){.box{border-radius:20px;padding:36px 22px}}
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(32px,6vw,100px)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--ink)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:24px 0;font-weight:400;font-size:19px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;line-height:1;color:var(--wine);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 26px;color:var(--soft);max-width:40em}
+@media(max-width:760px){.faq{grid-template-columns:1fr}}
+
+/* contato */
+.ct{background:var(--ink);color:#fff}
+.ct__in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:center}
+.ct h2{font-size:clamp(40px,5.2vw,76px);margin-bottom:24px}
+.ct .lead{color:rgba(255,255,255,.72)}
+.ct__alt{margin-top:36px;font-size:15px;color:rgba(255,255,255,.72);display:grid;gap:6px}
+.ct__alt{gap:14px!important}
+.ct__alt a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:12px;justify-self:start}
+.ct__alt a:hover span{text-decoration:underline}
+.ct__alt svg{width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:1.5;flex:none}
+form{display:grid;gap:18px}
+.f label,.f legend{display:block;font-size:14px;font-weight:400;margin-bottom:8px;color:rgba(255,255,255,.82)}
+.f input,.f textarea{width:100%;font:300 16px/1.4 Passeio,sans-serif;color:#fff;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.35);padding:10px 0;border-radius:0;transition:border-color .2s}
+.f input:focus,.f textarea:focus{outline:0;border-color:var(--gold)}
+.f textarea{resize:vertical;min-height:96px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+fieldset.f{border:0;padding:0;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;margin:0}
+.chips input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chips span{display:inline-block;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:9px 15px;font-size:14px;color:rgba(255,255,255,.86);transition:.2s}
+.chips input:checked+span{background:#fff;color:var(--ink);border-color:#fff}
+.chips input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.f.bad input,.f.bad textarea{border-color:#ff8a8a}
+.f.bad .chips span{border-color:#ff8a8a}
+.hp{position:absolute;left:-9999px}
+.ct .btn{background:#fff;color:var(--ink);justify-self:start;margin-top:6px}
+.ct .btn:hover{background:var(--gold);color:var(--ink)}
+.step{display:grid;gap:inherit}
+.js .step[data-step="2"]{display:none}
+.js #form.on2 .step[data-step="1"]{display:none}
+.js #form.on2 .step[data-step="2"]{display:grid}
+html:not(.js) #f-next,html:not(.js) #f-back,html:not(.js) .fstep{display:none}
+.fstep{margin:0;display:flex;align-items:center;gap:14px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.fstep b{color:var(--gold);font-weight:800}
+.fbar{flex:1;max-width:160px;height:2px;background:rgba(255,255,255,.18);position:relative}
+.fbar i{position:absolute;inset:0 50% 0 0;background:var(--gold);transition:right .35s}
+#form.on2 .fbar i{right:0}
+.facts{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.facts .btn{margin-top:0}
+.back{background:none;border:0;color:rgba(255,255,255,.72);font:inherit;font-size:15px;cursor:pointer;padding:8px 0}
+.back:hover{color:#fff}
+.st{min-height:1.4em;margin:0;font-size:15px;color:#ffb3b3}
+.done{border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:36px}
+.done h3{font-size:30px;margin-bottom:12px}
+.done p{margin:0;color:rgba(255,255,255,.75)}
+@media(max-width:860px){.ct__in{grid-template-columns:1fr}}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+
+.foot{padding-block:40px calc(40px + env(safe-area-inset-bottom,0px));padding-left:var(--g);padding-right:var(--gr);font-size:14px;color:var(--soft)}
+.foot__in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+.foot__logo{width:96px;color:var(--ink)}
+.foot__logo svg{width:100%;height:auto;display:block}
+.foot nav{display:flex;gap:24px;flex-wrap:wrap}
+.foot a{text-decoration:none}.foot a:hover{color:var(--ink)}
+
+.rv{opacity:1}
+@media(prefers-reduced-motion:no-preference){.js .rv{opacity:0;transform:translateY(18px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.js .rv.in{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="nav" id="nav">
+  <div class="nav__in">
+    <a class="nav__logo" href="#topo" aria-label="Estúdio F/Ale, início"><svg viewBox="0 0 511.75 78.96" fill="currentColor" aria-hidden="true" focusable="false"><path d="M190.59,0h46.04v7.4h-33.34v26.67h29.48v7.5h-29.48v32.09h-12.71V0Z"/><path d="M280.87,0h4.58l-23.38,78.96h-4.67L280.87,0Z"/><path d="M331.53,0h10.83l29.48,73.65h-13.96l-7.08-18.34h-33.13l-7.19,18.34h-8.33L331.53,0ZM347.99,47.92l-13.65-35.11-13.75,35.11h27.4Z"/><path d="M392.99,0h12.71v66.26h33.75v7.4h-46.46V0Z"/><path d="M463.62,0h47.09v7.4h-34.38v24.59h30.52v7.5h-30.52v26.77h35.42v7.4h-48.13V0Z"/><path d="M0,31.48h13.63v2.14H3.68v7.12h8.84v2.17H3.68v7.75h10.25v2.14H0v-21.32Z"/><path d="M20.72,51.05v-4.74h1.81c0,1.67.43,2.89,1.28,3.67.85.77,2.12,1.16,3.79,1.16,1.51,0,2.67-.37,3.5-1.1.82-.73,1.24-1.65,1.24-2.76,0-.95-.29-1.66-.86-2.14s-1.45-.87-2.64-1.18l-2.84-.75c-3.5-.86-5.25-2.77-5.25-5.73,0-1.19.31-2.25.94-3.2.62-.94,1.51-1.69,2.65-2.23,1.15-.54,2.48-.81,4.01-.81,1.13,0,2.24.14,3.33.42,1.1.28,2.1.68,3,1.21v4.52h-1.78c0-1.47-.38-2.54-1.15-3.23-.76-.68-1.89-1.02-3.38-1.02-1.37,0-2.42.33-3.15,1-.73.66-1.1,1.5-1.1,2.5,0,.86.26,1.53.77,1.99.51.46,1.25.82,2.22,1.09l2.83.72c1.83.5,3.25,1.19,4.27,2.07,1.02.87,1.52,2.18,1.52,3.91,0,1.29-.33,2.43-1,3.44-.66,1.01-1.6,1.79-2.82,2.35-1.22.56-2.64.84-4.27.84-2.59,0-4.91-.66-6.94-1.99Z"/><path d="M48.59,33.62h-7.69v-2.14h19.06v2.14h-7.69v19.18h-3.68v-19.18Z"/><path d="M70.21,52c-1.35-.69-2.41-1.72-3.2-3.09-.78-1.37-1.18-3.02-1.18-4.95v-12.49h3.68v12.52c0,2.29.54,4.03,1.61,5.22,1.08,1.19,2.48,1.78,4.21,1.78s3.17-.59,4.25-1.78c1.09-1.19,1.63-2.93,1.63-5.22v-12.52h2.2v12.52c0,1.89-.36,3.51-1.07,4.87-.71,1.36-1.72,2.39-3.03,3.11s-2.82,1.07-4.55,1.07-3.21-.35-4.55-1.04ZM76.31,25.93h4.58l-6.27,3.89h-2.02l3.71-3.89Z"/><path d="M91.2,31.48h7.81c2.03,0,3.85.45,5.44,1.34,1.6.89,2.84,2.15,3.72,3.77.88,1.62,1.33,3.47,1.33,5.56s-.44,3.91-1.33,5.52c-.89,1.61-2.13,2.87-3.72,3.77-1.6.9-3.41,1.36-5.44,1.36h-7.81v-21.32ZM98.9,50.66c1.37,0,2.57-.35,3.6-1.04,1.03-.69,1.83-1.68,2.4-2.96.56-1.28.84-2.78.84-4.51s-.28-3.27-.84-4.55c-.56-1.29-1.36-2.27-2.4-2.96-1.04-.68-2.24-1.03-3.6-1.03h-4.01v17.04h4.01Z"/><path d="M116.66,31.48h3.68v21.32h-3.68v-21.32Z"/><path d="M132.76,51.67c-1.59-.91-2.86-2.2-3.82-3.86-.96-1.66-1.43-3.55-1.43-5.69s.48-4,1.43-5.66c.95-1.66,2.23-2.94,3.82-3.86,1.59-.91,3.31-1.37,5.16-1.37s3.57.46,5.17,1.37c1.6.92,2.88,2.2,3.83,3.86.95,1.66,1.43,3.55,1.43,5.69s-.48,4-1.43,5.65c-.96,1.66-2.23,2.95-3.83,3.86-1.6.92-3.31,1.37-5.14,1.37s-3.6-.46-5.19-1.37ZM132.31,46.9c.58,1.36,1.37,2.4,2.35,3.12s2.08,1.09,3.29,1.09,2.3-.35,3.29-1.06c.98-.7,1.76-1.73,2.34-3.08.57-1.35.86-2.96.86-4.83s-.29-3.42-.88-4.78c-.58-1.36-1.37-2.4-2.37-3.12-1-.72-2.09-1.09-3.27-1.09s-2.3.35-3.29,1.06-1.76,1.73-2.34,3.09-.86,2.96-.86,4.81.29,3.42.88,4.78Z"/></svg></a>
+    <ul>
+      <li><a href="#dores">Para quem é</a></li>
+      <li><a href="#processo">Como funciona</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#quem">Quem faz</a></li>
+    </ul>
+    <a class="btn" href="#contato">Vamos conversar <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+
+<main id="conteudo">
+<section class="band hero" id="topo" aria-labelledby="h-hero">
+  <div class="wrap hero__top">
+    <h1 id="h-hero">Estúdio de design para marcas que querem ser percebidas pelo seu <em>verdadeiro valor.</em></h1>
+    <div class="hero__side">
+      <p class="lead">Estratégia, identidade visual e design aplicado para transformar negócios em marcas profissionais, reconhecíveis e prontas para crescer.</p>
+      <a class="btn" href="#contato">Quero dar o próximo passo <span aria-hidden="true">→</span></a>
+      <p class="hero__note"><b aria-hidden="true">✦</b> Projetos conduzidos por designers com mais de 20 anos de mercado.</p>
+    </div>
+  </div>
+  <div class="wrap hero__mw">
+    <div class="media">
+      <video id="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-poster-v3.webp" aria-hidden="true">
+        <source src="assets/video/home-v3-480.webm" type="video/webm" media="(max-width: 900px)">
+        <source src="assets/video/home-v3-480.mp4" type="video/mp4" media="(max-width: 900px)">
+        <source src="assets/video/home-v3-720.webm" type="video/webm">
+        <source src="assets/video/home-v3-720.mp4" type="video/mp4">
+      </video>
+      <button class="media__btn" type="button" id="hero-pause" aria-label="Pausar vídeo"><svg viewBox="0 0 12 12" aria-hidden="true" fill="currentColor"><rect x="2" y="1" width="3" height="10"/><rect x="7" y="1" width="3" height="10"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="dores" style="padding-block:clamp(56px,6vw,96px)" aria-labelledby="h-dores">
+  <div class="wrap">
+    <div class="pain__head pain__head--s rv">
+      <h2 class="h2" id="h-dores">Talvez você se reconheça aqui.</h2>
+      <p class="lead">São as frases que mais ouvimos de quem chega até o estúdio. Nenhuma delas é falta de capacidade. É a marca que não acompanhou o negócio.</p>
+    </div>
+    <ul class="pains">
+      <li class="rv"><q>Meu logo foi feito às pressas.</q><p><b>Improviso não se sustenta.</b>Resolve o momento, mas não se sustenta no Instagram, na proposta e no cartão.</p></li>
+      <li class="rv"><q>O negócio evoluiu e a marca ficou para trás.</q><p><b>A marca precisa contar quem você é hoje.</b>Você entrega mais, atende clientes maiores. A identidade ainda fala do começo.</p></li>
+      <li class="rv"><q>Minha marca parece a de todo mundo do meu segmento.</q><p><b>Clichê não gera lembrança.</b>Os mesmos símbolos e cores escondem o que torna você diferente.</p></li>
+      <li class="rv"><q>Cada material sai de um jeito.</q><p><b>Consistência transmite confiança.</b>Post, proposta e apresentação parecem de empresas diferentes.</p></li>
+      <li class="rv"><q>Dependo de um designer para qualquer coisa.</q><p><b>Sua marca deveria trabalhar por você.</b>Templates editáveis e um guia simples resolvem o dia a dia.</p></li>
+      <li class="rv"><q>Branding parece grande e caro demais para o meu momento.</q><p><b>Escopo na medida certa.</b>A gente ajusta o escopo ao momento do seu negócio.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="processo" aria-labelledby="h-proc">
+  <div class="wrap box">
+    <div class="pain__head rv">
+      <h2 class="h2" id="h-proc">Do diagnóstico à marca em uso.</h2>
+      <p class="lead">Um processo direto, sem meses de reunião. Você participa das decisões importantes e recebe tudo pronto para usar.</p>
+    </div>
+    <ol class="steps">
+      <li class="rv"><small>Entender</small><h3>Diagnóstico</h3><p>Seu negócio, seu momento, seus concorrentes e como sua marca é percebida hoje.</p></li>
+      <li class="rv"><small>Direcionar</small><h3>Estratégia</h3><p>Posicionamento, personalidade e o que a marca precisa comunicar para se destacar.</p></li>
+      <li class="rv"><small>Criar</small><h3>Identidade</h3><p>Logotipo, variações, cores, tipografia e elementos visuais feitos sob medida.</p></li>
+      <li class="rv"><small>Aplicar</small><h3>Marca em uso</h3><p>Templates editáveis, aplicações e um guia simples para manter tudo consistente.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" aria-labelledby="h-dl">
+  <div class="wrap">
+    <h2 class="h2 rv" id="h-dl">O que você recebe.</h2>
+    <div class="dl">
+      <article class="rv"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="15" cy="15" r="10"/><path d="M22.5 22.5 31 31"/></svg><h3>Diagnóstico da marca</h3><p>O que sua marca precisa, a partir do seu negócio e de como ele é percebido.</p></article>
+      <article class="rv"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3v28M3 17h28"/><circle cx="17" cy="17" r="6"/></svg><h3>Estratégia e posicionamento</h3><p>Personalidade, atributos e os caminhos que a marca deve seguir.</p></article>
+      <article class="rv"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="3" width="12" height="12"/><circle cx="25" cy="9" r="6"/><path d="M3 31 9 19l6 12zM19 19h12v12H19z"/></svg><h3>Identidade visual completa</h3><p>Logotipo, variações, cores, tipografia e elementos visuais.</p></article>
+      <article class="rv hl"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="5" width="20" height="24" rx="1"/><path d="M11 3h20v24M8 12h10M8 17h10M8 22h6"/></svg><em>Diferencial F/Ale</em><h3>Templates editáveis e agente de IA</h3><p>Posts, apresentações e propostas prontos para adaptar. E um agente de IA treinado na sua marca: cria artes, responde como usar a marca no tom de voz e no design certos, e valida suas peças antes de publicar.</p></article>
+      <article class="rv"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="1"/><rect x="13" y="16" width="18" height="12" rx="1"/></svg><h3>Aplicações da marca</h3><p>Sua identidade nos materiais que importam para o dia a dia do negócio.</p></article>
+      <article class="rv"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 8C13 5 8 5 3 6v21c5-1 10-1 14 2 4-3 9-3 14-2V6c-5-1-10-1-14 2zM17 8v21"/></svg><h3>Guia de uso</h3><p>Como usar cores, fontes, logos e elementos sem perder a consistência.</p></article>
+    </div>
+    <p class="addon rv">Site e social media podem ser contratados à parte, conforme a necessidade do seu negócio.</p>
+  </div>
+</section>
+
+<section class="band" id="projetos" style="padding-top:0" aria-labelledby="h-pj">
+  <div class="wrap">
+    <div class="pj__head rv">
+      <h2 class="h2" id="h-pj">Marcas que saíram<br>do nosso estúdio.</h2>
+      <a class="link" href="#contato">Vamos construir sua marca? →</a>
+    </div>
+    <div class="grid"><a class="rv" href="/projetos/casa-eurico"><figure><img src="assets/img/casa-eurico-1200.webp" srcset="assets/img/casa-eurico-800.webp 800w, assets/img/casa-eurico-1200.webp 1200w" sizes="(max-width:760px) 100vw, 66vw" alt="Painel de cartazes da Casa Eurico em vermelho, rosa e branco" width="1200" height="800" loading="lazy" decoding="async"></figure><div><b>Casa Eurico</b><span>Ver projeto →</span></div></a><a class="rv" href="/projetos/lucas-martins"><figure><img src="assets/img/lucas-martins-1200.webp" srcset="assets/img/lucas-martins-800.webp 800w, assets/img/lucas-martins-1200.webp 1200w" sizes="(max-width:760px) 100vw, 66vw" alt="Caderno com a identidade visual do psicólogo Lucas Martins" width="1200" height="800" loading="lazy" decoding="async"></figure><div><b>Lucas Martins</b><span>Ver projeto →</span></div></a><a class="rv" href="/projetos/ds-contabil"><figure><img src="assets/img/ds-contabil-1200.webp" srcset="assets/img/ds-contabil-800.webp 800w, assets/img/ds-contabil-1200.webp 1200w" sizes="(max-width:760px) 100vw, 66vw" alt="Ecobag da DS Contábil com o logo em amarelo-limão" width="1200" height="800" loading="lazy" decoding="async"></figure><div><b>DS Contábil</b><span>Ver projeto →</span></div></a><a class="rv" href="/projetos/itaca"><figure><img src="assets/img/itaca-1200.webp" srcset="assets/img/itaca-800.webp 800w, assets/img/itaca-1200.webp 1200w" sizes="(max-width:760px) 100vw, 66vw" alt="Notebook exibindo a identidade visual de Itaca" width="1200" height="800" loading="lazy" decoding="async"></figure><div><b>Itaca</b><span>Ver projeto →</span></div></a><a class="rv" href="/projetos/equilibre"><figure><img src="assets/img/equilibre-1200.webp" srcset="assets/img/equilibre-800.webp 800w, assets/img/equilibre-1200.webp 1200w" sizes="(max-width:760px) 100vw, 66vw" alt="Tablet com a identidade visual da Equilibre" width="1200" height="800" loading="lazy" decoding="async"></figure><div><b>Equilibre</b><span>Ver projeto →</span></div></a><a class="rv" href="/projetos/festival-iguassu-inova"><figure><img src="assets/img/festival-iguassu-inova-1200.webp" srcset="assets/img/festival-iguassu-inova-800.webp 800w, assets/img/festival-iguassu-inova-1200.webp 1200w" sizes="(max-width:760px) 100vw, 66vw" alt="Identidade visual do Festival Iguassu Inova aplicada no painel do palco" width="1200" height="800" loading="lazy" decoding="async"></figure><div><b>Festival Iguassu Inova</b><span>Ver projeto →</span></div></a><a class="rv" href="/projetos/smiles"><figure><img src="assets/img/smiles-1200.webp" srcset="assets/img/smiles-800.webp 800w, assets/img/smiles-1200.webp 1200w" sizes="(max-width:760px) 100vw, 66vw" alt="Tablet com peça para Gol e Smiles" width="1200" height="800" loading="lazy" decoding="async"></figure><div><b>Smiles</b><span>Ver projeto →</span></div></a><a class="rv" href="/projetos/deboo"><figure><img src="assets/img/deboo-1200.webp" srcset="assets/img/deboo-800.webp 800w, assets/img/deboo-1200.webp 1200w" sizes="(max-width:760px) 100vw, 66vw" alt="Monitor exibindo a apresentação da Deboo em preto e verde neon" width="1200" height="800" loading="lazy" decoding="async"></figure><div><b>Deboo</b><span>Ver projeto →</span></div></a></div>
+    <div class="logos rv"><p>Marcas que já trabalharam com a gente</p><img src="assets/logos-clientes/deboo.svg" alt="Deboo" loading="lazy"><img src="assets/logos-clientes/ds-contabil.svg" alt="Ds Contabil" loading="lazy"><img src="assets/logos-clientes/equilibre.svg" alt="Equilibre" loading="lazy"><img src="assets/logos-clientes/festival-iguassu-inova.svg" alt="Festival Iguassu Inova" loading="lazy"><img src="assets/logos-clientes/hunna.svg" alt="Hunna" loading="lazy"><img src="assets/logos-clientes/lucas-martins.svg" alt="Lucas Martins" loading="lazy"><img src="assets/logos-clientes/smiles.svg" alt="Smiles" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="band mani" aria-labelledby="h-dep">
+  <div class="wrap">
+    <h2 class="h2 rv" id="h-dep">Quem trabalhou com a gente recomenda.</h2>
+    <div class="quotes">
+      <blockquote class="rv"><p>O que mais valorizo nesse time é o cuidado em entender o briefing e transformar as ideias em entregas de alta qualidade. Competentes, atentos aos detalhes e comprometidos com o resultado, super recomendo!</p><footer><img src="assets/img/depoimentos/thalita-freitas.webp" alt="" width="48" height="48" loading="lazy"><div><b>Thalita Freitas</b><span>Outback</span></div></footer></blockquote>
+      <blockquote class="rv"><p>Trabalhar com esses designers é sempre uma experiência extremamente positiva e enriquecedora. Recomendo de olhos fechados. É um grupo que entrega muito mais do que um excelente trabalho.</p><footer><img src="assets/img/depoimentos/tatiana-mazzei.webp" alt="" width="48" height="48" loading="lazy"><div><b>Tatiana Mazzei</b><span>Hub1601</span></div></footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="quem" aria-labelledby="h-quem">
+  <div class="wrap duo">
+    <div class="rv">
+      <h2 class="h2" id="h-quem">Quem cria a sua marca.</h2>
+      <p class="lead">Um estúdio pequeno de propósito. Quem conversa com você no diagnóstico é quem desenha a sua marca.</p>
+    </div>
+    <article class="person rv" tabindex="0">
+      <figure><img src="assets/img/socia-fernanda-800.webp" alt="Fernanda Molinaro" loading="lazy"></figure>
+      <h3>Fernanda Molinaro</h3><small>Especialista em Estratégia de Marca</small>
+      <p>Com mais de uma década de experiência em design e branding, acredito que marcas fortes nascem de estratégia, sensibilidade e propósito. Desenvolvo identidades visuais e projetos digitais que traduzem a essência de cada negócio em marcas autênticas, consistentes e capazes de criar conexões verdadeiras com as pessoas.</p>
+    </article>
+    <article class="person rv" tabindex="0">
+      <figure><img src="assets/img/socio-alexandre-800.webp" alt="Alexandre Santos" loading="lazy"></figure>
+      <h3>Alexandre Santos</h3><small>Especialista em Marcas e Design</small>
+      <p>Comecei a criar aos 11 anos, e desde então o design se tornou parte da minha forma de enxergar e transformar ideias. Formado em Publicidade e Propaganda, ao longo de mais de duas décadas desenvolvi projetos de identidade visual, comunicação e digital para marcas como Unilever, Danone, Sicredi e Instituto Ânima.</p>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="perguntas" style="padding-top:0" aria-labelledby="h-faq">
+  <div class="wrap faq box">
+    <h2 class="h2 rv" id="h-faq">Dúvidas frequentes.</h2>
+    <div class="rv">
+      <details><summary>O que torna a identidade visual estratégica?</summary><p>Antes de criar, entendemos o seu negócio, os seus públicos e o que ele precisa comunicar. Esse direcionamento orienta o logotipo, as cores, a tipografia e as aplicações. Cada escolha visual tem uma razão.</p></details>
+      <details><summary>Já tenho um logo. Preciso começar do zero?</summary><p>Nem sempre. No diagnóstico a gente olha o que você já tem. Às vezes o caminho é refinar e organizar; às vezes é recomeçar. A gente explica o porquê antes de decidir.</p></details>
+      <details><summary>Meu negócio é pequeno. Faz sentido para mim?</summary><p>Faz. O projeto se ajusta ao porte e ao momento do negócio. Muitas vezes é justamente quando ele está crescendo que a marca faz mais diferença.</p></details>
+      <details><summary>O que são os templates editáveis?</summary><p>Modelos prontos e personalizáveis para posts, apresentações, propostas e outros materiais definidos de acordo com a sua rotina, para você não começar do zero nem depender de um designer para tudo.</p></details>
+      <details><summary>Como funciona o agente de IA da marca?</summary><p>É um assistente treinado com a sua identidade. Você pede uma arte e ele cria seguindo cores, fontes e tom de voz. Pode perguntar como aplicar a marca em qualquer situação, e mandar uma peça para ele validar se está dentro da identidade.</p></details>
+      <details><summary>Vocês fazem site e social media?</summary><p>Sim, como serviços à parte. Muitos clientes começam pela identidade e depois levam a marca para o site e para as redes com a gente.</p></details>
+      <details><summary>Como começa?</summary><p>Você conta sobre o seu negócio no formulário abaixo. A gente responde em até 2 dias úteis para marcar uma conversa sem compromisso.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band ct" id="contato" aria-labelledby="h-ct">
+  <div class="wrap ct__in">
+    <div>
+      <h2 id="h-ct">Vamos falar sobre a sua marca?</h2>
+      <p class="lead">Conte um pouco sobre o seu negócio. Não precisa saber exatamente qual serviço procura: diga o que está acontecendo e onde quer chegar.</p>
+      <div class="ct__alt"><a href="mailto:ola@estudiofale.com.br" aria-label="E-mail: ola@estudiofale.com.br"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>ola@estudiofale.com.br</span></a><a href="https://www.instagram.com/estudiofale" aria-label="Instagram: @estudiofale"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><span>@estudiofale</span></a></div>
+    </div>
+    <div>
+      <form id="form" novalidate data-endpoint="/api/contato">
+        <div class="hp" aria-hidden="true"><label>Não preencha <input type="text" name="site_empresa" tabindex="-1" autocomplete="off"></label></div>
+        <input type="hidden" name="origem" value="home">
+        <p class="fstep" aria-live="polite"><b id="fstep-n">1</b> de 2 <span class="fbar"><i></i></span></p>
+        <div class="step" data-step="1">
+        <div class="two">
+          <div class="f"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" autocomplete="name" required></div>
+          <div class="f"><label for="f-contato">E-mail ou WhatsApp</label><input id="f-contato" name="contato" autocomplete="email" required></div>
+        </div>
+        <div class="f"><label for="f-negocio">Nome e segmento do negócio</label><input id="f-negocio" name="negocio" autocomplete="organization" required></div>
+        <button class="btn" type="button" id="f-next">Continuar <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="step" data-step="2">
+        <fieldset class="f" id="f-momento"><legend>Em que momento ele está?</legend><div class="chips">
+          <label><input type="radio" name="momento" value="Estou começando um novo negócio"><span>Estou começando</span></label>
+          <label><input type="radio" name="momento" value="Já estou no mercado, mas preciso construir uma presença mais profissional"><span>Preciso de uma presença mais profissional</span></label>
+          <label><input type="radio" name="momento" value="Minha marca já não representa o momento atual do negócio"><span>A marca não me representa mais</span></label>
+          <label><input type="radio" name="momento" value="Estou entrando em uma nova fase"><span>Nova fase</span></label>
+        </div></fieldset>
+        <div class="f"><label for="f-projeto">O que você gostaria de construir ou transformar?</label><textarea id="f-projeto" name="projeto" rows="3" required></textarea></div>
+        <div class="f"><label for="f-link">Site ou Instagram (opcional)</label><input id="f-link" name="link" inputmode="url"></div>
+        <p class="st" id="st" role="alert"></p>
+        <div class="facts"><button class="back" type="button" id="f-back">← Voltar</button><button class="btn" type="submit" id="f-send">Enviar <span aria-hidden="true">→</span></button></div>
+        </div>
+      </form>
+      <div class="done" id="done" hidden tabindex="-1"><h3>Recebemos a sua mensagem.</h3><p>A gente responde em até 2 dias úteis. Enquanto isso, dá uma olhada no nosso <a href="https://www.instagram.com/estudiofale" style="color:#fff">Instagram</a>.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot__in">
+    <a class="foot__logo" href="#topo" aria-label="Estúdio F/Ale"><svg viewBox="0 0 511.75 78.96" fill="currentColor" aria-hidden="true" focusable="false"><path d="M190.59,0h46.04v7.4h-33.34v26.67h29.48v7.5h-29.48v32.09h-12.71V0Z"/><path d="M280.87,0h4.58l-23.38,78.96h-4.67L280.87,0Z"/><path d="M331.53,0h10.83l29.48,73.65h-13.96l-7.08-18.34h-33.13l-7.19,18.34h-8.33L331.53,0ZM347.99,47.92l-13.65-35.11-13.75,35.11h27.4Z"/><path d="M392.99,0h12.71v66.26h33.75v7.4h-46.46V0Z"/><path d="M463.62,0h47.09v7.4h-34.38v24.59h30.52v7.5h-30.52v26.77h35.42v7.4h-48.13V0Z"/><path d="M0,31.48h13.63v2.14H3.68v7.12h8.84v2.17H3.68v7.75h10.25v2.14H0v-21.32Z"/><path d="M20.72,51.05v-4.74h1.81c0,1.67.43,2.89,1.28,3.67.85.77,2.12,1.16,3.79,1.16,1.51,0,2.67-.37,3.5-1.1.82-.73,1.24-1.65,1.24-2.76,0-.95-.29-1.66-.86-2.14s-1.45-.87-2.64-1.18l-2.84-.75c-3.5-.86-5.25-2.77-5.25-5.73,0-1.19.31-2.25.94-3.2.62-.94,1.51-1.69,2.65-2.23,1.15-.54,2.48-.81,4.01-.81,1.13,0,2.24.14,3.33.42,1.1.28,2.1.68,3,1.21v4.52h-1.78c0-1.47-.38-2.54-1.15-3.23-.76-.68-1.89-1.02-3.38-1.02-1.37,0-2.42.33-3.15,1-.73.66-1.1,1.5-1.1,2.5,0,.86.26,1.53.77,1.99.51.46,1.25.82,2.22,1.09l2.83.72c1.83.5,3.25,1.19,4.27,2.07,1.02.87,1.52,2.18,1.52,3.91,0,1.29-.33,2.43-1,3.44-.66,1.01-1.6,1.79-2.82,2.35-1.22.56-2.64.84-4.27.84-2.59,0-4.91-.66-6.94-1.99Z"/><path d="M48.59,33.62h-7.69v-2.14h19.06v2.14h-7.69v19.18h-3.68v-19.18Z"/><path d="M70.21,52c-1.35-.69-2.41-1.72-3.2-3.09-.78-1.37-1.18-3.02-1.18-4.95v-12.49h3.68v12.52c0,2.29.54,4.03,1.61,5.22,1.08,1.19,2.48,1.78,4.21,1.78s3.17-.59,4.25-1.78c1.09-1.19,1.63-2.93,1.63-5.22v-12.52h2.2v12.52c0,1.89-.36,3.51-1.07,4.87-.71,1.36-1.72,2.39-3.03,3.11s-2.82,1.07-4.55,1.07-3.21-.35-4.55-1.04ZM76.31,25.93h4.58l-6.27,3.89h-2.02l3.71-3.89Z"/><path d="M91.2,31.48h7.81c2.03,0,3.85.45,5.44,1.34,1.6.89,2.84,2.15,3.72,3.77.88,1.62,1.33,3.47,1.33,5.56s-.44,3.91-1.33,5.52c-.89,1.61-2.13,2.87-3.72,3.77-1.6.9-3.41,1.36-5.44,1.36h-7.81v-21.32ZM98.9,50.66c1.37,0,2.57-.35,3.6-1.04,1.03-.69,1.83-1.68,2.4-2.96.56-1.28.84-2.78.84-4.51s-.28-3.27-.84-4.55c-.56-1.29-1.36-2.27-2.4-2.96-1.04-.68-2.24-1.03-3.6-1.03h-4.01v17.04h4.01Z"/><path d="M116.66,31.48h3.68v21.32h-3.68v-21.32Z"/><path d="M132.76,51.67c-1.59-.91-2.86-2.2-3.82-3.86-.96-1.66-1.43-3.55-1.43-5.69s.48-4,1.43-5.66c.95-1.66,2.23-2.94,3.82-3.86,1.59-.91,3.31-1.37,5.16-1.37s3.57.46,5.17,1.37c1.6.92,2.88,2.2,3.83,3.86.95,1.66,1.43,3.55,1.43,5.69s-.48,4-1.43,5.65c-.96,1.66-2.23,2.95-3.83,3.86-1.6.92-3.31,1.37-5.14,1.37s-3.6-.46-5.19-1.37ZM132.31,46.9c.58,1.36,1.37,2.4,2.35,3.12s2.08,1.09,3.29,1.09,2.3-.35,3.29-1.06c.98-.7,1.76-1.73,2.34-3.08.57-1.35.86-2.96.86-4.83s-.29-3.42-.88-4.78c-.58-1.36-1.37-2.4-2.37-3.12-1-.72-2.09-1.09-3.27-1.09s-2.3.35-3.29,1.06-1.76,1.73-2.34,3.09-.86,2.96-.86,4.81.29,3.42.88,4.78Z"/></svg></a>
+    <span>© 2026 Estúdio F/Ale</span>
+  </div>
+</footer>
+
+<script>
+{
+  document.documentElement.classList.add('js');
+  const nav=document.getElementById('nav');
+  const onScroll=()=>nav.classList.toggle('is-scrolled',scrollY>8);
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  const v=document.getElementById('hero-video'),pb=document.getElementById('hero-pause');
+  const setBtn=()=>{const p=v.paused;pb.classList.toggle('is-paused',p);pb.setAttribute('aria-label',p?'Tocar vídeo':'Pausar vídeo')};
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}
+  pb.addEventListener('click',()=>{v.paused?v.play().catch(()=>{}):v.pause()});
+  v.addEventListener('play',setBtn);v.addEventListener('pause',setBtn);setBtn();
+  const els=[...document.querySelectorAll('.rv')];
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(el=>io.observe(el));
+    setTimeout(()=>els.forEach(el=>el.classList.add('in')),2500);
+  }else els.forEach(el=>el.classList.add('in'));
+
+  const form=document.getElementById('form'),st=document.getElementById('st'),done=document.getElementById('done');
+  const isContact=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)||v.replace(/\D/g,'').length>=10;
+  const checks={nome:v=>v.trim().length>=2,contato:v=>isContact(v.trim()),negocio:v=>v.trim().length>=2,projeto:v=>v.trim().length>=10};
+  form.addEventListener('input',e=>{const f=e.target.closest('.f');if(f)f.classList.remove('bad')});
+  const s1=['nome','contato','negocio'],fn=document.getElementById('fstep-n');
+  const go=n=>{form.classList.toggle('on2',n===2);fn.textContent=n;st.textContent=''};
+  const valid=keys=>{let first=null;for(const k of keys){const ok=checks[k](form.elements[k].value||'');form.elements[k].closest('.f').classList.toggle('bad',!ok);if(!ok&&!first)first=form.elements[k]}return first};
+  document.getElementById('f-next').addEventListener('click',()=>{const f=valid(s1);if(f){st.textContent='Confira os campos marcados.';f.focus();return}go(2);form.querySelector('#f-momento input').focus()});
+  document.getElementById('f-back').addEventListener('click',()=>{go(1);form.elements.nome.focus()});
+  form.addEventListener('submit',e=>{
+    e.preventDefault();st.textContent='';
+    if(!form.classList.contains('on2')){document.getElementById('f-next').click();return}
+    const d=Object.fromEntries(new FormData(form));let first=null;
+    for(const k in checks){const ok=checks[k](d[k]||'');const f=form.elements[k].closest('.f');f.classList.toggle('bad',!ok);if(!ok&&!first)first=form.elements[k]}
+    const mo=document.getElementById('f-momento');mo.classList.toggle('bad',!d.momento);if(!d.momento&&!first)first=mo.querySelector('input');
+    if(first){if(s1.includes(first.name))go(1);st.textContent='Confira os campos marcados.';first.focus();return}
+    const btn=document.getElementById('f-send');btn.disabled=true;btn.firstChild.textContent='Enviando… ';
+    const live=/estudiofale\.com\.br$|vercel\.app$|^localhost$|^127\./.test(location.hostname);
+    const req=live?fetch(form.dataset.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(r=>{if(!r.ok)return r.json().catch(()=>({})).then(j=>{throw new Error(j.erro||'')})}):Promise.reject(new Error('preview'));
+    req.then(()=>{form.hidden=true;done.hidden=false;done.focus()})
+      .catch(err=>{st.textContent=err.message==='preview'?'Pré-visualização: o envio funciona no site publicado.':(err.message||'Não foi possível enviar agora. Escreva para ola@estudiofale.com.br.')})
+      .finally(()=>{btn.disabled=false;btn.firstChild.textContent='Enviar '});
+  });
+}
+</script>
+</body>
+</html>

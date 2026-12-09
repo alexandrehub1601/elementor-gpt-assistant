@@ -333,6 +333,15 @@ p,li,dd{text-wrap:pretty}
 @media(max-width:560px){.dl{grid-template-columns:1fr}.dl article{min-height:0}}
 
 /* projetos */
+.grid--more{margin-top:16px}
+.grid.grid--more a:nth-child(n){grid-column:span 4;grid-row:auto;display:block}
+.grid.grid--more a:nth-child(n) figure{aspect-ratio:4/3;flex:none;min-height:0}
+@media(max-width:760px){.grid.grid--more a:nth-child(n){grid-column:span 12}}
+.grid--more a{animation:pjIn .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes pjIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.pj__more{display:flex;justify-content:center;margin-top:clamp(32px,4vw,48px)}
+.btn--line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.btn--line:hover,.btn--line:focus-visible{background:var(--wine);color:#fff;box-shadow:none}
 .pj__head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,4vw,56px)}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
 .grid a{grid-column:span 4;text-decoration:none;display:block}
@@ -347,7 +356,7 @@ p,li,dd{text-wrap:pretty}
 .grid div{display:flex;justify-content:space-between;gap:12px;padding:14px 2px 6px;font-size:15px}
 .grid div b{font-weight:400}
 .grid div span{color:var(--soft)}
-@media(max-width:760px){.grid a,.grid a:nth-child(n){grid-column:span 12}.grid a:nth-child(n) figure{aspect-ratio:4/3;flex:none;min-height:0}}
+@media(max-width:760px){.grid a,.grid a:nth-child(n),.grid.grid--more a:nth-child(n){grid-column:span 12}.grid a:nth-child(n) figure{aspect-ratio:4/3;flex:none;min-height:0}}
 
 .logos{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px 40px;padding-top:clamp(56px,6vw,88px);margin-top:clamp(56px,6vw,88px);border-top:1px solid var(--line)}
 .logos p{flex-basis:100%;margin:0 0 8px;color:var(--soft);font-size:15px}
@@ -477,7 +486,7 @@ html:not(.js) #f-next,html:not(.js) #f-back,html:not(.js) .fstep{display:none}
 <main id="conteudo">
 <section class="band hero" id="topo" aria-labelledby="h-hero">
   <div class="wrap hero__top">
-    <h1 id="h-hero">Design estratégico para marcas <em>em evolução</em></h1>
+    <h1 id="h-hero">Estúdio de design para marcas que querem ser percebidas pelo seu <em>verdadeiro valor.</em></h1>
     <div class="hero__side">
       <p class="lead">Estratégia, identidade visual e design aplicado para transformar negócios em marcas profissionais, reconhecíveis e prontas para crescer.</p>
       <a class="btn" href="#contato">Quero dar o próximo passo <span aria-hidden="true">→</span></a>
@@ -550,7 +559,9 @@ html:not(.js) #f-next,html:not(.js) #f-back,html:not(.js) .fstep{display:none}
       <h2 class="h2" id="h-pj"><span style="color:var(--wine)">Marcas</span> que saíram<br>do nosso estúdio.</h2>
       <a class="link" href="#contato">Vamos construir sua marca? →</a>
     </div>
-    <div class="grid"><a class="rv" href="/projetos/casa-eurico"><figure><img src="assets/img/casa-eurico-1200.webp" srcset="assets/img/casa-eurico-800.webp 800w, assets/img/casa-eurico-1200.webp 1200w" sizes="(max-width:760px) 100vw, 66vw" alt="Painel de cartazes da Casa Eurico em vermelho, rosa e branco" width="1200" height="800" loading="lazy" decoding="async"></figure><div><b>Casa Eurico</b><span>Ver projeto →</span></div></a><a class="rv" href="/projetos/lucas-martins"><figure><img src="assets/img/lucas-martins-1200.webp" srcset="assets/img/lucas-martins-800.webp 800w, assets/img/lucas-martins-1200.webp 1200w" sizes="(max-width:760px) 100vw, 66vw" alt="Caderno com a identidade visual do psicólogo Lucas Martins" width="1200" height="800" loading="lazy" decoding="async"></figure><div><b>Lucas Martins</b><span>Ver projeto →</span></div></a><a class="rv" href="/projetos/ds-contabil"><figure><img src="assets/img/ds-contabil-1200.webp" srcset="assets/img/ds-contabil-800.webp 800w, assets/img/ds-contabil-1200.webp 1200w" sizes="(max-width:760px) 100vw, 66vw" alt="Ecobag da DS Contábil com o logo em amarelo-limão" width="1200" height="800" loading="lazy" decoding="async"></figure><div><b>DS Contábil</b><span>Ver projeto →</span></div></a><a class="rv" href="/projetos/itaca"><figure><img src="assets/img/itaca-1200.webp" srcset="assets/img/itaca-800.webp 800w, assets/img/itaca-1200.webp 1200w" sizes="(max-width:760px) 100vw, 66vw" alt="Notebook exibindo a identidade visual de Itaca" width="1200" height="800" loading="lazy" decoding="async"></figure><div><b>Itaca</b><span>Ver projeto →</span></div></a><a class="rv" href="/projetos/equilibre"><figure><img src="assets/img/equilibre-1200.webp" srcset="assets/img/equilibre-800.webp 800w, assets/img/equilibre-1200.webp 1200w" sizes="(max-width:760px) 100vw, 66vw" alt="Tablet com a identidade visual da Equilibre" width="1200" height="800" loading="lazy" decoding="async"></figure><div><b>Equilibre</b><span>Ver projeto →</span></div></a><a class="rv" href="/projetos/festival-iguassu-inova"><figure><img src="assets/img/festival-iguassu-inova-1200.webp" srcset="assets/img/festival-iguassu-inova-800.webp 800w, assets/img/festival-iguassu-inova-1200.webp 1200w" sizes="(max-width:760px) 100vw, 66vw" alt="Identidade visual do Festival Iguassu Inova aplicada no painel do palco" width="1200" height="800" loading="lazy" decoding="async"></figure><div><b>Festival Iguassu Inova</b><span>Ver projeto →</span></div></a><a class="rv" href="/projetos/smiles"><figure><img src="assets/img/smiles-1200.webp" srcset="assets/img/smiles-800.webp 800w, assets/img/smiles-1200.webp 1200w" sizes="(max-width:760px) 100vw, 66vw" alt="Tablet com peça para Gol e Smiles" width="1200" height="800" loading="lazy" decoding="async"></figure><div><b>Smiles</b><span>Ver projeto →</span></div></a><a class="rv" href="/projetos/deboo"><figure><img src="assets/img/deboo-1200.webp" srcset="assets/img/deboo-800.webp 800w, assets/img/deboo-1200.webp 1200w" sizes="(max-width:760px) 100vw, 66vw" alt="Monitor exibindo a apresentação da Deboo em preto e verde neon" width="1200" height="800" loading="lazy" decoding="async"></figure><div><b>Deboo</b><span>Ver projeto →</span></div></a></div>
+    <div class="grid" id="pj-grid"><a class="rv" href="/projetos/casa-eurico"><figure><img src="assets/img/casa-eurico-1200.webp" srcset="assets/img/casa-eurico-800.webp 800w, assets/img/casa-eurico-1200.webp 1200w" sizes="(max-width:760px) 100vw, 66vw" alt="Painel de cartazes da Casa Eurico em vermelho, rosa e branco" width="1200" height="800" loading="lazy" decoding="async"></figure><div><b>Casa Eurico</b><span>Ver projeto →</span></div></a><a class="rv" href="/projetos/lucas-martins"><figure><img src="assets/img/lucas-martins-1200.webp" srcset="assets/img/lucas-martins-800.webp 800w, assets/img/lucas-martins-1200.webp 1200w" sizes="(max-width:760px) 100vw, 66vw" alt="Caderno com a identidade visual do psicólogo Lucas Martins" width="1200" height="800" loading="lazy" decoding="async"></figure><div><b>Lucas Martins</b><span>Ver projeto →</span></div></a><a class="rv" href="/projetos/ds-contabil"><figure><img src="assets/img/ds-contabil-1200.webp" srcset="assets/img/ds-contabil-800.webp 800w, assets/img/ds-contabil-1200.webp 1200w" sizes="(max-width:760px) 100vw, 66vw" alt="Ecobag da DS Contábil com o logo em amarelo-limão" width="1200" height="800" loading="lazy" decoding="async"></figure><div><b>DS Contábil</b><span>Ver projeto →</span></div></a><a class="rv" href="/projetos/itaca"><figure><img src="assets/img/itaca-1200.webp" srcset="assets/img/itaca-800.webp 800w, assets/img/itaca-1200.webp 1200w" sizes="(max-width:760px) 100vw, 66vw" alt="Notebook exibindo a identidade visual de Itaca" width="1200" height="800" loading="lazy" decoding="async"></figure><div><b>Itaca</b><span>Ver projeto →</span></div></a><a class="rv" href="/projetos/equilibre"><figure><img src="assets/img/equilibre-1200.webp" srcset="assets/img/equilibre-800.webp 800w, assets/img/equilibre-1200.webp 1200w" sizes="(max-width:760px) 100vw, 66vw" alt="Tablet com a identidade visual da Equilibre" width="1200" height="800" loading="lazy" decoding="async"></figure><div><b>Equilibre</b><span>Ver projeto →</span></div></a><a class="rv" href="/projetos/festival-iguassu-inova"><figure><img src="assets/img/festival-iguassu-inova-1200.webp" srcset="assets/img/festival-iguassu-inova-800.webp 800w, assets/img/festival-iguassu-inova-1200.webp 1200w" sizes="(max-width:760px) 100vw, 66vw" alt="Identidade visual do Festival Iguassu Inova aplicada no painel do palco" width="1200" height="800" loading="lazy" decoding="async"></figure><div><b>Festival Iguassu Inova</b><span>Ver projeto →</span></div></a><a class="rv" href="/projetos/smiles"><figure><img src="assets/img/smiles-1200.webp" srcset="assets/img/smiles-800.webp 800w, assets/img/smiles-1200.webp 1200w" sizes="(max-width:760px) 100vw, 66vw" alt="Tablet com peça para Gol e Smiles" width="1200" height="800" loading="lazy" decoding="async"></figure><div><b>Smiles</b><span>Ver projeto →</span></div></a><a class="rv" href="/projetos/deboo"><figure><img src="assets/img/deboo-1200.webp" srcset="assets/img/deboo-800.webp 800w, assets/img/deboo-1200.webp 1200w" sizes="(max-width:760px) 100vw, 66vw" alt="Monitor exibindo a apresentação da Deboo em preto e verde neon" width="1200" height="800" loading="lazy" decoding="async"></figure><div><b>Deboo</b><span>Ver projeto →</span></div></a></div>
+    <div class="grid grid--more" id="pj-extra" hidden></div>
+    <div class="pj__more" id="pj-more-wrap" hidden><button class="btn btn--line" type="button" id="pj-more" aria-controls="pj-extra" aria-expanded="false">Ver mais projetos <span aria-hidden="true">↓</span></button></div>
     <div class="logos rv"><p>Marcas que já trabalharam com a gente</p><img src="assets/logos-clientes/deboo.svg" alt="Deboo" loading="lazy"><img src="assets/logos-clientes/ds-contabil.svg" alt="Ds Contabil" loading="lazy"><img src="assets/logos-clientes/equilibre.svg" alt="Equilibre" loading="lazy"><img src="assets/logos-clientes/festival-iguassu-inova.svg" alt="Festival Iguassu Inova" loading="lazy"><img src="assets/logos-clientes/hunna.svg" alt="Hunna" loading="lazy"><img src="assets/logos-clientes/lucas-martins.svg" alt="Lucas Martins" loading="lazy"><img src="assets/logos-clientes/smiles.svg" alt="Smiles" loading="lazy"></div>
   </div>
 </section>
@@ -663,6 +674,19 @@ html:not(.js) #f-next,html:not(.js) #f-back,html:not(.js) .fstep{display:none}
     els.forEach(el=>io.observe(el));
     setTimeout(()=>els.forEach(el=>el.classList.add('in')),2500);
   }else els.forEach(el=>el.classList.add('in'));
+
+  const more=document.getElementById('pj-more'),extra=document.getElementById('pj-extra'),moreWrap=document.getElementById('pj-more-wrap');
+  if(/estudiofale\.com\.br$|vercel\.app$|^localhost$/.test(location.hostname)){
+    const shown=new Set([...document.querySelectorAll('#pj-grid a')].map(a=>a.getAttribute('href').split('/').pop()));
+    const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    fetch('/api/cases?todos=1').then(r=>r.ok?r.json():{cases:[]}).then(({cases})=>{
+      const rest=(cases||[]).filter(c=>!shown.has(c.slug)&&c.capa&&c.capa.url);
+      if(!rest.length)return;
+      extra.innerHTML=rest.map(c=>`<a href="/projetos/${esc(c.slug)}"><figure><img src="${esc(c.capa.url)}" alt="${esc(c.capa.alt)}" loading="lazy" decoding="async"></figure><div><b>${esc(c.titulo)}</b><span>Ver projeto →</span></div></a>`).join('');
+      moreWrap.hidden=false;
+    }).catch(()=>{});
+  }
+  more.addEventListener('click',()=>{const open=extra.hidden;extra.hidden=!open;more.setAttribute('aria-expanded',open);more.firstChild.textContent=open?'Ver menos projetos ':'Ver mais projetos ';more.querySelector('span').textContent=open?'↑':'↓';if(!open)document.getElementById('projetos').scrollIntoView({behavior:'smooth'})});
 
   const form=document.getElementById('form'),st=document.getElementById('st'),done=document.getElementById('done');
   const isContact=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)||v.replace(/\D/g,'').length>=10;

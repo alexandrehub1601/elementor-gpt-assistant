@@ -250,7 +250,7 @@ def build_loja():
             t.w("woocommerce-notices"),
             # vitrine: todos os produtos publicados, na ordem do campo Posição (Sol, Lua, Saturno)
             # vitrine: um card por astro (o de 100 g); na página do produto escolhe-se 33 g ou 100 g
-            t.w("shortcode", {"shortcode": '[products skus="CC-SATURNO-100,CC-LUA-100,CC-SOL-100,CC-TRUFAS-SOL" columns="4"]'}),
+            t.w("shortcode", {"shortcode": '[products ids="910196,900120,900122,900124" orderby="post__in" columns="4"]'}),
         ]),
         t.html(TRUST_HTML),
         t.html(FEATURE_HTML),
@@ -268,7 +268,7 @@ def build_loja():
 SHOP_TRANSP_JS = r"""/* ===== LOJA: UM CARTÃO POR ASTRO, SEM PREÇO =============== */
 (function(){
   var en=document.documentElement.lang==='en';
-  var ORDEM=['saturno','lua','sol','trufas'];
+  var ORDEM=['trufas','saturno','lua','sol'];
   function chave(li){ var a=li.querySelector('a'), h=(a&&a.getAttribute('href')||'').toLowerCase(), m=h.match(/\/produto\/(trufas|saturno|lua|sol)/); return m?m[1]:'z'; }
   var lis=[].slice.call(document.querySelectorAll('.cc-shop-main ul.products li.product'));
   if(lis.length){ var ul=lis[0].parentNode; lis.sort(function(a,b){ return ORDEM.indexOf(chave(a))-ORDEM.indexOf(chave(b)); }).forEach(function(li){ ul.appendChild(li); }); }

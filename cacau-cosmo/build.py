@@ -729,6 +729,12 @@ ACC_HERO = """<p class="label js-acc-label">Meu Universo</p>
 <h1 class="display js-acc-h1" style="font-size:clamp(34px,5vw,80px);line-height:1.08;color:var(--cc-cream);text-align:center;margin-top:14px;max-width:16ch">Seu <span class="em">Círculo.</span></h1>
 <p class="cc-hero-sub js-acc-sub"></p>"""
 
+ACC_LOJA_HTML = """<div class="cc-acc-loja__cab">
+  <div><p class="label" data-i18n="t-acc-loja-label">Da loja</p>
+  <h2 data-i18n="t-acc-loja-h2">Para o seu ritual.</h2></div>
+  <a href="/loja/" data-i18n="t-acc-loja-cta">Ver a loja &rarr;</a>
+</div>"""
+
 ACC_MORE = """<section class="cc-acc-more">
   <a class="cc-acc-more__journal" href="/journal/">
     <canvas class="stars" data-density="6000" aria-hidden="true"></canvas>
@@ -747,6 +753,7 @@ ACC_MORE = """<section class="cc-acc-more">
 </section>"""
 
 ACC_JS = """window.CC_DICT = Object.assign(window.CC_DICT||{}, {
+  't-acc-loja-label': 'From the shop', 't-acc-loja-h2': 'For your ritual.', 't-acc-loja-cta': 'See the shop &rarr;',
   't-acc-j-label': 'Journal', 't-acc-j-h2': 'Notes from the world between cacao and cosmos.',
   't-acc-j-p': 'Stories of origin, ritual and science, to read slowly.', 't-acc-j-cta': 'Read the Journal',
   't-acc-s-label': 'Cosmos Collection', 't-acc-s-h2': 'Sun, Moon and Saturn.',
@@ -840,16 +847,21 @@ ACC_JS = """window.CC_DICT = Object.assign(window.CC_DICT||{}, {
 def build_conta():
     t = Tpl("conta")
     content = [t.con("cc cc-root", [
-        t.html(tpl_header(read("elementor/conta.css")), "cc-header"),
+        t.html(tpl_header(read("elementor/loja.css") + "\n" + read("elementor/conta.css")), "cc-header"),
         t.con("phero cc-acc-hero", [
             t.html(DECO, "cc-deco"),
             t.html(ACC_HERO),
+        ]),
+        # vitrine da loja em destaque, só para quem está logado
+        t.con("cc-shop-main cc-acc-loja", [
+            t.html(ACC_LOJA_HTML, "cc-acc-loja__topo"),
+            t.w("shortcode", {"shortcode": '[products ids="910196,900120,900122,900124" orderby="post__in" columns="4"]'}),
         ]),
         t.con("cc-acc", [
             t.w("shortcode", {"shortcode": "[woocommerce_my_account]"}),
         ]),
         t.html(ACC_MORE),
-        t.html(tpl_footer(ACC_JS), "cc-footer"),
+        t.html(tpl_footer(ACC_JS + SHOP_DICT + WOO_CARDS_JS + SHOP_TRANSP_JS), "cc-footer"),
     ])]
     return export("minha-conta-woocommerce", "Cacau Cosmo — Minha conta", "page", content)
 

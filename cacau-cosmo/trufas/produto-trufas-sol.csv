@@ -1,0 +1,10 @@
+Type,SKU,Name,Slug,Published,Is featured?,Visibility in catalog,Short description,Description,Tax status,In stock?,Backorders allowed?,Sold individually?,Weight (kg),Length (cm),Width (cm),Height (cm),Allow customer reviews?,Regular price,Categories,Tags,Images,Position,Attribute 1 name,Attribute 1 value(s),Attribute 1 visible,Attribute 1 global,Attribute 2 name,Attribute 2 value(s),Attribute 2 visible,Attribute 2 global
+simple,CC-TRUFAS-SOL,Trufas Sol,trufas-sol,1,0,visible,"<p><strong>Pequenas esferas douradas,</strong> finalizadas à mão no nosso ateliê no Rio.</p><p>2 esferas · 55% cacau · Ritual da Luz</p>","<p><em>The light is generous.</em></p>
+<p>Duas pequenas esferas de chocolate 55% cacau, finalizadas à mão no nosso ateliê no Rio e guardadas numa caixa kraft com o selo do Sol. Mínimo de 2 por pedido.</p>
+<h3>O ritual</h3>
+<p>As Trufas Sol fazem parte do <strong>Ritual da Luz</strong>, com a intenção: <em>&ldquo;Que minha luz esteja a serviço da vida.&rdquo;</em> Abra a caixa com calma, respire o aroma e deixe cada esfera derreter devagar.</p>
+<h3>Ingredientes</h3>
+<p>[PREENCHER: ingredientes]</p>
+<p><strong>Alérgicos:</strong> [PREENCHER: avisos de alergênicos]</p>
+<h3>Como guardar</h3>
+<p>Em local fresco, seco e protegido da luz, de preferência entre 16 °C e 20 °C.</p>",taxable,1,0,0,,,,,1,88,"Trufas, Ritual da Luz","trufas, 55%, sol",,7,Cacau,55%,1,0,Esferas,2,1,0

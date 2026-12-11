@@ -39,3 +39,6 @@
   font-family:var(--font-body);font-size:9px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--cc-text-dark);
   background:rgba(241,232,208,.92);border:1px solid rgba(0,6,46,.12);border-radius:20px;padding:5px 10px;pointer-events:none}
 html[lang="en"] .cc-root .cc-shop-main ul.products li.product .cc-imgbox::before{content:'Illustrative packaging'}
+
+/* 4 cartões lado a lado no computador (3 barras + trufas) */
+@media (min-width:1025px){.cc-root .cc-shop-main ul.products{--cc-cols:4}}

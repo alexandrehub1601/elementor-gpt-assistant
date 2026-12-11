@@ -209,3 +209,10 @@ A tela de pedido recebido é o mesmo modelo de checkout (`checkout-woocommerce.j
 ## Como conheceu a Cacau Cosmo (formulário do Círculo)
 
 Campo obrigatório com Instagram, Outras redes sociais, Google, Recomendação e Outros (`CC_CIRCULO_ORIGENS` no `circulo.php`). Em Recomendação abre "Quem recomendou?", também obrigatório. Aparece na lista do Círculo (coluna e filtro "Como conheceu", busca pelo nome de quem indicou), na ficha, no CSV, no aviso de WhatsApp/e-mail e no Mailchimp (campos ORIGEM e INDICACAO).
+
+## Trufas Sol (produto e página própria)
+
+- `trufas/produto-trufas-sol.csv`: importar em Produtos → Importar (SKU CC-TRUFAS-SOL, R$ 88, categorias Trufas e Ritual da Luz). Preencher ingredientes, alérgicos, peso e medidas.
+- `trufas-midia.zip`: texturas da caixa 3D (`cc-trufa-*`), caixa sem fundo para a loja (`cc-card-trufas-sol.png`) e fotos do produto (aberta/fechada). Subir sem renomear.
+- `elementor/produto-trufas-woocommerce.json`: modelo de produto só das trufas (condição no Theme Builder: Produto → Trufas Sol). Caixa 3D com Aberta/Fechada, céu do Sol.
+- Loja: shortcode por SKU com as 3 barras de 100 g + trufas, ordenadas por script; 4 colunas no computador.

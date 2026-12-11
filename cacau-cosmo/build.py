@@ -250,7 +250,7 @@ def build_loja():
             t.w("woocommerce-notices"),
             # vitrine: todos os produtos publicados, na ordem do campo Posição (Sol, Lua, Saturno)
             # vitrine: um card por astro (o de 100 g); na página do produto escolhe-se 33 g ou 100 g
-            t.w("shortcode", {"shortcode": '[products ids="900120,900122,900124" orderby="post__in" columns="3"]'}),
+            t.w("shortcode", {"shortcode": '[products skus="CC-SATURNO-100,CC-LUA-100,CC-SOL-100,CC-TRUFAS-SOL" columns="4"]'}),
         ]),
         t.html(TRUST_HTML),
         t.html(FEATURE_HTML),
@@ -268,16 +268,20 @@ def build_loja():
 SHOP_TRANSP_JS = r"""/* ===== LOJA: UM CARTÃO POR ASTRO, SEM PREÇO =============== */
 (function(){
   var en=document.documentElement.lang==='en';
+  var ORDEM=['saturno','lua','sol','trufas'];
+  function chave(li){ var a=li.querySelector('a'), h=(a&&a.getAttribute('href')||'').toLowerCase(), m=h.match(/\/produto\/(trufas|saturno|lua|sol)/); return m?m[1]:'z'; }
+  var lis=[].slice.call(document.querySelectorAll('.cc-shop-main ul.products li.product'));
+  if(lis.length){ var ul=lis[0].parentNode; lis.sort(function(a,b){ return ORDEM.indexOf(chave(a))-ORDEM.indexOf(chave(b)); }).forEach(function(li){ ul.appendChild(li); }); }
   document.querySelectorAll('.cc-shop-main ul.products li.product').forEach(function(li){
-    var link=li.querySelector('a.woocommerce-LoopProduct-link'), h=li.querySelector('.woocommerce-loop-product__title');
+    var link=li.querySelector('a.woocommerce-LoopProduct-link'), h=li.querySelector('.woocommerce-loop-product__title'), trufa=chave(li)==='trufas';
     if(h&&!h.dataset.cc){ h.dataset.cc=1;
       h.textContent=h.textContent.split('·')[0].trim();                       /* "Saturno 47% · 100 g" -> "Saturno 47%" */
-      h.insertAdjacentHTML('afterend','<p class="cc-tamanhos">33 g &middot; 100 g</p>');
+      h.insertAdjacentHTML('afterend','<p class="cc-tamanhos">'+(trufa?(en?'2 spheres &middot; 55% cacao':'2 esferas &middot; 55% cacau'):'33 g &middot; 100 g')+'</p>');
     }
     var b=li.querySelector('a.button');
     if(b&&link){
       b.href=link.href; b.className='button cc-escolher'; ['data-product_id','data-product_sku','data-quantity','aria-describedby','rel'].forEach(function(k){b.removeAttribute(k)});
-      b.textContent=li.classList.contains('outofstock')?(en?'Unavailable':'Indisponível'):(en?'Choose size':'Escolher tamanho');
+      b.textContent=li.classList.contains('outofstock')?(en?'Unavailable':'Indisponível'):trufa?(en?'See the truffles':'Ver as trufas'):(en?'Choose size':'Escolher tamanho');
     }
   });
 })();
@@ -296,6 +300,7 @@ SHOP_TRANSP_JS = r"""/* ===== LOJA: UM CARTÃO POR ASTRO, SEM PREÇO ===========
       (lista||[]).forEach(function(m){
         var u=m.source_url||'', k=u.match(/cc-card-(lua|sol|saturno)-(33|100)(?:-\d+)?\.png$/i);
         if(k){var c=(k[1]+k[2]).toLowerCase(); if(!mapa[c]) mapa[c]=u;}
+        if(/\/cc-card-trufas-sol(?:-\d+)?\.png$/i.test(u)&&!mapa.trufassol) mapa.trufassol=u;
       });
       cards.forEach(function(li){
         var a=li.querySelector('a.woocommerce-LoopProduct-link')||li.querySelector('a');
@@ -303,6 +308,7 @@ SHOP_TRANSP_JS = r"""/* ===== LOJA: UM CARTÃO POR ASTRO, SEM PREÇO ===========
         var k=h.match(/\/(lua|sol|saturno)-\d+-(33|100)g\/?(?:[?#].*)?$/);
         if(!k){var t=(li.textContent||'').toLowerCase(), as=t.match(/\b(lua|sol|saturno)\b/), ps=t.match(/\b(33|100)\s?g\b/); if(as&&ps)k=[0,as[1],ps[1]];}
         var u=k&&mapa[k[1]+k[2]], img=li.querySelector('.cc-imgbox img, a img');
+        if(!u&&/\/produto\/trufas-sol/.test(h)) u=mapa.trufassol;
         if(!u||!img)return;
         img.removeAttribute('srcset'); img.removeAttribute('sizes'); img.removeAttribute('data-src');
         img.src=u; li.classList.add('cc-transp');
@@ -399,7 +405,7 @@ PROD_3D_JS = """window.CC_DICT = Object.assign(window.CC_DICT||{}, {
    Astro e tamanho vêm do endereço (/produto/lua-100-33g/) ou do título.
    As faces da caixa são as imagens "cc3d-<astro>-<face>" da Biblioteca de Mídia. */
 (function(){
-  var prod=document.querySelector('.cc-prod'); if(!prod) return;
+  var prod=document.querySelector('.cc-prod'); if(!prod||location.pathname.indexOf('/produto/trufas')===0) return;
   var ASTROS={
     lua:{pct:'100',sky:'#030303',glow:'#1c1c22'},
     sol:{pct:'70',sky:'#3a2108',glow:'#7a4a14',esgotado:true},
@@ -957,6 +963,139 @@ def build_post():
     return export("post-journal", "Cacau Cosmo — Post do Journal (Single Post)", "single-post", content)
 
 
+# ---- TRUFAS (página própria) ----------------------------------------
+# Caixa de trufas em 3D (arquivo "Trufas Sol 3D"); as texturas vêm da Biblioteca de Mídia:
+# cc-trufa-kraft.jpg, cc-trufa-kraft-escuro.jpg, cc-trufa-esfera-a.png, cc-trufa-esfera-b.png, cc-trufa-selo.png
+TRUFA_HTML = """<div class="cc-trufa" id="ccTrufa" aria-label="Caixa de trufas em 3D">
+  <div class="cc-trufa__toggle" role="group" aria-label="Caixa">
+    <button type="button" data-o="1" aria-pressed="true" data-i18n="t-tr-aberta">Aberta</button>
+    <button type="button" data-o="0" aria-pressed="false" data-i18n="t-tr-fechada">Fechada</button>
+  </div>
+  <div class="cc-trufa__stage" id="ccTrufaStage"><div class="tb" id="ccTrufaTb"></div></div>
+  <p class="cc-trufa__hint" data-i18n="t-3d-hint">Arraste a caixa para girar</p>
+</div>"""
+
+TRUFA_SUB_HTML = '<p class="cc-trufa-sub" data-i18n="t-tr-sub">2 esferas &middot; 55% cacau</p>'
+TRUFA_NOTA_HTML = '<p class="cc-trufa-nota">The light is generous.</p>'
+
+TRUFA_JS = r"""window.CC_DICT = Object.assign(window.CC_DICT||{}, {
+  't-tr-aberta': 'Open', 't-tr-fechada': 'Closed', 't-tr-sub': '2 spheres &middot; 55% cacao', 't-3d-hint': 'Drag the box to rotate'
+});
+/* ===== TRUFAS: céu do Sol + caixa de trufas em 3D ============ */
+(function(){
+  var prod=document.querySelector('.cc-prod'); if(!prod) return;
+  document.body.classList.add('cc-astro-sol');
+  var c=prod.querySelector('.cc-sky__c');
+  function ceu(){
+    if(!c) return; var r=prod.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,2), x=c.getContext('2d');
+    c.width=r.width*d; c.height=r.height*d; x.setTransform(d,0,0,d,0,0); x.clearRect(0,0,r.width,r.height);
+    var s=7, rnd=function(){ return (s=(s*16807)%2147483647)/2147483647; };
+    for(var i=0;i<r.width*r.height/2600;i++){ x.globalAlpha=.25+rnd()*.65; x.fillStyle=rnd()>.85?'#C9A86A':'#EFE6D2';
+      x.beginPath(); x.arc(rnd()*r.width,rnd()*r.height,rnd()*1.3+.3,0,7); x.fill(); }
+    x.globalAlpha=1;
+  }
+  ceu(); addEventListener('load',ceu);
+
+  var v=document.getElementById('ccTrufa'); if(!v||!window.fetch) return;
+  var tb=document.getElementById('ccTrufaTb'), stage=document.getElementById('ccTrufaStage');
+  var rx=-32, ry=-24, open=1, sph=[];
+  function el(cls,w,h,tf,parent){ var d=document.createElement('div'); d.className='pl '+cls; d.style.width=w+'px'; d.style.height=h+'px';
+    d.style.left=(-w/2)+'px'; d.style.top=(-h/2)+'px'; d.style.transform=tf; (parent||tb).appendChild(d); return d; }
+  function build(){
+    tb.innerHTML=''; sph=[];
+    var s=Math.min(stage.clientWidth*.8,380), W=s, D=s*.54, H=s*.2, t=3;
+    el('kraft',W,D,'translateY('+H/2+'px) rotateX(90deg)');
+    var fl=el('kraftd',W-2*t,D-2*t,'translateY('+(H/2-2)+'px) rotateX(90deg)'); tb._fl=fl;
+    [-1,1].forEach(function(k){ var w=document.createElement('div'); w.className='well'; var r=D*.78; w.style.width=w.style.height=r+'px';
+      w.style.left=((W-2*t)/2+k*W/4-r/2)+'px'; w.style.top=((D-2*t)/2-r/2)+'px'; fl.appendChild(w); });
+    [[W,'translateZ('+D/2+'px)'],[W,'translateZ('+(-D/2)+'px) rotateY(180deg)'],[D,'rotateY(90deg) translateZ('+W/2+'px)'],[D,'rotateY(-90deg) translateZ('+W/2+'px)']].forEach(function(a){
+      var o=el('kraft',a[0],H,a[1]); o.style.backfaceVisibility='visible'; o.style.boxShadow='inset 0 0 0 1px rgba(0,0,0,.08)'; });
+    var hinge=document.createElement('div'); hinge.style.position='absolute'; hinge.style.transform='translate3d(0,'+(-H/2-3)+'px,'+(-D/2-6)+'px)'; tb.appendChild(hinge);
+    var lid=document.createElement('div'); lid.className='lid'; lid.style.position='absolute'; hinge.appendChild(lid);
+    var inside=el('kraftd',W,D,'translateY('+(-D/2)+'px)',lid); inside.style.backfaceVisibility='hidden'; tb._in=inside;
+    var out=el('kraft',W,D,'translateY('+(-D/2)+'px) rotateY(180deg) translateZ(1px)',lid); out.style.backfaceVisibility='hidden';
+    var st=document.createElement('div'); st.className='stk'; var sd=D*.72; st.style.width=st.style.height=sd+'px';
+    st.style.left=(W/2-sd/2)+'px'; st.style.top=(D/2-sd/2)+'px'; st.style.transform='rotate(180deg)';
+    st.innerHTML='<span style="font-size:'+(sd*.06)+'px">TRUFAS</span>'; out.appendChild(st);
+    tb._lid=lid; tb._H=H;
+    var r=D*.62; [-1,1].forEach(function(k,i){ var e=document.createElement('div'); e.className='sph'+(i?' b':''); e.style.width=e.style.height=r+'px';
+      e.style.marginLeft=e.style.marginTop=(-r/2)+'px'; tb.appendChild(e); sph.push({e:e,x:k*W/4,y:H/2-3,d:r}); });
+    apply();
+  }
+  function apply(){
+    tb.style.transform='translateY('+((tb._H||0)*1.6)+'px) rotateX('+rx+'deg) rotateY('+ry+'deg)';
+    if(tb._lid) tb._lid.style.transform=open?'rotateX(14deg)':'rotateX(-90deg)';
+    /* caixa fechada: o que fica dentro some, para o navegador não "furar" a tampa */
+    clearTimeout(tb._t); if(open){ if(tb._fl) tb._fl.style.visibility='visible'; if(tb._in) tb._in.style.visibility='visible'; }
+    else tb._t=setTimeout(function(){ if(tb._fl) tb._fl.style.visibility='hidden'; if(tb._in) tb._in.style.visibility='hidden'; },900);
+    var ph=Math.abs(rx)*Math.PI/180, sn=Math.max(.04,Math.sin(ph));
+    sph.forEach(function(p){ p.e.style.opacity=open?1:0; p.e.style.visibility=open?'visible':'hidden'; var d=p.d, cc=d/2, b=cc*sn;
+      p.e.style.clipPath="path('M0 "+cc+" A "+cc+" "+cc+" 0 0 1 "+d+" "+cc+" A "+cc+" "+b+" 0 0 1 0 "+cc+" Z')"; p.lift=b*1.08;
+      p.e.style.transform='translate3d('+p.x+'px,'+(p.y-p.lift)+'px,0) rotateY('+(-ry)+'deg) rotateX('+(-rx)+'deg)'; });
+  }
+  v.querySelectorAll('.cc-trufa__toggle button').forEach(function(b){ b.addEventListener('click',function(){
+    open=+b.dataset.o; v.querySelectorAll('.cc-trufa__toggle button').forEach(function(x){ x.setAttribute('aria-pressed',String(x===b)); }); apply(); }); });
+  var drag=null, idle=true, t0=performance.now();
+  stage.addEventListener('pointerdown',function(e){ idle=false; drag={x:e.clientX,y:e.clientY,rx:rx,ry:ry}; stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener('pointermove',function(e){ if(!drag) return; ry=drag.ry+(e.clientX-drag.x)*.5; rx=Math.max(-80,Math.min(-6,drag.rx-(e.clientY-drag.y)*.4)); apply(); });
+  ['pointerup','pointercancel'].forEach(function(n){ stage.addEventListener(n,function(){ drag=null; }); });
+  function balanco(t){ if(!idle||matchMedia('(prefers-reduced-motion: reduce)').matches) return; ry=-24+Math.sin((t-t0)/1600)*14; apply(); requestAnimationFrame(balanco); }
+
+  /* texturas da Biblioteca de Mídia; se faltar alguma, fica a foto do produto */
+  var CHAVES={'kraft-escuro':'--t-kraftd','kraft':'--t-kraft','esfera-a':'--t-esfera-a','esfera-b':'--t-esfera-b','selo':'--t-selo'};
+  fetch('/wp-json/wp/v2/media?search=cc-trufa-&per_page=30&_fields=source_url',{credentials:'same-origin'})
+    .then(function(r){ return r.ok?r.json():[]; })
+    .then(function(lista){
+      var achou={};
+      (lista||[]).forEach(function(m){
+        var f=(m.source_url||'').split('/').pop().match(/^cc-trufa-(kraft-escuro|kraft|esfera-a|esfera-b|selo)(?:-\d+)?\.(jpe?g|png|webp)$/i);
+        if(f&&!achou[f[1]]){ achou[f[1]]=1; v.style.setProperty(CHAVES[f[1]],'url('+m.source_url+')'); }
+      });
+      if(Object.keys(CHAVES).some(function(k){ return !achou[k]; })) return;
+      v.classList.add('on'); build(); requestAnimationFrame(balanco);
+      var to; addEventListener('resize',function(){ clearTimeout(to); to=setTimeout(function(){ build(); ceu(); },200); });
+    }).catch(function(){});
+})();
+"""
+
+
+def build_trufas():
+    t = Tpl("trufas")
+    content = [t.con("cc cc-root", [
+        t.html(tpl_header(read("elementor/produto.css") + "\n" + read("elementor/produto-3d.css") + "\n" + read("elementor/trufas.css")), "cc-header"),
+        t.con("cc-prod", [
+            t.html(SKY_HTML, "cc-sky"),
+            t.con("cc-crumbs", [t.w("woocommerce-breadcrumb")]),
+            t.w("woocommerce-notices"),
+            t.con("cc-prod-grid", [
+                t.con("cc-prod-gallery", [
+                    t.html(TRUFA_HTML, "cc-3d"),
+                    t.w("woocommerce-product-images", {"sale_flash": "yes"}),
+                ]),
+                t.con("cc-prod-info", [
+                    t.html('<p class="cc-label" data-i18n="t-tr-ritual">Ritual da Luz</p>', "cc-label"),
+                    t.w("woocommerce-product-title", {"header_size": "h1"}),
+                    t.html(TRUFA_SUB_HTML),
+                    t.w("woocommerce-product-price"),
+                    t.w("woocommerce-product-short-description"),
+                    t.html(TRUFA_NOTA_HTML),
+                    t.w("woocommerce-product-stock"),
+                    t.w("woocommerce-product-add-to-cart", {"layout": "", "show_quantity": "yes"}),
+                    t.html(PERKS_HTML),
+                    t.w("woocommerce-product-meta"),
+                ]),
+            ], direction="row"),
+        ]),
+        t.con("cc-tabs", [t.w("woocommerce-product-data-tabs")]),
+        t.con("cc-related", [
+            t.w("woocommerce-product-related", {"posts_per_page": 4, "columns": "4", "orderby": "rand", "order": "desc"}),
+        ]),
+        t.html(tpl_footer(PROD_DICT + "window.CC_DICT=Object.assign(window.CC_DICT||{},{'t-tr-ritual':'Ritual of Light'});\n"
+                          + WOO_CARDS_JS + PROD_JS + TRUFA_JS), "cc-footer"),
+    ])]
+    return export("produto-trufas-woocommerce", "Cacau Cosmo — Produto Trufas (Single Product)", "product", content)
+
+
 # ---- JOURNAL (página) -------------------------------------------------
 JOURNAL_HTML = """<div class="cc-jr">
   <header class="jr-ceu">
@@ -1208,7 +1347,7 @@ def build_pagina_json(slug, titulo):
 if __name__ == "__main__":
     for slug in ("quem-somos", "contato"):
         print("ok", build_page(slug).relative_to(ROOT.parent))
-    for fn in (build_loja, build_produto, build_carrinho, build_checkout, build_conta, build_post, build_journal, build_universo):
+    for fn in (build_loja, build_produto, build_carrinho, build_checkout, build_conta, build_post, build_journal, build_universo, build_trufas):
         print("ok", fn().relative_to(ROOT.parent))
     for slug, titulo in (("home", "Cacau Cosmo — Home"), ("quem-somos", "Cacau Cosmo — Quem Somos"), ("contato", "Cacau Cosmo — Contato")):
         print("ok", build_pagina_json(slug, titulo).relative_to(ROOT.parent))

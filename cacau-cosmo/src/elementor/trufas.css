@@ -1,0 +1,28 @@
+/* ===== TRUFAS (página do produto): caixa de trufas em 3D no céu do Sol ===== */
+.cc-trufa{display:none;flex-direction:column;align-items:center;gap:16px;width:100%;padding-top:44px}
+.cc-trufa.on{display:flex}
+.cc-prod-gallery:has(.cc-trufa.on) .elementor-widget-woocommerce-product-images{display:none!important}
+.cc-trufa__toggle{display:flex;gap:6px;border:1px solid rgba(239,230,210,.28);border-radius:999px;padding:4px}
+.cc-trufa__toggle button{font-family:var(--font-body)!important;font-size:10px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;
+  color:#EFE6D2!important;background:transparent;border:0;padding:9px 16px;border-radius:999px;cursor:pointer}
+.cc-trufa__toggle button[aria-pressed="true"]{background:#EFE6D2;color:var(--sky)!important}
+.cc-trufa__stage{width:100%;height:clamp(340px,38vw,520px);display:grid;place-items:center;perspective:1500px;cursor:grab;
+  touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.cc-trufa__stage:active{cursor:grabbing}
+.cc-trufa__hint{margin:0;font-family:var(--font-body);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#EFE6D2;opacity:.6}
+.cc-trufa .tb,.cc-trufa .tb *{transform-style:preserve-3d}
+.cc-trufa .tb{position:relative;width:0;height:0}
+.cc-trufa .pl{position:absolute;background-size:cover;background-position:center}
+.cc-trufa .kraft{background-image:var(--t-kraft)}
+.cc-trufa .kraftd{background-image:var(--t-kraftd)}
+.cc-trufa .well{position:absolute;border-radius:50%;background:radial-gradient(circle at 50% 45%,#4a3320 0 48%,#7d5d3c 68%,rgba(0,0,0,0) 72%)}
+.cc-trufa .sph{transition:opacity .5s,visibility .5s;position:absolute;left:0;top:0;background:var(--t-esfera-a) center/contain no-repeat;filter:drop-shadow(0 8px 8px rgba(0,0,0,.45))}
+.cc-trufa .sph.b{background-image:var(--t-esfera-b)}
+.cc-trufa .stk{position:absolute;border-radius:50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--t-selo) center/contain no-repeat;
+  box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.cc-trufa .stk span{backface-visibility:hidden;-webkit-backface-visibility:hidden;position:absolute;left:0;right:0;bottom:16%;text-align:center;
+  font-family:var(--font-mono);letter-spacing:.5em;color:#E9C97A;text-indent:.5em}
+.cc-trufa .lid{transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.cc-root .cc-trufa-sub{font-family:var(--font-body)!important;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#EFE6D2;opacity:.7;margin:-6px 0 18px}
+.cc-root .cc-trufa-nota{font-family:var(--font-mono)!important;font-style:italic;color:#EFE6D2;opacity:.8;margin:0 0 18px}
+@media (prefers-reduced-motion:reduce){.cc-trufa .lid,.cc-trufa .sph{transition:none}}

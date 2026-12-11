@@ -15,7 +15,7 @@ globalThis.fetch = async (url, o) => {
   if (c === "ZRANGE") return r([...(z.get(a[0]) || new Map())].sort((x, y) => y[1] - x[1]).map((x) => x[0]));
   throw new Error("cmd " + c);
 };
-const api = (await import(new URL("../api/lead-medico.js", import.meta.url)).default;
+const api = (await import(new URL("../api/lead-medico.js", import.meta.url))).default;
 const { listMessages, listLeads } = await import(new URL("../api/_lib/store.js", import.meta.url));
 let ip = 0;
 async function post(body) {

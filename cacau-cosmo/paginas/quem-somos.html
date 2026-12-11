@@ -391,6 +391,73 @@ function ccFallback(img){
   .cc .step{padding:0 0 30px}
   .cc .step::before{left:-28px}
 }
+
+/* ===== MANIFESTO (nova abertura) ========================== */
+.cc .mf-hero{padding-bottom:clamp(34px,4vw,56px)}
+.cc .mf-hero h1{font-size:clamp(34px,4.6vw,72px)!important;max-width:none!important}
+.cc .mf-hero__sub{font-size:clamp(14px,1.2vw,18px);line-height:1.7;margin-top:16px;opacity:.9}
+.cc .mf-hero__seta{display:inline-block;margin-top:clamp(16px,2vw,26px);color:var(--cc-cream)!important;opacity:.8}
+.cc .mf-hero__seta svg{width:22px;height:22px;display:block}
+.cc .mf-media{position:relative;min-height:clamp(320px,40vw,560px);background:#2A1A10 center/cover no-repeat;
+  background-image:linear-gradient(135deg,#3A2416,#1E120A)}
+.cc .mf-media.tem-foto{background-color:#1E120A}
+.cc .mf-split{display:grid;grid-template-columns:1fr 1fr;background:#EAD9C2;color:var(--cc-text-dark)}
+.cc .mf-txt{display:flex;flex-direction:column;justify-content:center;padding:clamp(36px,6vw,110px) clamp(24px,6vw,100px)}
+.cc .mf-n{font-family:var(--font-body)!important;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--cc-brown);margin:0 0 16px}
+.cc .mf-txt h2{font-size:clamp(28px,3.2vw,50px)!important;line-height:1.05;margin:0 0 clamp(20px,2vw,30px);max-width:13ch}
+.cc .mf-linhas{font-size:clamp(14px,1.1vw,16px);line-height:1.75;margin:0 0 16px;max-width:46ch}
+.cc .mf-btn{display:inline-flex;align-items:center;gap:18px;width:fit-content;margin-top:16px;padding:14px 22px;
+  border:1px solid var(--cc-brown);color:var(--cc-brown)!important;text-decoration:none;font-family:var(--font-body)!important;
+  font-size:11px;letter-spacing:.22em;text-transform:uppercase;transition:background .3s,color .3s}
+.cc .mf-btn svg{width:18px;height:18px}
+.cc .mf-btn:hover{background:var(--cc-brown);color:var(--cc-cream)!important}
+.cc .mf-faixa{position:relative;overflow:hidden;color:var(--cc-cream);text-align:center}
+.cc .mf-faixa .mf-media{position:absolute;inset:0;min-height:0}
+.cc .mf-faixa__veu{position:absolute;inset:0;background:rgba(20,10,4,.42)}
+.cc .mf-faixa__txt{position:relative;padding:clamp(80px,10vw,160px) var(--pad)}
+.cc .mf-faixa h2{font-size:clamp(32px,4.6vw,72px)!important;margin:0 0 22px}
+.cc .mf-faixa p{font-size:clamp(14px,1.15vw,17px);line-height:1.7;opacity:.92}
+
+.cc .mf-origem{background:var(--cc-paper);color:var(--cc-text-dark);padding:clamp(60px,7vw,110px) var(--pad) clamp(50px,6vw,90px)}
+.cc .mf-origem__topo{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap;margin-bottom:clamp(40px,4.5vw,60px)}
+.cc .mf-origem h2{font-size:clamp(34px,4.2vw,64px)!important;line-height:1.05;max-width:13ch;margin:18px 0 0}
+.cc .mf-origem__intro{max-width:30em;margin-top:clamp(0px,4vw,60px)}
+.cc .mf-origem__intro p{font-size:clamp(14px,1.15vw,17px);line-height:1.75;opacity:.85;margin:0 0 12px}
+.cc .mf-origem__intro .mf-en{font-style:italic;color:#9A7A2E;opacity:1;font-size:clamp(13px,1vw,15px)}
+.cc .mf-etapas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(0,6,46,.18)}
+.cc .mf-etapas li{padding:clamp(30px,3.4vw,48px) clamp(18px,2vw,26px) 34px;border-left:1px solid rgba(0,6,46,.18)}
+.cc .mf-etapas li:first-child{border-left:0;padding-left:0}
+.cc .mf-etapas b{display:block;font-family:var(--font-body)!important;font-weight:400;font-size:11px;letter-spacing:.2em}
+.cc .mf-etapas svg{display:block;width:auto;height:42px;max-width:64px;color:var(--cc-gold);margin:34px 0 18px}
+.cc .mf-etapas h3{font-size:clamp(20px,1.7vw,26px)!important;margin:0 0 12px}
+.cc .mf-etapas p{font-size:clamp(13px,1vw,15px);line-height:1.65;opacity:.78;margin:0}
+.cc .mf-origem__pe{margin:clamp(24px,3vw,36px) 0 0;color:#9A7A2E}
+
+.cc .mf-fim{position:relative;overflow:hidden;background:var(--cc-navy);color:var(--cc-cream);text-align:center;
+  padding:clamp(50px,6vw,90px) var(--pad)}
+.cc .mf-fim>*:not(.stars){position:relative}
+.cc .mf-fim__logo{width:56px;height:auto;display:block;margin:0 auto 18px;opacity:.95}
+.cc .mf-fim h2{font-size:clamp(26px,3.4vw,50px)!important;margin:0 0 14px}
+.cc .mf-fim p{font-size:clamp(13px,1.1vw,16px);opacity:.88;margin:0 0 26px}
+.cc .mf-btn--ouro{border-color:var(--cc-gold);color:var(--cc-cream)!important}
+.cc .mf-btn--ouro:hover{background:var(--cc-gold);color:var(--cc-navy)!important}
+.cc .mf-fim .mf-fim__frase{margin:clamp(24px,3vw,34px) 0 0;font-family:var(--font-display)!important;font-size:clamp(15px,1.5vw,21px);
+  white-space:nowrap;opacity:.9}
+
+@media (max-width:900px){
+  .cc .mf-split{grid-template-columns:1fr}
+  .cc .mf-split--inv .mf-media{order:-1}
+  .cc .mf-etapas{grid-template-columns:1fr 1fr}
+  .cc .mf-etapas li:nth-child(3){border-left:0;padding-left:0}
+  .cc .mf-etapas li:nth-child(n+3){border-top:1px solid rgba(0,6,46,.18)}
+  .cc .mf-faixa p br,.cc .mf-txt .mf-linhas br.q{display:none}
+}
+@media (max-width:560px){
+  .cc .mf-etapas{grid-template-columns:1fr}
+  .cc .mf-etapas li{border-left:0!important;padding-left:0!important;border-top:1px solid rgba(0,6,46,.18)}
+  .cc .mf-etapas li:first-child{border-top:0}
+  .cc .mf-fim .mf-fim__frase{font-size:14px}
+}
 </style>
 </head>
 
@@ -534,18 +601,94 @@ function ccFallback(img){
 
 <div class="cc">
 <main>
-<!-- ===== 1 - HERO ========================================== -->
-<section class="phero" id="topo">
+<!-- ===== 1 - MANIFESTO (topo) ============================== -->
+<section class="phero mf-hero" id="topo">
   <canvas class="stars" data-density="4600" aria-hidden="true"></canvas>
-  <div class="orb" aria-hidden="true"></div>
-  <p class="label rv" data-i18n="t-qs-kicker">Quem Somos</p>
-  <h1 class="display rv d1" data-i18n="t-qs-h1">Um pequeno universo entre o cacau e o <span class="em">cosmo.</span></h1>
-  <p class="phero__sub rv d2" data-i18n="t-qs-sub">Chocolate bean-to-bar brasileiro, feito em pequenos lotes &mdash; entre origem, ciência, ritual e transformação.</p>
-  <p class="crumbs"><a href="/">Home</a> &nbsp;/&nbsp; <span data-i18n="t-nav-about">Quem Somos</span></p>
+  <p class="label rv" data-i18n="t-mf-kicker">Manifesto</p>
+  <h1 class="display rv d1" data-i18n="t-mf-h1">Um convite a sentir mais.</h1>
+  <p class="mf-hero__sub rv d2" data-i18n="t-mf-sub">Vivemos em um mundo que nos ensina a acelerar.<br>Escolhemos outro ritmo.</p>
+  <a class="mf-hero__seta rv d3" href="#origem" aria-label="Descer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a>
 </section>
 
 
-<!-- ===== 2 - HISTORIA ====================================== -->
+<!-- ===== 2 - 01 A ORIGEM ==================================== -->
+<section class="mf-split" id="origem">
+  <div class="mf-media" data-foto="cc-qs-origem" role="img" aria-label="Fruto de cacau aberto, com as sementes envoltas na polpa branca">
+    <!-- foto de fundo: suba "cc-qs-origem.jpg" em Mídia (sem renomear) e ela aparece aqui sozinha -->
+  </div>
+  <div class="mf-txt">
+    <p class="mf-n rv" data-i18n="t-mf-o-n">01 &mdash; A origem</p>
+    <h2 class="display rv d1" data-i18n="t-mf-o-h">Tudo o que é vivo tem seu tempo.</h2>
+    <p class="mf-linhas rv d2" data-i18n="t-mf-o-p">O fruto amadurece.<br>O cacau fermenta.<br>A matéria se transforma.<br>E nós também.</p>
+  </div>
+</section>
+
+
+<!-- ===== 3 - O TEMPO (faixa) ================================ -->
+<section class="mf-faixa">
+  <div class="mf-media" data-foto="cc-qs-tempo" role="img" aria-label="Chocolate derretido em movimento">
+    <!-- foto de fundo: suba "cc-qs-tempo.jpg" em Mídia (sem renomear) e ela aparece aqui sozinha -->
+  </div>
+  <div class="mf-faixa__veu" aria-hidden="true"></div>
+  <div class="mf-faixa__txt">
+    <h2 class="display rv" data-i18n="t-mf-t-h">O tempo é um ingrediente.</h2>
+    <p class="rv d1" data-i18n="t-mf-t-p">Do cacau brasileiro ao chocolate que criamos,<br>respeitamos a origem, a matéria e o tempo de cada transformação.</p>
+  </div>
+</section>
+
+
+<!-- ===== 4 - 02 O RITUAL ==================================== -->
+<section class="mf-split mf-split--inv">
+  <div class="mf-txt">
+    <p class="mf-n rv" data-i18n="t-mf-r-n">02 &mdash; O ritual</p>
+    <h2 class="display rv d1" data-i18n="t-mf-r-h">O extraordinário habita o simples.</h2>
+    <p class="mf-linhas rv d2" data-i18n="t-mf-r-p">Partir.<br>Compartilhar.<br>Deixar derreter.</p>
+    <p class="mf-linhas rv d2" data-i18n="t-mf-r-p2">Redescobrir o prazer<br>de estar presente.</p>
+  </div>
+  <div class="mf-media" data-foto="cc-qs-ritual" role="img" aria-label="Mãos partindo uma barra de chocolate">
+    <!-- foto de fundo: suba "cc-qs-ritual.jpg" em Mídia (sem renomear) e ela aparece aqui sozinha -->
+  </div>
+</section>
+
+
+<!-- ===== 5 - 03 A TERRA ===================================== -->
+<section class="mf-split">
+  <div class="mf-media" data-foto="cc-qs-terra" role="img" aria-label="Muda de cacau crescendo na floresta">
+    <!-- foto de fundo: suba "cc-qs-terra.jpg" em Mídia (sem renomear) e ela aparece aqui sozinha -->
+  </div>
+  <div class="mf-txt">
+    <p class="mf-n rv" data-i18n="t-mf-te-n">03 &mdash; A terra</p>
+    <h2 class="display rv d1" data-i18n="t-mf-te-h">Criar também é devolver.</h2>
+    <p class="mf-linhas rv d2" data-i18n="t-mf-te-p">Nossa história começa na natureza.<br>Em parceria com o Emã Vana e Tuata Yawanawá,<br>iniciamos um projeto de reflorestamento<br>com árvores de cacau na Amazônia.</p>
+    <p class="mf-linhas rv d2" data-i18n="t-mf-te-p2">Um gesto de continuidade.<br>Uma semente para o futuro.</p>
+    <a class="mf-btn rv d3" href="/blog/deixa-florescer/"><span data-i18n="t-mf-te-cta">Conheça o projeto</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+
+
+<!-- ===== 6 - DE ONDE VEM ==================================== -->
+<section class="mf-origem">
+  <div class="mf-origem__topo">
+    <div>
+      <p class="mf-n rv" data-i18n="t-mf-dv-label">De onde vem</p>
+      <h2 class="display rv d1" data-i18n="t-mf-dv-h">Da floresta da Bahia ao nosso ateliê no Rio.</h2>
+    </div>
+    <div class="mf-origem__intro rv d2">
+      <p data-i18n="t-mf-dv-p">Cada barra começa longe daqui, nas mãos da BLUE FOREST COCOA, e termina nas nossas.</p>
+      <p class="mf-en">Grown, fermented and roasted in Bahia. Refined, tempered and shaped by hand in Rio.</p>
+    </div>
+  </div>
+  <ol class="mf-etapas">
+    <li class="rv"><b>01</b><svg viewBox="0 0 200 320"><use href="#art-pod"></use></svg><h3 data-i18n="t-mf-e1-h">Cresce</h3><p data-i18n="t-mf-e1-p">À sombra da mata, no sul do estado, o fruto amadurece no próprio tempo.</p></li>
+    <li class="rv d1"><b>02</b><svg viewBox="0 0 24 24"><use href="#ic-star"></use></svg><h3 data-i18n="t-mf-e2-h">Fermenta e seca</h3><p data-i18n="t-mf-e2-p">Depois da colheita, as sementes fermentam e secam devagar. É aí que o sabor começa a nascer.</p></li>
+    <li class="rv d2"><b>03</b><svg viewBox="0 0 200 200"><use href="#art-orbit"></use></svg><h3 data-i18n="t-mf-e3-h">Torra</h3><p data-i18n="t-mf-e3-p">O calor desperta os aromas. Em seguida, as amêndoas são quebradas em nibs.</p></li>
+    <li class="rv d3"><b>04</b><svg viewBox="0 0 260 150"><use href="#art-bar"></use></svg><h3 data-i18n="t-mf-e4-h">Ateliê</h3><p data-i18n="t-mf-e4-p">Eles viajam até nós. Refinamos por 72 horas, temperamos e moldamos cada barra à mão.</p></li>
+  </ol>
+  <p class="mf-n mf-origem__pe">&#10022; Nibs to bar</p>
+</section>
+
+
+<!-- ===== 8 - HISTORIA ====================================== -->
 <section class="story" id="historia">
   <div class="story__media">
     <!-- foto: Midia - cc-home-cacau-aberto.jpg -->
@@ -570,26 +713,7 @@ function ccFallback(img){
 </section>
 
 
-<!-- ===== 3 - MANIFESTO ===================================== -->
-<section class="manifesto" id="manifesto">
-  <canvas class="stars" data-density="5200" aria-hidden="true"></canvas>
-  <p class="label rv" data-i18n="t-qs-manif-label">Manifesto</p>
-  <h2 class="display rv d1" data-i18n="t-qs-manif-h2">Um convite a sentir mais.</h2>
-  <div class="manifesto__lines">
-    <p class="rv d1" data-i18n="t-qs-manif-p1">Vivemos rápido. Comemos rápido. Pensamos rápido.<br>
-      Cacau Cosmo nasce como um convite a sentir mais.</p>
-    <p class="rv d2" data-i18n="t-qs-manif-p2">Tudo o que é vivo tem seu tempo.<br>
-      O fruto amadurece. O cacau fermenta.<br>A matéria se transforma. E nós também.</p>
-  </div>
-  <div class="pillar rv"><span data-i18n="t-qs-pillar">O tempo é ingrediente.</span></div>
-  <div class="manifesto__lines">
-    <p class="rv" data-i18n="t-qs-manif-p3">Cacau como origem. Chocolate como ritual.<br>
-      Um pequeno universo entre o cacau e o cosmo.</p>
-  </div>
-</section>
-
-
-<!-- ===== 4 - PRINCIPIOS ==================================== -->
+<!-- ===== 9 - PRINCIPIOS ==================================== -->
 <section class="values" id="principios">
   <div class="wrap">
     <div class="values__head">
@@ -629,51 +753,14 @@ function ccFallback(img){
   </div>
 </section>
 
-
-<!-- ===== 5 - PROCESSO ====================================== -->
-<section class="process" id="processo">
-  <div class="wrap">
-    <p class="label rv" style="color:var(--cc-brown)" data-i18n="t-qs-proc-label">Do grão à barra</p>
-    <h2 class="display rv d1" data-i18n="t-qs-proc-h2">O caminho do cacau.</h2>
-    <p class="process__intro rv d2" data-i18n="t-qs-proc-intro">Bean-to-bar significa acompanhar o cacau desde o grão. Nada de massa pronta: cada etapa é decidida aqui.</p>
-
-    <ol class="steps">
-      <li class="step rv"><b>01</b><h3 data-i18n="t-qs-s1-h">Fruto</h3><p data-i18n="t-qs-s1-p">Colhido maduro, aberto à mão. As sementes saem envoltas em polpa.</p></li>
-      <li class="step rv d1"><b>02</b><h3 data-i18n="t-qs-s2-h">Fermentação</h3><p data-i18n="t-qs-s2-p">Dias de transformação lenta, onde nascem os precursores do sabor.</p></li>
-      <li class="step rv d1"><b>03</b><h3 data-i18n="t-qs-s3-h">Secagem</h3><p data-i18n="t-qs-s3-p">Ao sol, com paciência, até o grão estar pronto para viajar.</p></li>
-      <li class="step rv d2"><b>04</b><h3 data-i18n="t-qs-s4-h">Torra</h3><p data-i18n="t-qs-s4-p">Curvas de temperatura pensadas para cada origem.</p></li>
-      <li class="step rv d2"><b>05</b><h3 data-i18n="t-qs-s5-h">Moagem</h3><p data-i18n="t-qs-s5-p">Horas de refino até a textura ficar sedosa.</p></li>
-      <li class="step rv d3"><b>06</b><h3 data-i18n="t-qs-s6-h">Temperagem</h3><p data-i18n="t-qs-s6-p">O brilho e o estalo. A barra, enfim.</p></li>
-    </ol>
-  </div>
-</section>
-
-
-<!-- ===== 6 - CITACAO ======================================= -->
-<section class="quote">
-  <div class="artframe" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#art-orbit"></use></svg></div>
-  <div class="quote__veil" aria-hidden="true"></div>
-  <p class="label rv" data-i18n="t-qs-quote-label">Cacau Cosmo</p>
-  <blockquote class="rv d1" data-i18n="t-qs-quote">Chocolate, from another universe.</blockquote>
-  <cite class="rv d2" data-i18n="t-qs-quote-cite">Nascido no Brasil</cite>
-</section>
-
-
-<!-- ===== 7 - PROXIMOS PASSOS =============================== -->
-<section class="next">
-  <div class="next__card next__card--navy">
-    <canvas class="stars" data-density="6200" aria-hidden="true"></canvas>
-    <p class="label rv" data-i18n="t-qs-next1-label">Os chocolates</p>
-    <h2 class="display rv d1" data-i18n="t-qs-next1-h2">Prove o que o tempo fez.</h2>
-    <p class="rv d2" data-i18n="t-qs-next1-p">Barras de origem, em pequenos lotes. Quando acaba, acaba.</p>
-    <a class="btn btn--pink rv d3" href="/loja/" data-i18n="t-qs-next1-cta">Ir para a loja</a>
-  </div>
-  <div class="next__card next__card--cream">
-    <p class="label rv" style="color:var(--cc-brown)" data-i18n="t-qs-next2-label">Journal</p>
-    <h2 class="display rv d1" data-i18n="t-qs-next2-h2">Cartas do Cosmo.</h2>
-    <p class="rv d2" data-i18n="t-qs-next2-p">Rituais, origem e o tempo do cacau, escritos para quem já está no Círculo.</p>
-    <a class="btn rv d3" href="/journal/" data-i18n="t-qs-next2-cta">Ler o Journal</a>
-  </div>
+<!-- ===== 10 - FECHAMENTO ===================================== -->
+<section class="mf-fim">
+  <canvas class="stars" data-density="5200" aria-hidden="true"></canvas>
+  <img class="mf-fim__logo" decoding="async" loading="lazy" src="https://cacaucosmo.com.br/wp-content/uploads/2026/08/mark-bege-transparente.png" alt="" aria-hidden="true">
+  <h2 class="display rv" data-i18n="t-mf-f-h">Há universos inteiros em pequenos gestos.</h2>
+  <p class="rv d1" data-i18n="t-mf-f-p">Cacau como origem. Chocolate como ritual. O cosmos como inspiração.</p>
+  <a class="mf-btn mf-btn--ouro rv d2" href="/loja/"><span data-i18n="t-mf-f-cta">Descubra nossos chocolates</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+  <p class="mf-fim__frase rv d3" data-i18n="t-mf-f-frase">Chocolate, <i>from another universe.</i></p>
 </section>
 
 </main>
@@ -694,7 +781,7 @@ function ccFallback(img){
     <a href="/contato/" data-i18n="t-contact">Contato</a>
   </nav>
 
-  <p class="footer__claim" data-i18n="t-footerclaim">O tempo é ingrediente.</p>
+  <p class="footer__claim" data-i18n="t-footerclaim">O tempo é um ingrediente.</p>
 
   <div class="footer__right">
     <div class="footer__social">
@@ -769,7 +856,35 @@ window.CC_DICT = {
   't-qs-next2-label':   'Journal',
   't-qs-next2-h2':      'Letters from the Cosmos.',
   't-qs-next2-p':       'Rituals, origin and the time of cacao, written for those already in the Circle.',
-  't-qs-next2-cta':     'Read the Journal'
+  't-qs-next2-cta':     'Read the Journal',
+  't-mf-kicker': 'Manifesto',
+  't-mf-h1': 'An invitation to feel more.',
+  't-mf-sub': 'We live in a world that teaches us to speed up.<br>We chose another rhythm.',
+  't-mf-o-n': '01 &mdash; The origin',
+  't-mf-o-h': 'Everything alive has its own time.',
+  't-mf-o-p': 'The fruit ripens.<br>The cacao ferments.<br>Matter transforms.<br>And so do we.',
+  't-mf-t-h': 'Time is an ingredient.',
+  't-mf-t-p': 'From Brazilian cacao to the chocolate we create,<br>we respect the origin, the matter and the time of every transformation.',
+  't-mf-r-n': '02 &mdash; The ritual',
+  't-mf-r-h': 'The extraordinary lives in the simple.',
+  't-mf-r-p': 'Break.<br>Share.<br>Let it melt.',
+  't-mf-r-p2': 'Rediscover the pleasure<br>of being present.',
+  't-mf-te-n': '03 &mdash; The land',
+  't-mf-te-h': 'To create is also to give back.',
+  't-mf-te-p': 'Our story begins in nature.<br>With Emã Vana and Tuata Yawanawá,<br>we started a reforestation project<br>with cacao trees in the Amazon.',
+  't-mf-te-p2': 'A gesture of continuity.<br>A seed for the future.',
+  't-mf-te-cta': 'Discover the project',
+  't-mf-dv-label': 'Where it comes from',
+  't-mf-dv-h': 'From the Bahian forest to our atelier in Rio.',
+  't-mf-dv-p': 'Every bar begins far from here, in the hands of BLUE FOREST COCOA, and ends in ours.',
+  't-mf-e1-h': 'Grows', 't-mf-e1-p': 'In the shade of the forest, in the south of the state, the fruit ripens in its own time.',
+  't-mf-e2-h': 'Ferments and dries', 't-mf-e2-p': 'After the harvest, the seeds ferment and dry slowly. That is where flavour begins.',
+  't-mf-e3-h': 'Roast', 't-mf-e3-p': 'Heat awakens the aromas. Then the beans are cracked into nibs.',
+  't-mf-e4-h': 'Atelier', 't-mf-e4-p': 'They travel to us. We refine for 72 hours, temper and shape every bar by hand.',
+  't-mf-f-h': 'Whole universes live in small gestures.',
+  't-mf-f-p': 'Cacao as origin. Chocolate as ritual. The cosmos as inspiration.',
+  't-mf-f-cta': 'Discover our chocolates',
+  't-mf-f-frase': 'Chocolate, <i>from another universe.</i>'
 };
 </script>
 <script>
@@ -928,6 +1043,23 @@ window.CC_DICT = {
   var saved = null;
   try{ saved = localStorage.getItem(STORAGE_KEY); }catch(e){}
   if(saved === 'en') apply('en');
+})();
+</script>
+<script>
+/* fotos de fundo do Manifesto: procura na Mídia pelo nome */
+(function(){
+  function busca(el){
+    var nome=el.getAttribute('data-foto'); if(!nome||!window.fetch) return;
+    fetch('/wp-json/wp/v2/media?search='+encodeURIComponent(nome)+'&per_page=20&_fields=source_url')
+      .then(function(r){return r.ok?r.json():[]})
+      .then(function(l){
+        var re=new RegExp('/'+nome+'(-\\d+)?\\.(jpe?g|png|webp)$','i');
+        var u=(l||[]).map(function(m){return m.source_url}).filter(function(u){return re.test(u)})[0];
+        if(u){ el.style.backgroundImage='url("'+u+'")'; el.classList.add('tem-foto'); }
+      }).catch(function(){});
+  }
+  function ini(){ document.querySelectorAll('.mf-media[data-foto]').forEach(busca); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',ini); else ini();
 })();
 </script>
 </body>

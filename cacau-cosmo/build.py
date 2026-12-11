@@ -200,6 +200,10 @@ FEATURE_HTML = """<section class="cc-feature">
 </section>"""
 
 SHOP_DICT = """window.CC_DICT = Object.assign(window.CC_DICT||{}, {
+  't-lj-tag':'&#10022; Christmas batch','t-lj-kicker':'Christmas &middot; Ritual of Light','t-lj-sub':'2 spheres &middot; 55% cacao',
+  't-lj-desc':'Small golden spheres, finished by hand in our atelier in Rio. To give, or to open slowly.',
+  't-lj-cta':'Give as a gift','t-lj-min':'Minimum of 2 spheres per order','t-lj-barras':'The bars','t-lj-barras-p':'Sold out for now',
+  't-lj-esg':'Sold out','t-lj-avise':'Notify me','t-lj-nota':'Illustrative images.',
   't-shop-label': 'Cacaucosmo / Shop', 't-shop-h1': 'Small universes.', 't-shop-sub': 'Origin chocolate, made in nature\\u2019s own time.',
   't-shop-nota': 'Limited runs. Each batch, a new chapter.',
   't-trust1-h': 'Small batches', 't-trust1-p': 'Nibs to bar, handmade. When a batch is gone, it\\u2019s gone.',
@@ -239,29 +243,93 @@ def build_loja():
     t = Tpl("loja")
     content = [t.con("cc cc-root", [
         t.html(tpl_header(read("elementor/loja.css")), "cc-header"),
-        t.con("phero cc-shop-hero", [
-            t.html(DECO, "cc-deco"),
-            t.html('<p class="label" data-i18n="t-shop-label">Cacaucosmo / Loja</p>', "cc-label"),
-            t.html('<h1 class="cc-shop-h1" data-i18n="t-shop-h1">Pequenos universos.</h1>'),
-            t.html('<p class="cc-hero-sub" data-i18n="t-shop-sub">Chocolate de origem, feito no tempo da natureza.</p>'
-                   '<p class="cc-shop-nota" data-i18n="t-shop-nota">Produções limitadas. Cada lote, um novo capítulo.</p>'),
-        ]),
-        t.con("cc-shop-main", [
+        t.con("cc-shop-main cc-lj-main", [
             t.w("woocommerce-notices"),
-            # vitrine: todos os produtos publicados, na ordem do campo Posição (Sol, Lua, Saturno)
-            # vitrine: um card por astro (o de 100 g); na página do produto escolhe-se 33 g ou 100 g
-            t.w("shortcode", {"shortcode": '[products ids="910196,900120,900122,900124" orderby="post__in" columns="4"]'}),
+            t.html(LOJA_HTML, "cc-loja"),
         ]),
         t.html(TRUST_HTML),
         t.html(FEATURE_HTML),
         t.html(CIRCLE_HTML),
-        t.html(tpl_footer(SHOP_DICT + WOO_CARDS_JS + SHOP_TRANSP_JS), "cc-footer"),
+        t.html(tpl_footer(SHOP_DICT + LOJA_JS), "cc-footer"),
     ])]
     # versão "página": entra por qualquer importador e depois é inserida no
     # template de Arquivo de produtos pela biblioteca (Meus modelos → Inserir)
     export("loja-woocommerce-alternativo", "Cacau Cosmo — Loja (inserir no Arquivo de produtos)", "page", content)
     return export("loja-woocommerce", "Cacau Cosmo — Loja (Arquivo de produtos)", "product-archive", content)
 
+
+LOJA_HTML = """<section class="cc-lj">
+  <div class="cc-lj-dest">
+    <a class="cc-lj-dest__img" href="/produto/trufas-sol/">
+      <span class="cc-lj-tag" data-i18n="t-lj-tag">&#10022; Lote de Natal</span>
+      <img decoding="async" src="https://cacaucosmo.com.br/wp-content/uploads/2026/12/cc-card-trufas-sol.png" alt="Caixa aberta de Trufas Sol com duas esferas douradas">
+    </a>
+    <div class="cc-lj-dest__info">
+      <p class="cc-lj-kicker" data-i18n="t-lj-kicker">Natal &middot; Ritual da Luz</p>
+      <h1 class="cc-lj-h1">Trufas Sol</h1>
+      <p class="cc-lj-sub" data-i18n="t-lj-sub">2 esferas &middot; 55% cacau</p>
+      <p class="cc-lj-preco" data-preco>R$ 88</p>
+      <p class="cc-lj-desc" data-i18n="t-lj-desc">Pequenas esferas douradas, finalizadas à mão no nosso ateliê no Rio. Para presentear, ou para abrir devagar.</p>
+      <p class="cc-lj-en">Little suns, made by hand in Rio. Made to be given.</p>
+      <a class="cc-lj-btn" href="/produto/trufas-sol/" data-i18n="t-lj-cta">Presentear</a>
+      <p class="cc-lj-min" data-i18n="t-lj-min">Mínimo de 2 esferas por pedido</p>
+    </div>
+  </div>
+  <div class="cc-lj-barras">
+    <div class="cc-lj-barras__cab">
+      <h2 data-i18n="t-lj-barras">As barras</h2>
+      <p><span data-i18n="t-lj-barras-p">Esgotadas por agora</span> &middot; <i>Sold out for now, the next batch is on its way to the list.</i></p>
+    </div>
+    <div class="cc-lj-barras__grade">
+    <article class="cc-lj-barra" data-astro="saturno" data-slug="saturno-47-100g">
+      <a class="cc-lj-barra__img" href="/produto/saturno-47-100g/"><img decoding="async" loading="lazy" src="https://cacaucosmo.com.br/wp-content/uploads/2026/11/cc-card-saturno-100.png" alt="Caixa Saturno 47%"></a>
+      <div class="cc-lj-barra__txt"><a href="/produto/saturno-47-100g/"><h3>Saturno 47%</h3></a><p class="cc-lj-barra__st" data-i18n="t-lj-esg">Esgotado</p></div>
+      <a class="cc-lj-avise" href="mailto:hello@cacaucosmo.com?subject=Avise-me%3A%20Saturno%2047%25" data-i18n="t-lj-avise">Avise-me</a>
+    </article>
+    <article class="cc-lj-barra" data-astro="lua" data-slug="lua-100-100g">
+      <a class="cc-lj-barra__img" href="/produto/lua-100-100g/"><img decoding="async" loading="lazy" src="https://cacaucosmo.com.br/wp-content/uploads/2026/11/cc-card-lua-100.png" alt="Caixa Lua 100%"></a>
+      <div class="cc-lj-barra__txt"><a href="/produto/lua-100-100g/"><h3>Lua 100%</h3></a><p class="cc-lj-barra__st" data-i18n="t-lj-esg">Esgotado</p></div>
+      <a class="cc-lj-avise" href="mailto:hello@cacaucosmo.com?subject=Avise-me%3A%20Lua%20100%25" data-i18n="t-lj-avise">Avise-me</a>
+    </article>
+    <article class="cc-lj-barra" data-astro="sol" data-slug="sol-70-100g">
+      <a class="cc-lj-barra__img" href="/produto/sol-70-100g/"><img decoding="async" loading="lazy" src="https://cacaucosmo.com.br/wp-content/uploads/2026/11/cc-card-sol-100.png" alt="Caixa Sol 70%"></a>
+      <div class="cc-lj-barra__txt"><a href="/produto/sol-70-100g/"><h3>Sol 70%</h3></a><p class="cc-lj-barra__st" data-i18n="t-lj-esg">Esgotado</p></div>
+      <a class="cc-lj-avise" href="mailto:hello@cacaucosmo.com?subject=Avise-me%3A%20Sol%2070%25" data-i18n="t-lj-avise">Avise-me</a>
+    </article>
+    </div>
+    <p class="cc-lj-nota" data-i18n="t-lj-nota">Imagens ilustrativas.</p>
+  </div>
+</section>"""
+
+# preço e estoque ao vivo (Store API): se uma barra voltar, o cartão vira "Comprar"
+LOJA_JS = r"""/* ===== LOJA: DESTAQUE + BARRAS ============================ */
+(function(){
+  var raiz=document.querySelector('.cc-lj'); if(!raiz||!window.fetch) return;
+  var en=document.documentElement.lang==='en';
+  fetch('/wp-json/wc/store/v1/products?per_page=50',{credentials:'same-origin'})
+    .then(function(r){return r.ok?r.json():[]})
+    .then(function(l){
+      var est={};
+      (l||[]).forEach(function(p){
+        var u=(p.permalink||'').toLowerCase();
+        if(/\/produto\/trufas-sol/.test(u)&&p.prices){
+          var v=parseInt(p.prices.price,10)/Math.pow(10,p.prices.currency_minor_unit||2);
+          var el=raiz.querySelector('[data-preco]'); if(el&&v) el.textContent='R$ '+(v%1?v.toFixed(2).replace('.',','):v);
+        }
+        var m=u.match(/\/produto\/(saturno|lua|sol)-\d+-(33|100)g/);
+        if(m&&p.is_in_stock) est[m[1]]=est[m[1]]||u;
+      });
+      raiz.querySelectorAll('.cc-lj-barra').forEach(function(c){
+        var u=est[c.getAttribute('data-astro')]; if(!u) return;
+        c.classList.add('cc-lj-barra--ok');
+        c.querySelector('.cc-lj-barra__st').textContent=en?'Available':'Disponível';
+        var b=c.querySelector('.cc-lj-avise'); b.href=u; b.textContent=en?'Buy':'Comprar';
+      });
+      var cab=raiz.querySelector('.cc-lj-barras__cab p');
+      if(cab&&Object.keys(est).length) cab.style.display='none';
+    }).catch(function(){});
+})();
+"""
 
 # Só na loja: os cartões trocam a foto pela caixa sem fundo (cc-card-<astro>-<peso>.png
 # na Biblioteca de Mídia). A página do produto continua com a foto de fundo azul.

@@ -23,3 +23,16 @@ Para gerar de novo depois de mudar os textos: `python3 cacau-cosmo/newsletters/g
 | bf-2-ritual.html | 26/11 | Um ritual para desacelerar na Black Friday |
 | bf-3-ultimos-dias.html | 27 ou 28/11 | Últimos dias: Saturno por R$ 397 |
 | bf-4-ultimo-dia.html | 29/11 de manhã | ÚLTIMO DIA: a Black Friday termina hoje às 23h59 |
+
+## Dezembro (3 semanas)
+
+| Semana | Arquivo | Assunto |
+|---|---|---|
+| 1 | dez-s1a-trufas-sol.html | Chegaram as Trufas Sol |
+| 1 | dez-s1b-deixa-florescer.html | Deixa florescer: um projeto pelo cacau |
+| 2 | dez-s2a-natal-trufas.html | Um Natal com luz: Trufas Sol |
+| 2 | dez-s2b-rio-chega-a-tempo.html | Mora no Rio? Seu pedido chega antes do Natal |
+| 3 | dez-s3a-feliz-natal.html | Feliz Natal, do nosso céu para o seu |
+| 3 | dez-s3b-feliz-ano-novo.html | Feliz Ano Novo: que o seu tempo floresça |
+
+Antes de enviar a do Rio, troque [dia de dezembro] pela data limite de pedido.

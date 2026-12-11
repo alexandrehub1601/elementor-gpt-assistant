@@ -193,3 +193,49 @@ export async function setCaseOrder(newOrder) {
   if (backend() === "redis") { await redis(["SET", ORDER, JSON.stringify(final)]); return final; }
   const d = await readFile(); d.casos = final.map((s) => d.casos.find((c) => c.slug === s)); await writeFile(d); return final;
 }
+
+/* ======================= LEADS (formulários de campanha) ======================= */
+// Todos os cadastros de campanha ficam aqui, qualificados ou não. Os qualificados
+// também entram em "fale:mensagens" (painel), com o mesmo id.
+const LEADS = "fale:leads";
+const LKEY = (id) => `fale:lead:${id}`;
+
+export async function getLead(id) {
+  if (backend() === "redis") {
+    const v = await redis(["GET", LKEY(id)]);
+    return v ? JSON.parse(v) : null;
+  }
+  return ((await readFile()).leads || []).find((l) => l.id === id) || null;
+}
+
+// Grava (ou regrava) o lead. Mesmo id = mesmo registro, então reenviar não duplica.
+export async function saveLead(lead) {
+  if (backend() === "redis") {
+    await redis(["SET", LKEY(lead.id), JSON.stringify(lead)]);
+    await redis(["ZADD", LEADS, Date.parse(lead.criadaEm), lead.id]);
+    return lead;
+  }
+  const d = await readFile();
+  d.leads = (d.leads || []).filter((l) => l.id !== lead.id);
+  d.leads.unshift(lead);
+  await writeFile(d);
+  return lead;
+}
+
+export async function listLeads() {
+  if (backend() === "redis") {
+    const ids = (await redis(["ZRANGE", LEADS, 0, -1, "REV"])) || [];
+    if (!ids.length) return [];
+    const vals = await redis(["MGET", ...ids.map(LKEY)]);
+    return vals.filter(Boolean).map((v) => JSON.parse(v));
+  }
+  return (await readFile()).leads || [];
+}
+
+export async function getMessage(id) {
+  if (backend() === "redis") {
+    const v = await redis(["GET", KEY(id)]);
+    return v ? JSON.parse(v) : null;
+  }
+  return (await readFile()).mensagens.find((m) => m.id === id) || null;
+}

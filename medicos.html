@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Estúdio F/Ale · Vamos conversar sobre o seu consultório?</title>
+<meta name="description" content="Responda algumas perguntas rápidas para entendermos seu momento profissional.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/logo/simbolo-fale.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/Passeio-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:Passeio;src:url(/assets/fonts/Passeio-Light.ttf) format("truetype");font-weight:300;font-display:swap}
+@font-face{font-family:Passeio;src:url(/assets/fonts/Passeio-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Passeio;src:url(/assets/fonts/Passeio-ExtraBold.ttf) format("truetype");font-weight:800;font-display:swap}
+:root{--ink:#1D1D1D;--wine:#7A1531;--wine-soft:#f7eef0;--gold:#C59A45;--beige:#ECE6DA;--line:#e6e3de;--soft:#5d5b57;--error:#a3242f;--paper:#fff;--ease:cubic-bezier(.2,.7,.2,1)}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Passeio,"Helvetica Neue",Arial,sans-serif;font-weight:400;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.page{min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:28px 16px 48px}
+.logo{display:block;margin:4px auto 36px}
+.logo img{display:block;height:20px;width:auto}
+.card{width:100%;max-width:540px}
+.head{text-align:center;margin-bottom:28px}
+h1{font-weight:400;font-size:clamp(26px,6.6vw,34px);line-height:1.15;letter-spacing:-.01em;margin:0 0 12px}
+.sub{color:var(--soft);font-size:16px;margin:0 auto;max-width:30em}
+.progress{display:flex;align-items:center;gap:12px;margin:0 0 26px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.progress__bar{flex:1;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.progress__bar i{display:block;height:100%;width:50%;background:var(--wine);transition:width .45s var(--ease)}
+.step[hidden]{display:none}
+.intro{font-size:15px;color:var(--soft);margin:-12px 0 22px}
+fieldset{border:0;margin:0 0 26px;padding:0;min-width:0}
+legend{font-size:17px;font-weight:400;margin:0 0 12px;padding:0;line-height:1.35}
+.opts{display:grid;gap:8px}
+.opt{position:relative;display:flex;align-items:center;gap:12px;min-height:52px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .2s,background-color .2s;font-size:15.5px;line-height:1.3}
+.opt:hover{border-color:#cfc9c0}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid #bdb7ad;transition:border-color .2s,box-shadow .2s;box-shadow:inset 0 0 0 4px var(--paper)}
+.opt:has(input:checked){border-color:var(--wine);background:var(--wine-soft)}
+.opt:has(input:checked)::before{border-color:var(--wine);background:var(--wine);box-shadow:inset 0 0 0 3.5px var(--wine-soft)}
+.opt:has(input:focus-visible){outline:2px solid var(--wine);outline-offset:2px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:14px;margin-bottom:6px}
+.field input,.field select{display:block;width:100%;height:52px;padding:0 16px;border:1px solid var(--line);border-radius:14px;background:var(--paper);font-size:16px;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235d5b57' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px}
+.field input:focus,.field select:focus{outline:0;border-color:var(--wine);box-shadow:0 0 0 3px rgba(122,21,49,.12)}
+.field .hint{font-size:12.5px;color:var(--soft);margin-top:6px}
+.row{display:grid;grid-template-columns:1fr 112px;gap:12px}
+.err{display:none;font-size:13px;color:var(--error);margin-top:6px}
+.invalid .err{display:block}
+.invalid input,.invalid select,.invalid .opt{border-color:var(--error)}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;color:var(--soft);line-height:1.45;margin:6px 0 4px;cursor:pointer}
+.field .consent input{flex:none;display:inline-block;width:20px;height:20px;padding:0;margin:1px 0 0;border-radius:4px;-webkit-appearance:auto;appearance:auto;accent-color:var(--wine)}
+.consent a{color:var(--wine)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.actions{display:flex;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 22px;border-radius:999px;border:1.5px solid var(--wine);background:var(--wine);color:#fff;font-size:14px;font-weight:400;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;transition:background-color .2s,border-color .2s,opacity .2s;text-decoration:none}
+.btn:hover{background:#651129;border-color:#651129}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btn--main{flex:1}
+.btn--back{flex:none;background:transparent;color:var(--ink);border-color:var(--line);padding:0 18px}
+.btn--back:hover{background:transparent;border-color:var(--ink)}
+.btn[disabled]{opacity:.7;cursor:progress}
+.spin{display:none;width:16px;height:16px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:s .7s linear infinite}
+.loading .spin{display:inline-block}
+@keyframes s{to{transform:rotate(360deg)}}
+.alert{display:none;margin-top:18px;padding:14px 16px;border-radius:14px;background:#fbf1f1;color:var(--error);font-size:14px;line-height:1.45}
+.alert.on{display:block}
+.done{text-align:center}
+.done p{color:var(--soft)}
+.done .btn{margin-top:18px}
+.foot{margin-top:auto;padding-top:40px;font-size:12px;color:#8b877f;text-align:center}
+@media (min-width:640px){.page{padding-top:48px}.logo{margin-bottom:48px}.logo img{height:22px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="page">
+  <a class="logo" href="/" aria-label="Estúdio F/Ale"><img src="/assets/logo/logo-fale.svg" alt="Estúdio F/Ale" width="146" height="22"></a>
+
+  <div class="card">
+    <header class="head">
+      <h1 id="titulo" tabindex="-1">Vamos conversar sobre o crescimento do seu consultório?</h1>
+      <p class="sub" id="subtitulo">Responda algumas perguntas rápidas para entendermos seu momento profissional.</p>
+    </header>
+
+    <form id="form" novalidate>
+      <div class="progress" aria-hidden="true"><span id="etapa">Etapa 1 de 2</span><span class="progress__bar"><i id="barra"></i></span></div>
+
+      <!-- Etapa 1 -->
+      <section class="step" id="step1" aria-labelledby="titulo">
+        <p class="intro">Queremos conhecer melhor seu momento profissional.</p>
+        <fieldset class="q" id="q-faturamento">
+          <legend>Qual é o faturamento mensal aproximado do seu consultório?</legend>
+          <div class="opts" id="opts-faturamento"></div>
+          <p class="err">Escolha uma opção.</p>
+        </fieldset>
+        <fieldset class="q" id="q-desafio">
+          <legend>Qual é hoje seu maior desafio?</legend>
+          <div class="opts" id="opts-desafio"></div>
+          <p class="err">Escolha uma opção.</p>
+        </fieldset>
+        <div class="actions"><button class="btn btn--main" type="button" id="continuar">Continuar</button></div>
+      </section>
+
+      <!-- Etapa 2 -->
+      <section class="step" id="step2" hidden>
+        <div class="field" id="f-nome">
+          <label for="nome">Nome completo</label>
+          <input id="nome" name="nome" type="text" autocomplete="name" maxlength="120" required>
+          <p class="err">Digite seu nome e sobrenome.</p>
+        </div>
+        <div class="field" id="f-email">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="160" required>
+          <p class="err">Digite um e-mail válido.</p>
+        </div>
+        <div class="row">
+          <div class="field" id="f-cidade">
+            <label for="cidade">Cidade</label>
+            <input id="cidade" name="cidade" type="text" autocomplete="address-level2" maxlength="80" required>
+            <p class="err">Digite sua cidade.</p>
+          </div>
+          <div class="field" id="f-estado">
+            <label for="estado">Estado</label>
+            <select id="estado" name="estado" autocomplete="address-level1" required><option value="">UF</option></select>
+            <p class="err">Escolha.</p>
+          </div>
+        </div>
+        <div class="field" id="f-perfil">
+          <label for="perfil">Instagram ou site profissional</label>
+          <input id="perfil" name="perfil" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200" placeholder="@seuperfil ou seusite.com.br" required>
+          <p class="err">Digite o @ do Instagram ou o endereço do site.</p>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="site_empresa">Não preencha</label><input id="site_empresa" name="site_empresa" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="field" id="f-consentimento" style="margin-bottom:0">
+          <label class="consent"><input id="consentimento" type="checkbox" required>
+            <span>Autorizo o Estúdio F/Ale a usar estes dados para entrar em contato comigo sobre este atendimento, conforme a LGPD (Lei 13.709/2018).<span id="politica"></span></span></label>
+          <p class="err">Para continuar, é preciso autorizar o contato.</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn--back" type="button" id="voltar" aria-label="Voltar para a etapa anterior">←&nbsp;Voltar</button>
+          <button class="btn btn--main" type="submit" id="enviar"><span class="spin" aria-hidden="true"></span><span id="enviar-txt">Enviar minhas respostas</span></button>
+        </div>
+        <p class="alert" id="alerta" role="alert"></p>
+      </section>
+    </form>
+
+    <!-- Já enviado (voltou do WhatsApp ou recarregou) -->
+    <section class="done" id="enviado" hidden>
+      <p>Suas respostas foram registradas. Se o WhatsApp não abriu, toque no botão abaixo.</p>
+      <a class="btn" id="wa-link" href="#">Falar no WhatsApp</a>
+    </section>
+  </div>
+
+  <p class="foot">Estúdio F/Ale · Design estratégico</p>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  /* ===== Configuração ===== */
+  // ID do Meta Pixel (não é segredo). Deixe vazio para não carregar o Pixel.
+  var META_PIXEL_ID = '';
+  // Endereço da Política de Privacidade. Vazio = sem link (o site ainda não tem essa página).
+  var POLITICA_URL = '';
+  var WHATSAPP = 'https://wa.me/5535984243897?text=Ol%C3%A1%2C%20preenchi%20o%20formul%C3%A1rio%20e%20gostaria%20de%20saber%20sobre%20os%20servi%C3%A7os%20de%20identidade%20visual%20estrat%C3%A9gica.';
+  var API = '/api/lead-medico';
+  var OBRIGADO = '/medicos/obrigado';
+
+  var FATURAMENTOS = ['Ainda não tenho faturamento recorrente.','Até R$ 10 mil.','De R$ 10 mil a R$ 30 mil.','De R$ 30 mil a R$ 50 mil.','De R$ 50 mil a R$ 100 mil.','Acima de R$ 100 mil.'];
+  var DESAFIOS = ['Atrair mais pacientes.','Ter uma agenda mais cheia.','Fortalecer minha autoridade profissional.','Construir uma marca de referência.','Melhorar minha presença digital.','Aumentar o faturamento do consultório.'];
+  var UFS = ['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
+  var RASTREIO = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'];
+
+  var $ = function(id){ return document.getElementById(id) };
+  var store = {
+    get:function(k){ try{ return JSON.parse(sessionStorage.getItem('fale_medicos_'+k)) }catch(e){ return null } },
+    set:function(k,v){ try{ sessionStorage.setItem('fale_medicos_'+k,JSON.stringify(v)) }catch(e){} }
+  };
+  function uuid(){
+    if(window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    var b=new Uint8Array(16); crypto.getRandomValues(b); b[6]=(b[6]&15)|64; b[8]=(b[8]&63)|128;
+    var h=Array.prototype.map.call(b,function(x){return (x+256).toString(16).slice(1)}).join('');
+    return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);
+  }
+
+  /* Um id por preenchimento: recarregar ou reenviar não cria outro cadastro. */
+  var envioId = store.get('envio') || uuid(); store.set('envio', envioId);
+
+  /* Rastreio da campanha: guarda o que veio na URL (vale durante a visita). */
+  var rastreio = store.get('rastreio') || {};
+  var qs = new URLSearchParams(location.search), veio = false;
+  RASTREIO.forEach(function(k){ var v=qs.get(k); if(v){ if(!veio){ rastreio={}; veio=true } rastreio[k]=v.slice(0,300) } });
+  store.set('rastreio', rastreio);
+
+  /* ===== Meta Pixel (opcional; respeita um Pixel já instalado) ===== */
+  var disparados = store.get('eventos') || {};
+  function pixel(tipo, nome){
+    if(!window.fbq) return;
+    var chave = envioId+':'+nome; if(disparados[chave]) return;
+    disparados[chave]=1; store.set('eventos', disparados);
+    try{ window.fbq(tipo, nome, {}, {eventID: envioId+'-'+nome}) }catch(e){}
+  }
+  if(META_PIXEL_ID && !window.fbq){
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('init', META_PIXEL_ID);
+  }
+  if(window.fbq) window.fbq('track','PageView'); // um por carregamento de página
+
+  /* ===== Monta as opções ===== */
+  function opcoes(box, nome, lista){
+    lista.forEach(function(txt,i){
+      var l=document.createElement('label'); l.className='opt';
+      var r=document.createElement('input'); r.type='radio'; r.name=nome; r.value=txt; r.id=nome+'-'+i; r.required=true;
+      l.appendChild(r); l.appendChild(document.createTextNode(txt)); box.appendChild(l);
+      r.addEventListener('change',function(){ $('q-'+nome).classList.remove('invalid'); salvarRascunho() });
+    });
+  }
+  opcoes($('opts-faturamento'),'faturamento',FATURAMENTOS);
+  opcoes($('opts-desafio'),'desafio',DESAFIOS);
+  UFS.forEach(function(uf){ var o=document.createElement('option'); o.value=uf; o.textContent=uf; $('estado').appendChild(o) });
+  if(POLITICA_URL){ var a=document.createElement('a'); a.href=POLITICA_URL; a.target='_blank'; a.rel='noopener'; a.textContent='Política de Privacidade'; $('politica').append(' Veja a ', a, '.') }
+
+  var form=$('form');
+  function marcado(nome){ var r=form.querySelector('input[name="'+nome+'"]:checked'); return r?r.value:'' }
+
+  /* Rascunho: recarregar a página não apaga o que já foi respondido. */
+  function salvarRascunho(){
+    store.set('rascunho',{faturamento:marcado('faturamento'),desafio:marcado('desafio'),nome:$('nome').value,email:$('email').value,cidade:$('cidade').value,estado:$('estado').value,perfil:$('perfil').value});
+  }
+  (function(){
+    var d=store.get('rascunho'); if(!d) return;
+    ['faturamento','desafio'].forEach(function(n){ form.querySelectorAll('input[name="'+n+'"]').forEach(function(r){ if(r.value===d[n]) r.checked=true }) });
+    ['nome','email','cidade','estado','perfil'].forEach(function(n){ if(d[n]) $(n).value=d[n] });
+  })();
+  form.addEventListener('input',salvarRascunho);
+
+  /* ===== Validação (o servidor valida de novo) ===== */
+  var regras={
+    nome:function(v){ v=v.trim(); return v.length>=3 && /\s/.test(v) },
+    email:function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) },
+    cidade:function(v){ return v.trim().length>=2 },
+    estado:function(v){ return UFS.indexOf(v)>-1 },
+    perfil:function(v){ v=v.trim(); return /^@?[A-Za-z0-9._]{2,30}$/.test(v) || /^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\/\S*)?$/i.test(v) }
+  };
+  function campoOk(n){ var ok=regras[n]($(n).value); $('f-'+n).classList.toggle('invalid',!ok); return ok }
+  Object.keys(regras).forEach(function(n){
+    $(n).addEventListener('blur',function(){ if($(n).value) campoOk(n) });
+    $(n).addEventListener('input',function(){ if($('f-'+n).classList.contains('invalid')) campoOk(n) });
+  });
+  $('consentimento').addEventListener('change',function(){ $('f-consentimento').classList.toggle('invalid',!this.checked) });
+
+  /* ===== Etapas ===== */
+  var textos={
+    1:['Vamos conversar sobre o crescimento do seu consultório?','Responda algumas perguntas rápidas para entendermos seu momento profissional.','Etapa 1 de 2','50%'],
+    2:['Ótimo! Agora queremos conhecer você.','Preencha seus dados para que nossa equipe possa entrar em contato.','Etapa 2 de 2','100%']
+  };
+  function etapa(n, foco){
+    $('step1').hidden=n!==1; $('step2').hidden=n!==2;
+    var t=textos[n]; $('titulo').textContent=t[0]; $('subtitulo').textContent=t[1]; $('etapa').textContent=t[2]; $('barra').style.width=t[3];
+    if(foco){ window.scrollTo({top:0,behavior:'smooth'}); $('titulo').focus({preventScroll:true}) }
+  }
+  $('continuar').addEventListener('click',function(){
+    var ok=true;
+    ['faturamento','desafio'].forEach(function(n){ var v=!!marcado(n); $('q-'+n).classList.toggle('invalid',!v); if(!v) ok=false });
+    if(!ok){ var p=form.querySelector('.q.invalid'); p.scrollIntoView({behavior:'smooth',block:'center'}); return }
+    etapa(2,true);
+  });
+  $('voltar').addEventListener('click',function(){ etapa(1,true) });
+
+  /* ===== Envio ===== */
+  var enviando=false;
+  function carregando(on){
+    enviando=on; $('enviar').disabled=on; $('voltar').disabled=on;
+    $('enviar').classList.toggle('loading',on); $('enviar-txt').textContent=on?'Enviando…':'Enviar minhas respostas';
+  }
+  function aviso(msg){ $('alerta').textContent=msg||''; $('alerta').classList.toggle('on',!!msg) }
+
+  function irParaWhatsApp(){
+    pixel('track','Contact');
+    $('wa-link').href=WHATSAPP;
+    setTimeout(function(){ location.href=WHATSAPP }, window.fbq?350:0);
+  }
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(enviando) return;
+    aviso('');
+    var ok=true;
+    Object.keys(regras).forEach(function(n){ if(!campoOk(n)) ok=false });
+    var c=$('consentimento').checked; $('f-consentimento').classList.toggle('invalid',!c); if(!c) ok=false;
+    if(!marcado('faturamento')||!marcado('desafio')){ etapa(1,true); $('continuar').click(); return }
+    if(!ok){ var f=form.querySelector('#step2 .invalid input, #step2 .invalid select'); if(f) f.focus(); return }
+
+    carregando(true);
+    var corpo={
+      envioId:envioId, faturamento:marcado('faturamento'), desafio:marcado('desafio'),
+      nome:$('nome').value.trim(), email:$('email').value.trim(), cidade:$('cidade').value.trim(), estado:$('estado').value, perfil:$('perfil').value.trim(),
+      consentimento:true, site_empresa:$('site_empresa').value,
+      rastreio:rastreio, pagina:location.pathname+location.search, referencia:document.referrer
+    };
+    var ctrl=window.AbortController?new AbortController():null, timer=setTimeout(function(){ ctrl&&ctrl.abort() },20000);
+    fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo),signal:ctrl&&ctrl.signal})
+      .then(function(r){ return r.json().catch(function(){return {}}).then(function(j){ return {status:r.status,j:j} }) })
+      .then(function(x){
+        clearTimeout(timer);
+        if(x.status>=200 && x.status<300 && x.j.ok){
+          store.set('concluido',{qualificado:!!x.j.qualificado});
+          pixel('track','Lead');
+          if(x.j.qualificado){
+            pixel('trackCustom','QualifiedLead');
+            $('enviar-txt').textContent='Abrindo o WhatsApp…';
+            irParaWhatsApp();
+          } else {
+            location.replace(OBRIGADO);
+          }
+          return;
+        }
+        carregando(false);
+        if(x.status===422 && x.j.campos){
+          x.j.campos.forEach(function(n){ var el=$('f-'+n)||$('q-'+n); if(el) el.classList.add('invalid') });
+          if(x.j.campos.some(function(n){ return n==='faturamento'||n==='desafio' })) etapa(1,true);
+        }
+        aviso(x.j.erro || 'Não conseguimos registrar suas respostas agora. Tente de novo em instantes.');
+      })
+      .catch(function(){
+        clearTimeout(timer); carregando(false);
+        aviso('Não conseguimos registrar suas respostas agora. Verifique sua conexão e toque em enviar de novo. Suas respostas continuam aqui.');
+      });
+  });
+
+  $('wa-link').addEventListener('click',function(){ pixel('track','Contact') });
+
+  /* Já enviou nesta visita? (voltou do WhatsApp ou recarregou) */
+  var feito=store.get('concluido');
+  if(feito){
+    if(feito.qualificado){ form.hidden=true; $('enviado').hidden=false; $('wa-link').href=WHATSAPP; $('titulo').textContent='Obrigado! Recebemos suas respostas.'; $('subtitulo').textContent='Nossa equipe vai continuar a conversa com você pelo WhatsApp.' }
+    else location.replace(OBRIGADO);
+  } else etapa(1,false);
+})();
+</script>
+</body>
+</html>

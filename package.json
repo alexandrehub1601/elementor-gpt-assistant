@@ -8,7 +8,8 @@
     "tickets:watch": "node tickets/src/run.js watch",
     "tickets:test-email": "node tickets/src/run.js test",
     "tickets:find": "node tickets/src/find.js",
-    "tickets:selftest": "node tickets/test/offline-test.js"
+    "tickets:selftest": "node tickets/test/offline-test.js",
+    "test:leads": "node test/lead-medico.test.mjs"
   },
   "dependencies": {
     "openai": "^4.68.4",

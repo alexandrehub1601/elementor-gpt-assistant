@@ -246,6 +246,22 @@ body{margin:0;font-family:var(--font-mono);background:var(--cc-navy);color:var(-
   .cc-acct span,.util .cc-sair{display:none}
   .cc .crumbs{white-space:normal;width:90%;text-align:center}
 }
+/* ===== MENU VISÍVEL NO TOPO ================================ */
+.topnav{display:none}
+.hdr-circ{font-family:var(--font-body)!important;font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;
+  background:var(--cc-pink);color:var(--cc-navy)!important;padding:11px 16px;border-radius:2px;white-space:nowrap;transition:background .3s}
+.hdr-circ:hover{background:var(--cc-gold)}
+@media (min-width:1180px){
+  .topbar{grid-template-columns:auto 1fr auto;gap:28px}
+  .topbar .burger{display:none}
+  .topbar .brand{justify-self:start}
+  .topnav{display:flex;justify-content:center;align-items:center;gap:clamp(16px,1.7vw,28px);flex-wrap:nowrap;min-width:0}
+  .topnav a{font-size:10px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;opacity:.78;
+    padding:6px 0;border-bottom:1px solid transparent;transition:opacity .3s,border-color .3s}
+  .topnav a:hover,.topnav a.on{opacity:1;border-bottom-color:var(--cc-gold)}
+}
+.js-membro[hidden],.js-nao-membro[hidden]{display:none!important}
+@media (max-width:620px){.util .hdr-circ{display:none!important}}
 </style>
 
 <script>

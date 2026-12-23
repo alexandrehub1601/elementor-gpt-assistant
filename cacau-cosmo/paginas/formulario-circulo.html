@@ -96,6 +96,7 @@
       <option value="outros" data-en="Other">Outros</option>
     </select>
     <input class="cc-circ__full" type="text" name="indicacao" placeholder="Nome de quem te apresentou a Cacau Cosmo" autocomplete="off" maxlength="120" required data-ph-en="Name of who introduced you to Cacau Cosmo">
+    <input class="cc-circ__full" type="text" name="codigo" placeholder="Código ou cupom (opcional)" autocomplete="off" maxlength="40" autocapitalize="none" spellcheck="false" data-ph-en="Code or coupon (optional)">
     <input class="cc-circ__hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
     <label class="cc-circ__consent">
       <input type="checkbox" name="consentimento" value="1" required>
@@ -117,12 +118,12 @@
     pt:{ok:'Solicitação enviada!',okSub:'Respondemos em até 48h, fique de olho no seu e-mail.',env:'Enviando…',
         campos:'Preencha nome, e-mail, WhatsApp, Instagram, idade, estado, cidade e como conheceu a Cacau Cosmo.',indica:'Escreva o nome de quem te apresentou a Cacau Cosmo.',etapa1:'Preencha nome, e-mail, WhatsApp, idade, estado e cidade.',etapa2:'Informe seu Instagram e como conheceu a Cacau Cosmo.',termos:'É preciso aceitar a Política de Privacidade.',
         erro:'Não foi possível enviar agora. Tente novamente em instantes.',
-        membros:'A loja, o Journal e as demais páginas são exclusivos para quem faz parte do Círculo. Solicite seu acesso abaixo &mdash; ou <a href="/minha-conta/">entre na sua conta</a>.',
+        membros:'A loja, as Cartas para o Universo e as demais páginas são exclusivos para quem faz parte do Círculo. Solicite seu acesso abaixo &mdash; ou <a href="/minha-conta/">entre na sua conta</a>.',
         analise:'Sua solicitação está em análise. Assim que for aprovada, você recebe um e-mail com o acesso.'},
     en:{ok:'Request sent!',okSub:'We reply within 48h, keep an eye on your inbox.',env:'Sending…',
         campos:'Please fill in name, email, WhatsApp, Instagram, age, state, city and how you found Cacau Cosmo.',indica:'Write the name of who introduced you to Cacau Cosmo.',etapa1:'Please fill in name, email, WhatsApp, age, state and city.',etapa2:'Please add your Instagram and how you found Cacau Cosmo.',termos:'Please accept the Privacy Policy.',
         erro:'Could not send right now. Please try again shortly.',
-        membros:'The shop, the Journal and the other pages are for Circle members only. Request your access below &mdash; or <a href="/minha-conta/">sign in</a>.',
+        membros:'The shop, the Letters to the Universe and the other pages are for Circle members only. Request your access below &mdash; or <a href="/minha-conta/">sign in</a>.',
         analise:'Your request is under review. Once approved, you will receive an email with your access.'}
   };
   function lang(){ var l=''; try{ l=localStorage.getItem('cc-lang'); }catch(e){} return l==='en'||document.documentElement.lang==='en'?'en':'pt'; }
@@ -189,8 +190,8 @@
       fetch(box.getAttribute('data-endpoint'),{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'},credentials:'same-origin'})
         .then(function(r){ return r.json().catch(function(){return {};}).then(function(j){ if(!r.ok) throw (j&&j.message)||0; return j; }); })
         .then(function(j){
-          var titulo=j.membro? (lang()==='en'?'You are already in.':'Você já faz parte.') : t.ok;
-          var sub=j.membro? '<a href="'+(j.login||'/minha-conta/')+'" style="color:inherit;text-decoration:underline">'+(lang()==='en'?'Sign in to your account':'Entre na sua conta')+'</a>' : t.okSub;
+          var titulo=j.novo? (lang()==='en'?'Welcome to the Circle.':'Bem-vinda ao Círculo.') : j.membro? (lang()==='en'?'You are already in.':'Você já faz parte.') : t.ok;
+          var sub=j.novo? (lang()==='en'?'We sent you an email to create your password and enter the shop.':'Enviamos um e-mail para você criar sua senha e entrar na loja.') : j.membro? '<a href="'+(j.login||'/minha-conta/')+'" style="color:inherit;text-decoration:underline">'+(lang()==='en'?'Sign in to your account':'Entre na sua conta')+'</a>' : t.okSub;
           box.innerHTML='<div class="cc-circ__ok" role="status"><i>✦</i><b>'+titulo+'</b><span>'+sub+'</span></div>';
         })
         .catch(function(e){ msg.textContent=typeof e==='string'&&e?e:t.erro; msg.className='cc-circ__msg err'; btn.disabled=false; });

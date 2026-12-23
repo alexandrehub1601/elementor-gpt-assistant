@@ -44,7 +44,11 @@ if ( ! defined( 'CC_CIRCULO_EMAIL_AVISO' ) ) {
 }
 /* Páginas abertas para todo mundo, além da Home (slugs). */
 if ( ! defined( 'CC_CIRCULO_PAGINAS_LIVRES' ) ) {
-	define( 'CC_CIRCULO_PAGINAS_LIVRES', array( 'politica-de-privacidade', 'termos' ) );
+	define( 'CC_CIRCULO_PAGINAS_LIVRES', array( 'politica-de-privacidade', 'termos', 'origem' ) );
+}
+/* Códigos/cupons que aprovam a entrada no Círculo na hora (minúsculas). */
+if ( ! defined( 'CC_CIRCULO_CODIGOS' ) ) {
+	define( 'CC_CIRCULO_CODIGOS', array( 'isacc', 'amacc' ) );
 }
 
 /* Remetente dos e-mails do Círculo (o que a pessoa vê na caixa de entrada). */
@@ -129,6 +133,7 @@ if ( ! defined( 'CC_CIRCULO_CPT' ) ) {
 		'idade'     => 'Idade',
 		'origem'    => 'Como conheceu',
 		'indicacao' => 'Quem apresentou',
+		'codigo'    => 'Código/cupom',
 	) );
 	/* opções de "Como conheceu a Cacau Cosmo?" (valor do formulário => texto salvo) */
 	define( 'CC_CIRCULO_ORIGENS', array(
@@ -256,6 +261,7 @@ function cc_circulo_receber( WP_REST_Request $req ) {
 		'idade'     => (string) absint( $req->get_param( 'idade' ) ),
 		'origem'    => sanitize_key( (string) $req->get_param( 'origem' ) ),
 		'indicacao' => mb_substr( sanitize_text_field( (string) $req->get_param( 'indicacao' ) ), 0, 120 ),
+		'codigo'    => strtolower( preg_replace( '/[^A-Za-z0-9_-]/', '', (string) $req->get_param( 'codigo' ) ) ),
 	);
 	$d['instagram'] = preg_replace( '#^(https?://)?(www\.)?instagram\.com/#i', '', $d['instagram'] );
 	$d['instagram'] = trim( $d['instagram'], '/ ' );
@@ -286,6 +292,10 @@ function cc_circulo_receber( WP_REST_Request $req ) {
 		return cc_circulo_resposta( false, 'Escreva o nome de quem te apresentou a Cacau Cosmo.', 400 );
 	}
 	$d['origem'] = CC_CIRCULO_ORIGENS[ $d['origem'] ];   // salva o texto ("Recomendação"), mais fácil de ler e exportar
+	$codigo_ok = '' !== $d['codigo'] && in_array( $d['codigo'], array_map( 'strtolower', (array) CC_CIRCULO_CODIGOS ), true );
+	if ( '' !== $d['codigo'] && ! $codigo_ok ) {
+		return cc_circulo_resposta( false, 'Esse código não é válido. Confira ou deixe o campo em branco.', 400 );
+	}
 	if ( ! $req->get_param( 'consentimento' ) ) {
 		return cc_circulo_resposta( false, 'É preciso aceitar a Política de Privacidade.', 400 );
 	}
@@ -317,6 +327,20 @@ function cc_circulo_receber( WP_REST_Request $req ) {
 		update_post_meta( $id, '_cc_status', 'pendente' );
 	}
 	update_post_meta( $id, '_cc_consentimento', current_time( 'mysql' ) . ' · IP ' . $ip );
+
+	/* código válido: entra direto, sem esperar a curadoria */
+	if ( $codigo_ok ) {
+		$ok = cc_circulo_aprovar( $id );
+		if ( true === $ok ) {
+			cc_circulo_historico( $id, 'Aprovada automaticamente pelo código ' . strtoupper( $d['codigo'] ) );
+			if ( ! $existente ) {
+				cc_circulo_avisar_nova( $id );
+			}
+			return cc_circulo_resposta( true, 'Pronto, você já faz parte do Círculo! Enviamos um e-mail para você criar sua senha e entrar na loja.', 200,
+				array( 'membro' => true, 'novo' => true, 'login' => cc_circulo_url_login() ) );
+		}
+		/* se a aprovação falhar, segue como solicitação comum */
+	}
 
 	cc_circulo_mailchimp( $id, cc_circulo_tags_do_status( $id ) );
 
@@ -525,7 +549,7 @@ function cc_circulo_avisar_nova( $id ) {
 		'E-mail: ' . cc_circulo_get( $id, 'email' ) . "\n" .
 		'Instagram: instagram.com/' . cc_circulo_get( $id, 'instagram' ) . "\n" .
 		'Como conheceu: ' . cc_circulo_origem_txt( $id ) . "\n\n" .
-		'Aprovar ou não: ' . $link;
+		( cc_circulo_get( $id, 'codigo' ) ? 'Entrou com o código ' . strtoupper( cc_circulo_get( $id, 'codigo' ) ) . ': já aprovada.' : 'Aprovar ou não: ' . $link );
 	cc_circulo_whatsapp( $texto );
 	if ( CC_CIRCULO_EMAIL_AVISO ) {
 		wp_mail( CC_CIRCULO_EMAIL_AVISO, '[Círculo] Nova solicitação — ' . cc_circulo_get( $id, 'nome' ), $texto,
@@ -577,7 +601,7 @@ function cc_circulo_enviar( $para, $assunto, $titulo, $corpo, $id = 0, $tipo = '
 
 /* O topo das páginas usa isto para mostrar "Minha conta / Sair" (com o link de sair já assinado) */
 add_action( 'wp_head', function () {
-	$u = array( 'logado' => is_user_logged_in() );
+	$u = array( 'logado' => is_user_logged_in(), 'membro' => is_user_logged_in() && cc_circulo_membro() );
 	if ( $u['logado'] ) {
 		$u['sair'] = wp_logout_url( home_url( '/' ) );
 	}

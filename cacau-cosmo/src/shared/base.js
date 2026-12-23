@@ -95,6 +95,14 @@
     if(!U.logado){a.hidden=true;return}
     if(U.sair)a.href=U.sair;
   });
+  /* menu: quem é do Círculo vê tudo; quem não é vê Home e Origem + "Entrar no Círculo" */
+  var membro=('membro' in U)?!!U.membro:!!U.logado;
+  document.querySelectorAll('.js-membro').forEach(function(a){a.hidden=!membro});
+  document.querySelectorAll('.js-nao-membro').forEach(function(a){a.hidden=membro});
+  var aqui=location.pathname.replace(/\/+$/,'/')||'/';
+  document.querySelectorAll('.topnav a').forEach(function(a){
+    var h=a.getAttribute('href'); if(h&&(h==='/'?aqui==='/':aqui.indexOf(h)===0)) a.classList.add('on');
+  });
   if(!U.logado)document.querySelectorAll('.js-acct-txt').forEach(function(e){
     e.setAttribute('data-i18n','t-login'); e.textContent='Entrar';
   });
@@ -109,7 +117,8 @@
     't-nav-home':    'Home',
     't-nav-shop':    'Shop',
     't-nav-about':   'About us',
-    't-nav-journal': 'Journal',
+    't-nav-journal': 'Letters to the Universe',
+    't-nav-origem':  'Origin',
     't-nav-universe': 'Universe',
     't-contact':     'Contact',
     't-account':     'My Universe',

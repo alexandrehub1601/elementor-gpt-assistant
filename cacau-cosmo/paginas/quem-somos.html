@@ -269,6 +269,22 @@ body{margin:0;font-family:var(--font-mono);background:var(--cc-navy);color:var(-
   .cc-acct span,.util .cc-sair{display:none}
   .cc .crumbs{white-space:normal;width:90%;text-align:center}
 }
+/* ===== MENU VISÍVEL NO TOPO ================================ */
+.topnav{display:none}
+.hdr-circ{font-family:var(--font-body)!important;font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;
+  background:var(--cc-pink);color:var(--cc-navy)!important;padding:11px 16px;border-radius:2px;white-space:nowrap;transition:background .3s}
+.hdr-circ:hover{background:var(--cc-gold)}
+@media (min-width:1180px){
+  .topbar{grid-template-columns:auto 1fr auto;gap:28px}
+  .topbar .burger{display:none}
+  .topbar .brand{justify-self:start}
+  .topnav{display:flex;justify-content:center;align-items:center;gap:clamp(16px,1.7vw,28px);flex-wrap:nowrap;min-width:0}
+  .topnav a{font-size:10px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;opacity:.78;
+    padding:6px 0;border-bottom:1px solid transparent;transition:opacity .3s,border-color .3s}
+  .topnav a:hover,.topnav a.on{opacity:1;border-bottom-color:var(--cc-gold)}
+}
+.js-membro[hidden],.js-nao-membro[hidden]{display:none!important}
+@media (max-width:620px){.util .hdr-circ{display:none!important}}
 </style>
 
 <script>
@@ -535,11 +551,22 @@ function ccFallback(img){
     <b>Cacau Cosmo</b>
   </a>
 
+  <nav class="topnav" aria-label="Menu principal">
+    <a href="/" data-i18n="t-nav-home">Home</a>
+    <a href="/loja/" class="js-membro" data-i18n="t-nav-shop">Shop</a>
+    <a href="/quem-somos/" class="js-membro" data-i18n="t-nav-about">Quem Somos</a>
+    <a href="/journal/" class="js-membro" data-i18n="t-nav-journal">Cartas para o Universo</a>
+    <a href="/universo/" class="js-membro" data-i18n="t-nav-universe">Universo</a>
+    <a href="/origem/" data-i18n="t-nav-origem">Origem</a>
+    <a href="/contato/" class="js-membro" data-i18n="t-contact">Contato</a>
+  </nav>
+
   <div class="util">
     <div class="lang" role="group" aria-label="Idioma">
       <button class="on" data-lang="pt" aria-pressed="true">PT</button>
       <button data-lang="en" aria-pressed="false">EN</button>
     </div>
+    <a href="/#circulo" class="hdr-circ js-nao-membro" hidden data-i18n="t-btncircle">Entrar no Círculo</a>
     <a href="/minha-conta/" class="cc-acct" aria-label="Meu Universo">
       <svg viewBox="0 0 24 24"><use href="#ic-user"></use></svg>
       <span class="js-acct-txt" data-i18n="t-account">Meu Universo</span>
@@ -570,14 +597,16 @@ function ccFallback(img){
 
   <nav class="nav">
     <a href="/" data-i18n="t-nav-home">Home</a>
-    <a href="/loja/" data-i18n="t-nav-shop">Shop</a>
-    <a href="/quem-somos/" data-i18n="t-nav-about">Quem Somos</a>
-    <a href="/journal/" data-i18n="t-nav-journal">Journal</a>
-    <a href="/universo/" data-i18n="t-nav-universe">Universo</a>
-    <a href="/contato/" data-i18n="t-contact">Contato</a>
+    <a href="/loja/" class="js-membro" data-i18n="t-nav-shop">Shop</a>
+    <a href="/quem-somos/" class="js-membro" data-i18n="t-nav-about">Quem Somos</a>
+    <a href="/journal/" class="js-membro" data-i18n="t-nav-journal">Cartas para o Universo</a>
+    <a href="/universo/" class="js-membro" data-i18n="t-nav-universe">Universo</a>
+    <a href="/origem/" data-i18n="t-nav-origem">Origem</a>
+    <a href="/contato/" class="js-membro" data-i18n="t-contact">Contato</a>
   </nav>
 
   <div class="drawer__rule"></div>
+  <a class="btn-circle js-nao-membro" hidden href="/#circulo" data-i18n="t-btncircle">Entrar no Círculo</a>
   <a class="btn-circle btn-acct" href="/minha-conta/">
     <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-user"></use></svg>
     <span class="js-acct-txt" data-i18n="t-account">Meu Universo</span>
@@ -734,14 +763,16 @@ function ccFallback(img){
   </a>
 
   <nav class="footer__nav" aria-label="Rodapé">
-    <a href="/loja/" data-i18n="t-nav-shop">Shop</a>
-    <a href="/quem-somos/" data-i18n="t-nav-about">Quem Somos</a>
-    <a href="/journal/" data-i18n="t-nav-journal">Journal</a>
-    <a href="/universo/" data-i18n="t-nav-universe">Universo</a>
-    <a href="/contato/" data-i18n="t-contact">Contato</a>
+    <a href="/" class="js-nao-membro" hidden data-i18n="t-nav-home">Home</a>
+    <a href="/loja/" class="js-membro" data-i18n="t-nav-shop">Shop</a>
+    <a href="/quem-somos/" class="js-membro" data-i18n="t-nav-about">Quem Somos</a>
+    <a href="/journal/" class="js-membro" data-i18n="t-nav-journal">Cartas para o Universo</a>
+    <a href="/universo/" class="js-membro" data-i18n="t-nav-universe">Universo</a>
+    <a href="/origem/" data-i18n="t-nav-origem">Origem</a>
+    <a href="/contato/" class="js-membro" data-i18n="t-contact">Contato</a>
   </nav>
 
-  <p class="footer__claim" data-i18n="t-footerclaim">O tempo é um ingrediente.</p>
+  <p class="footer__claim" data-i18n="t-footerclaim">O tempo é ingrediente.</p>
 
   <div class="footer__right">
     <div class="footer__social">
@@ -944,6 +975,14 @@ window.CC_DICT = {
     if(!U.logado){a.hidden=true;return}
     if(U.sair)a.href=U.sair;
   });
+  /* menu: quem é do Círculo vê tudo; quem não é vê Home e Origem + "Entrar no Círculo" */
+  var membro=('membro' in U)?!!U.membro:!!U.logado;
+  document.querySelectorAll('.js-membro').forEach(function(a){a.hidden=!membro});
+  document.querySelectorAll('.js-nao-membro').forEach(function(a){a.hidden=membro});
+  var aqui=location.pathname.replace(/\/+$/,'/')||'/';
+  document.querySelectorAll('.topnav a').forEach(function(a){
+    var h=a.getAttribute('href'); if(h&&(h==='/'?aqui==='/':aqui.indexOf(h)===0)) a.classList.add('on');
+  });
   if(!U.logado)document.querySelectorAll('.js-acct-txt').forEach(function(e){
     e.setAttribute('data-i18n','t-login'); e.textContent='Entrar';
   });
@@ -958,7 +997,8 @@ window.CC_DICT = {
     't-nav-home':    'Home',
     't-nav-shop':    'Shop',
     't-nav-about':   'About us',
-    't-nav-journal': 'Journal',
+    't-nav-journal': 'Letters to the Universe',
+    't-nav-origem':  'Origin',
     't-nav-universe': 'Universe',
     't-contact':     'Contact',
     't-account':     'My Universe',

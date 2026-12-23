@@ -502,6 +502,19 @@ a.is-soon{cursor:default}
   .form input{min-width:100%;border-right:1px solid rgba(0,6,46,.28)}
   .form button{width:100%}
 }
+
+/* ===== MENU VISÍVEL NO TOPO ================================ */
+.topnav{display:none}
+@media (min-width:1180px){
+  .topbar{grid-template-columns:auto 1fr auto!important;gap:28px}
+  .topbar .burger{display:none}
+  .topbar .brand{justify-self:start}
+  .topnav{display:flex;justify-content:center;align-items:center;gap:clamp(16px,1.7vw,28px);flex-wrap:nowrap;min-width:0}
+  .topnav a{font-family:var(--font-body)!important;font-size:10px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;opacity:.78;
+    padding:6px 0;border-bottom:1px solid transparent;transition:opacity .3s,border-color .3s;color:var(--cc-cream)}
+  .topnav a:hover,.topnav a.on{opacity:1;border-bottom-color:var(--cc-gold)}
+}
+.js-membro[hidden]{display:none!important}
 </style>
 </head>
 
@@ -608,6 +621,16 @@ a.is-soon{cursor:default}
     <b>Cacau Cosmo</b>
   </a>
 
+  <nav class="topnav" aria-label="Menu principal">
+    <a href="#hero" class="on" data-i18n="t-nav-home">Home</a>
+    <a href="/loja/" class="js-membro" hidden data-i18n="t-nav-shop">Shop</a>
+    <a href="/quem-somos/" class="js-membro" hidden data-i18n="t-nav-about">Quem Somos</a>
+    <a href="/journal/" class="js-membro" hidden data-i18n="t-nav-journal">Cartas para o Universo</a>
+    <a href="/universo/" class="js-membro" hidden data-i18n="t-nav-universe">Universo</a>
+    <a href="/origem/" data-i18n="t-nav-origem">Origem</a>
+    <a href="/contato/" class="js-membro" hidden data-i18n="t-contact">Contato</a>
+  </nav>
+
   <div class="util">
     <div class="lang" role="group" aria-label="Idioma">
       <button class="on" data-lang="pt" aria-pressed="true">PT</button>
@@ -641,8 +664,9 @@ a.is-soon{cursor:default}
     <!-- só para quem é do Círculo (logado) -->
     <a href="/loja/" class="js-membro" hidden data-i18n="t-nav-shop">Shop</a>
     <a href="/quem-somos/" class="js-membro" hidden data-i18n="t-nav-about">Quem Somos</a>
-    <a href="/journal/" class="js-membro" hidden data-i18n="t-nav-journal">Journal</a>
+    <a href="/journal/" class="js-membro" hidden data-i18n="t-nav-journal">Cartas para o Universo</a>
     <a href="/universo/" class="js-membro" hidden data-i18n="t-nav-universe">Universo</a>
+    <a href="/origem/" data-i18n="t-nav-origem">Origem</a>
     <a href="/contato/" class="js-membro" hidden data-i18n="t-contact">Contato</a>
   </nav>
 
@@ -894,6 +918,7 @@ a.is-soon{cursor:default}
       <option value="outros" data-en="Other">Outros</option>
     </select>
     <input class="cc-circ__full" type="text" name="indicacao" placeholder="Nome de quem te apresentou a Cacau Cosmo" autocomplete="off" maxlength="120" required data-ph-en="Name of who introduced you to Cacau Cosmo">
+    <input class="cc-circ__full" type="text" name="codigo" placeholder="Código ou cupom (opcional)" autocomplete="off" maxlength="40" autocapitalize="none" spellcheck="false" data-ph-en="Code or coupon (optional)">
     <input class="cc-circ__hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
     <label class="cc-circ__consent">
       <input type="checkbox" name="consentimento" value="1" required>
@@ -915,12 +940,12 @@ a.is-soon{cursor:default}
     pt:{ok:'Solicitação enviada!',okSub:'Respondemos em até 48h, fique de olho no seu e-mail.',env:'Enviando…',
         campos:'Preencha nome, e-mail, WhatsApp, Instagram, idade, estado, cidade e como conheceu a Cacau Cosmo.',indica:'Escreva o nome de quem te apresentou a Cacau Cosmo.',etapa1:'Preencha nome, e-mail, WhatsApp, idade, estado e cidade.',etapa2:'Informe seu Instagram e como conheceu a Cacau Cosmo.',termos:'É preciso aceitar a Política de Privacidade.',
         erro:'Não foi possível enviar agora. Tente novamente em instantes.',
-        membros:'A loja, o Journal e as demais páginas são exclusivos para quem faz parte do Círculo. Solicite seu acesso abaixo &mdash; ou <a href="/minha-conta/">entre na sua conta</a>.',
+        membros:'A loja, as Cartas para o Universo e as demais páginas são exclusivos para quem faz parte do Círculo. Solicite seu acesso abaixo &mdash; ou <a href="/minha-conta/">entre na sua conta</a>.',
         analise:'Sua solicitação está em análise. Assim que for aprovada, você recebe um e-mail com o acesso.'},
     en:{ok:'Request sent!',okSub:'We reply within 48h, keep an eye on your inbox.',env:'Sending…',
         campos:'Please fill in name, email, WhatsApp, Instagram, age, state, city and how you found Cacau Cosmo.',indica:'Write the name of who introduced you to Cacau Cosmo.',etapa1:'Please fill in name, email, WhatsApp, age, state and city.',etapa2:'Please add your Instagram and how you found Cacau Cosmo.',termos:'Please accept the Privacy Policy.',
         erro:'Could not send right now. Please try again shortly.',
-        membros:'The shop, the Journal and the other pages are for Circle members only. Request your access below &mdash; or <a href="/minha-conta/">sign in</a>.',
+        membros:'The shop, the Letters to the Universe and the other pages are for Circle members only. Request your access below &mdash; or <a href="/minha-conta/">sign in</a>.',
         analise:'Your request is under review. Once approved, you will receive an email with your access.'}
   };
   function lang(){ var l=''; try{ l=localStorage.getItem('cc-lang'); }catch(e){} return l==='en'||document.documentElement.lang==='en'?'en':'pt'; }
@@ -987,8 +1012,8 @@ a.is-soon{cursor:default}
       fetch(box.getAttribute('data-endpoint'),{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'},credentials:'same-origin'})
         .then(function(r){ return r.json().catch(function(){return {};}).then(function(j){ if(!r.ok) throw (j&&j.message)||0; return j; }); })
         .then(function(j){
-          var titulo=j.membro? (lang()==='en'?'You are already in.':'Você já faz parte.') : t.ok;
-          var sub=j.membro? '<a href="'+(j.login||'/minha-conta/')+'" style="color:inherit;text-decoration:underline">'+(lang()==='en'?'Sign in to your account':'Entre na sua conta')+'</a>' : t.okSub;
+          var titulo=j.novo? (lang()==='en'?'Welcome to the Circle.':'Bem-vinda ao Círculo.') : j.membro? (lang()==='en'?'You are already in.':'Você já faz parte.') : t.ok;
+          var sub=j.novo? (lang()==='en'?'We sent you an email to create your password and enter the shop.':'Enviamos um e-mail para você criar sua senha e entrar na loja.') : j.membro? '<a href="'+(j.login||'/minha-conta/')+'" style="color:inherit;text-decoration:underline">'+(lang()==='en'?'Sign in to your account':'Entre na sua conta')+'</a>' : t.okSub;
           box.innerHTML='<div class="cc-circ__ok" role="status"><i>✦</i><b>'+titulo+'</b><span>'+sub+'</span></div>';
         })
         .catch(function(e){ msg.textContent=typeof e==='string'&&e?e:t.erro; msg.className='cc-circ__msg err'; btn.disabled=false; });
@@ -1028,7 +1053,7 @@ a.is-soon{cursor:default}
   </a>
 
   <p class="footer__place" data-i18n="t-footerplace">Rio de Janeiro, Brasil</p>
-  <p class="footer__claim" data-i18n="t-footerclaim">O tempo é um ingrediente.</p>
+  <p class="footer__claim" data-i18n="t-footerclaim">O tempo é ingrediente.</p>
 
   <div class="footer__social">
     <a href="https://instagram.com/cacaucosmo" target="_blank" rel="noopener" aria-label="Instagram">
@@ -1169,7 +1194,7 @@ function ccFallback(img){
 /* ===== QUEM JÁ É DO CÍRCULO (logado) ======================== */
 (function(){
   var U=window.CC_USER||{logado:document.body.classList.contains('logged-in')};
-  if(!U.logado) return;
+  if(!(('membro' in U)?U.membro:U.logado)) return;
   document.querySelectorAll('.js-membro').forEach(function(a){a.hidden=false});
   var l=document.querySelector('.drawer__login span');
   if(l){ l.setAttribute('data-i18n','t-account'); l.textContent='Meu Universo'; }
@@ -1194,7 +1219,8 @@ function ccFallback(img){
     't-nav-about':      'About us',
     't-nav-universe':   'Universe',
     't-nav-brand':      'Cacau Cosmo',
-    't-nav-journal':    'Journal',
+    't-nav-journal':    'Letters to the Universe',
+    't-nav-origem':     'Origin',
     't-btncircle':      'Join the Circle',
     't-contact':        'Contact',
     't-drawerquote':    '&ldquo;A small universe between<br>cacao and cosmos.&rdquo;',

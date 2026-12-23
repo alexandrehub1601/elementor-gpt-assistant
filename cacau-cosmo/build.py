@@ -180,10 +180,10 @@ TRUST_HTML = """<!-- [ REVISAR ] confirme estas promessas antes de publicar -->
 
 CIRCLE_HTML = """<section class="cc-circle cc-band">
   <canvas class="stars" data-density="5600" aria-hidden="true"></canvas>
-  <p class="label" style="font-family:var(--font-mono);font-size:clamp(9px,.66vw,11px);letter-spacing:.36em;text-transform:uppercase;font-weight:600;color:var(--cc-gold)" data-i18n="t-circ-label">Journal</p>
+  <p class="label" style="font-family:var(--font-mono);font-size:clamp(9px,.66vw,11px);letter-spacing:.36em;text-transform:uppercase;font-weight:600;color:var(--cc-gold)" data-i18n="t-circ-label">Cartas para o Universo</p>
   <h2 data-i18n="t-circ-h2">Cartas do Cosmo.</h2>
   <p data-i18n="t-circ-p">Rituais, origem e o tempo do cacau, escritos para quem já está no Círculo.</p>
-  <a class="btn btn--pink" href="/journal/" data-i18n="t-circ-cta">Ler o Journal</a>
+  <a class="btn btn--pink" href="/journal/" data-i18n="t-circ-cta">Ler as Cartas</a>
 </section>"""
 
 FEATURE_HTML = """<section class="cc-feature">
@@ -212,8 +212,8 @@ SHOP_DICT = """window.CC_DICT = Object.assign(window.CC_DICT||{}, {
   't-feat-label': 'Nibs to bar', 't-feat-h2': 'Time is an ingredient.',
   't-feat-p': 'We start from cacao nibs and make every bar by hand, in small batches, at the pace chocolate asks for. Every bar carries the time it took to exist.',
   't-feat-cta': 'Meet Cacau Cosmo &mdash;',
-  't-circ-label': 'Journal', 't-circ-h2': 'Letters from the Cosmos.',
-  't-circ-p': 'Rituals, origin and the time of cacao, written for those already in the Circle.', 't-circ-cta': 'Read the Journal'
+  't-circ-label': 'Letters to the Universe', 't-circ-h2': 'Letters from the Cosmos.',
+  't-circ-p': 'Rituals, origin and the time of cacao, written for those already in the Circle.', 't-circ-cta': 'Read the Letters'
 });
 """
 
@@ -806,10 +806,10 @@ ACC_LOJA_HTML = """<div class="cc-acc-loja__cab">
 ACC_MORE = """<section class="cc-acc-more">
   <a class="cc-acc-more__journal" href="/journal/">
     <canvas class="stars" data-density="6000" aria-hidden="true"></canvas>
-    <span class="label" data-i18n="t-acc-j-label">Journal</span>
+    <span class="label" data-i18n="t-acc-j-label">Cartas para o Universo</span>
     <h2 data-i18n="t-acc-j-h2">Notas do mundo entre o cacau e o cosmo.</h2>
     <p data-i18n="t-acc-j-p">Histórias de origem, rituais e ciência, para ler devagar.</p>
-    <em data-i18n="t-acc-j-cta">Ler o Journal</em>
+    <em data-i18n="t-acc-j-cta">Ler as Cartas</em>
   </a>
   <a class="cc-acc-more__shop" href="/loja/">
     <svg class="art" viewBox="0 0 260 150" aria-hidden="true"><use href="#art-bar"></use></svg>
@@ -822,8 +822,8 @@ ACC_MORE = """<section class="cc-acc-more">
 
 ACC_JS = """window.CC_DICT = Object.assign(window.CC_DICT||{}, {
   't-acc-loja-label': 'From the shop', 't-acc-loja-h2': 'For your ritual.', 't-acc-loja-cta': 'See the shop &rarr;',
-  't-acc-j-label': 'Journal', 't-acc-j-h2': 'Notes from the world between cacao and cosmos.',
-  't-acc-j-p': 'Stories of origin, ritual and science, to read slowly.', 't-acc-j-cta': 'Read the Journal',
+  't-acc-j-label': 'Letters to the Universe', 't-acc-j-h2': 'Notes from the world between cacao and cosmos.',
+  't-acc-j-p': 'Stories of origin, ritual and science, to read slowly.', 't-acc-j-cta': 'Read the Letters',
   't-acc-s-label': 'Cosmos Collection', 't-acc-s-h2': 'Sun, Moon and Saturn.',
   't-acc-s-p': 'Nibs to bar in small batches. When it\\u2019s gone, it\\u2019s gone.', 't-acc-s-cta': 'Go to the shop'
 });
@@ -949,8 +949,8 @@ RELATED_HTML = """<h2 class="cc-mais__h" id="ccMaisH" data-i18n="t-related">Cont
 
 POST_JS = """window.CC_DICT = Object.assign(window.CC_DICT||{}, {
   't-share': 'Share', 't-related': 'Keep reading', 't-related-un': 'More from the Universe',
-  't-circ-label': 'Journal', 't-circ-h2': 'Letters from the Cosmos.',
-  't-circ-p': 'Rituals, origin and the time of cacao, written for those already in the Circle.', 't-circ-cta': 'Read the Journal'
+  't-circ-label': 'Letters to the Universe', 't-circ-h2': 'Letters from the Cosmos.',
+  't-circ-p': 'Rituals, origin and the time of cacao, written for those already in the Circle.', 't-circ-cta': 'Read the Letters'
 });
 /* ===== CONTINUE LENDO: Journal sugere Journal, Universo sugere Universo ===== */
 (function(){
@@ -1040,7 +1040,7 @@ def build_post():
         t.html(CIRCLE_HTML),
         t.html(tpl_footer(POST_JS), "cc-footer"),
     ])]
-    return export("post-journal", "Cacau Cosmo — Post do Journal (Single Post)", "single-post", content)
+    return export("post-journal", "Cacau Cosmo — Post das Cartas para o Universo (Single Post)", "single-post", content)
 
 
 # ---- TRUFAS (página própria) ----------------------------------------
@@ -1181,14 +1181,14 @@ JOURNAL_HTML = """<div class="cc-jr">
   <header class="jr-ceu">
     <canvas class="stars" data-density="7000" aria-hidden="true"></canvas>
     <div class="jr-arco" aria-hidden="true"></div>
-    <span class="jr-tag">Journal</span>
+    <span class="jr-tag" data-i18n="t-jr-tag">Cartas para o Universo</span>
     <h1 data-i18n="t-jr-h1">Notas do mundo entre o cacau e o <em>cosmo.</em></h1>
     <svg class="jr-fagulha" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 0c.4 4.7 4.3 8.6 9 9-4.7.4-8.6 4.3-9 9-.4-4.7-4.3-8.6-9-9 4.7-.4 8.6-4.3 9-9z" fill="#DDB05A"/></svg>
     <p data-i18n="t-jr-p">Histórias, ciência, cadernos de campo e ideias para um planeta mais doce.</p>
   </header>
 
   <!-- 3 matérias em destaque: as marcadas como "Fixar no topo do blog"; se não houver, as 3 mais recentes -->
-  <section class="jr-dest" id="jrDest" aria-label="Matérias em destaque" aria-roledescription="carrossel">
+  <section class="jr-dest" id="jrDest" aria-label="Cartas em destaque" aria-roledescription="carrossel">
     <div class="jr-palco" id="jrPalco"><div class="jr-slide on"><div class="jr-slide__bg"></div></div></div>
     <aside class="jr-lado">
       <div class="jr-lado__topo">
@@ -1208,7 +1208,7 @@ JOURNAL_HTML = """<div class="cc-jr">
   <section class="jr-todas" aria-labelledby="jrTodasH">
     <div class="jr-todas__in">
       <div class="jr-todas__topo">
-        <div><span class="jr-tag" data-i18n="t-jr-todas">Todas as matérias</span><h2 id="jrTodasH" data-i18n="t-jr-todas-h">Do caderno do Cosmo.</h2></div>
+        <div><span class="jr-tag" data-i18n="t-jr-todas">Todas as cartas</span><h2 id="jrTodasH" data-i18n="t-jr-todas-h">Do caderno do Cosmo.</h2></div>
         <small id="jrTotal"></small>
       </div>
       <div class="jr-grade" id="jrGrade"><div class="jr-skel"></div><div class="jr-skel"></div><div class="jr-skel"></div></div>
@@ -1218,10 +1218,11 @@ JOURNAL_HTML = """<div class="cc-jr">
 </div>"""
 
 JOURNAL_DICT = """window.CC_DICT = Object.assign(window.CC_DICT||{}, {
+  't-jr-tag': 'Letters to the Universe',
   't-jr-h1': 'Notes from the world between cacao and the <em>cosmos.</em>',
   't-jr-p': 'Stories, science, field notes and ideas for a sweeter planet.',
   't-jr-dest': 'Featured', 't-jr-quote': '&ldquo;Transformation lives in what we cannot see.&rdquo;',
-  't-jr-todas': 'All stories', 't-jr-todas-h': 'From the Cosmos notebook.', 't-jr-mais': 'Load more'
+  't-jr-todas': 'All letters', 't-jr-todas-h': 'From the Cosmos notebook.', 't-jr-mais': 'Load more'
 });
 """
 
@@ -1234,7 +1235,7 @@ JOURNAL_JS = r"""/* ===== JOURNAL: destaques + lista (REST do WordPress) ===== *
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function img(p,tam){var m=p._embedded&&p._embedded['wp:featuredmedia']&&p._embedded['wp:featuredmedia'][0];if(!m||!m.source_url)return '';
     var s=m.media_details&&m.media_details.sizes;return (s&&s[tam]&&s[tam].source_url)||m.source_url}
-  function cat(p){var t=p._embedded&&p._embedded['wp:term'];var c=t&&t[0]&&t[0][0];return c?txt(c.name):'Journal'}
+  function cat(p){var t=p._embedded&&p._embedded['wp:term'];var c=t&&t[0]&&t[0][0];return c?txt(c.name):'Cartas'}
   function data(p){try{return new Date(p.date).toLocaleDateString(en?'en-US':'pt-BR',{day:'2-digit',month:'short',year:'numeric'})}catch(e){return ''}}
   var FORA='';   /* categoria Universo fica fora do Journal */
   function get(q){return fetch(API+'?'+q+FORA+CAMPOS,{credentials:'same-origin'}).then(function(r){
@@ -1316,7 +1317,7 @@ def build_journal():
         t.html(JOURNAL_HTML, "cc-journal"),
         t.html(tpl_footer(JOURNAL_DICT + JOURNAL_JS), "cc-footer"),
     ])]
-    return export("pagina-journal", "Cacau Cosmo — Journal", "page", content)
+    return export("pagina-journal", "Cacau Cosmo — Cartas para o Universo", "page", content)
 
 
 # ---- UNIVERSO (página) ------------------------------------------------
@@ -1425,9 +1426,9 @@ def build_pagina_json(slug, titulo):
 
 
 if __name__ == "__main__":
-    for slug in ("quem-somos", "contato"):
+    for slug in ("quem-somos", "contato", "origem"):
         print("ok", build_page(slug).relative_to(ROOT.parent))
     for fn in (build_loja, build_produto, build_carrinho, build_checkout, build_conta, build_post, build_journal, build_universo, build_trufas):
         print("ok", fn().relative_to(ROOT.parent))
-    for slug, titulo in (("home", "Cacau Cosmo — Home"), ("quem-somos", "Cacau Cosmo — Quem Somos"), ("contato", "Cacau Cosmo — Contato")):
+    for slug, titulo in (("home", "Cacau Cosmo — Home"), ("quem-somos", "Cacau Cosmo — Quem Somos"), ("contato", "Cacau Cosmo — Contato"), ("origem", "Cacau Cosmo — Origem")):
         print("ok", build_pagina_json(slug, titulo).relative_to(ROOT.parent))

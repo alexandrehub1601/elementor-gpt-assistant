@@ -1317,7 +1317,7 @@ def build_journal():
         t.html(JOURNAL_HTML, "cc-journal"),
         t.html(tpl_footer(JOURNAL_DICT + JOURNAL_JS), "cc-footer"),
     ])]
-    return export("pagina-journal", "Cacau Cosmo — Cartas para o Universo", "page", content)
+    return export("pagina-cartas-para-o-universo", "Cacau Cosmo — Cartas para o Universo", "page", content)
 
 
 # ---- UNIVERSO (página) ------------------------------------------------
